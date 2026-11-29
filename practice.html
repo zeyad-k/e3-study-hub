@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>المسائل – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/problems.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🧮</span><h1>ورشة المسائل</h1><p>امسك ورقة وآلة حاسبة. كل مرة أرقام جديدة. الإجابة مقبولة بفرق صغير (حوالي 1%).</p></div>
+<div class="row" id="types" style="justify-content:center"></div>
+<div class="card" id="box"></div>
+<details><summary>📎 ورقة القوانين</summary>
+<div class="eq">C_hot = 1.005 m_hot     C_cold = 4.18 m_cold     NTU = U A / C_min
+z = exp(-NTU(1-C_r))    ε = (1-z)/(1-C_r z)      Q = ε C_min (T-25)
+x = (Z - centre)/half-range
+S = (Z/Q) (Q+ - Q-)/(2Δ)
+RSA: μ = g + ½ Σ g'' σ²     σ = √Σ (g' σ)²
+MC standard error = σ/√N</div></details>
+</main>
+<script>
+let cur = 0, p = null;
+const $ = id => document.getElementById(id);
+function chips() {
+  const done = Store.get('practice', {}); $('types').innerHTML = '';
+  PROBLEMS.forEach((q, i) => {
+    const b = document.createElement('button'); b.className = 'btn small' + (i === cur ? ' yellow' : '');
+    b.textContent = (done[i] ? '✅ ' : '') + q.name; b.onclick = () => { cur = i; fresh(); }; $('types').appendChild(b);
+  });
+}
+function fresh() {
+  p = PROBLEMS[cur].make(); chips();
+  $('box').innerHTML = `<span class="tag teal">${PROBLEMS[cur].name}</span><p style="font-size:19px"><b>${p.text}</b></p>
+    <form class="row" id="form"><input type="text" inputmode="decimal" id="ans" placeholder="إجابتك" autocomplete="off" dir="ltr"><span class="ltr">${p.unit}</span><button class="btn green">✔️ صحّح</button></form>
+    <p id="fb" role="status"></p>
+    <div class="row"><button class="btn" id="show">👁️ وريني الحل</button><button class="btn pink" id="new">🎲 أرقام جديدة</button><button class="btn yellow" id="nxt">النوع التالي ←</button></div>
+    <div class="eq" id="sol" hidden></div>`;
+  $('sol').textContent = p.solution;
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const v = parseFloat($('ans').value.replace(',', '.').replace('−', '-'));
+    if (Number.isNaN(v)) { $('fb').textContent = 'اكتب رقم الأول 🙂'; return; }
+    const tol = p.abs !== undefined ? p.abs : Math.abs(p.answer) * 0.012;
+    if (Math.abs(v - p.answer) <= tol) {
+      $('fb').innerHTML = '<b>🎉 صح!</b>'; confetti(40); $('sol').hidden = false;
+      const d = Store.get('practice', {}); d[cur] = 1; Store.set('practice', d); chips();
+    } else $('fb').innerHTML = '<b>🤔 مش مظبوطة. راجع الخطوات وجرّب تاني.</b>';
+  };
+  $('show').onclick = () => { $('sol').hidden = false; };
+  $('new').onclick = fresh;
+  $('nxt').onclick = () => { cur = (cur + 1) % PROBLEMS.length; fresh(); };
+}
+fresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تدريب العرض – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🎤</span><h1>بروفة العرض</h1><p>أول مرة اقرأ مع النص. تاني مرة <b>اخفي النص</b> واحكي من دماغك بالأرقام المفتاحية بس.</p></div>
+
+<div class="card yellow">
+  <div class="stats">
+    <div class="stat"><b id="tSlide">0:00</b><span>وقت السلايد / الهدف <i id="tTarget"></i></span></div>
+    <div class="stat"><b id="tTotal">0:00</b><span>الإجمالي (الهدف ≈ 15:00)</span></div>
+  </div>
+  <div class="row" style="margin-top:12px;justify-content:center">
+    <button class="btn green" id="start">▶️ ابدأ المؤقت</button>
+    <button class="btn" id="reset">⟲ صفّر</button>
+    <button class="btn teal" id="hide">🙈 اخفي النص</button>
+    <button class="btn pink" id="speak">🔊 اسمع النطق</button>
+  </div>
+</div>
+
+<div class="bar"><i id="prog"></i></div>
+<div id="slide"></div>
+<div class="row" style="justify-content:space-between"><button class="btn" id="prev">→ السابق</button><b id="num"></b><button class="btn yellow" id="next">التالي ←</button></div>
+<p style="text-align:center;color:var(--muted)">أسهم الكيبورد بتقلّب السلايدات. زرار «خلصت العرض» بيظهر في آخر سلايد.</p>
+</main>
+<script>
+const S = [
+{t:'Title', sec:30, ar:'التعريف بنفسك وبالمشروع.', keys:'Assignment E · Dataset 3', say:'Good morning. Our assignment is about approximated uncertainty quantification and surrogate modelling of a heat exchanger, Dataset 3.', q:['يعني إيه surrogate model؟','معادلة رخيصة بتقلّد الموديل الأصلي، متركّبة من عدد قليل من تقييماته.']},
+{t:'Problem and model', sec:90, img:'fig00_model_behaviour.png', ar:'المبادل الحراري، المدخلات التلاتة، معادلة Q، والـ kink.', keys:'365 values · Q = ε·C_min·(T−25) · C_r = 1 at m_hot ≈ 1.16', say:'We study a counter-flow heat exchanger. The recovered heat duty Q depends on three uncertain inputs: the hot flow rate, the cold flow rate and the hot inlet temperature. Only the hot flow has measured data, 365 daily values. The other two are given normal distributions. We use the effectiveness NTU method: Q equals the effectiveness, times the minimum heat capacity rate, times the temperature difference. We compare three ways to estimate the mean and standard deviation of Q. Note the kink where the two heat capacity rates are equal.', q:['إيه معنى C_min؟','أصغر سعة حرارية بين التيارين، وهي اللي بتحدد أقصى حرارة ممكن تنتقل.']},
+{t:'Task 1 – Fit of m_hot', sec:60, img:'fig01_task1_fit_mhot.png', ar:'3 توزيعات بالـ MLE، والـ Normal كسب.', keys:'151.4 · 145.9 · 139.7', say:'In Task 1 we fitted three distributions to the observed hot flow by maximum likelihood. A larger log-likelihood means a better fit. The Normal distribution has the largest value, 151.4, against 145.9 for the Gamma and 139.7 for the Lognormal. The histogram is almost symmetric, so the Normal is also the best choice visually. We use it to generate the hot flow in Task 4.', q:['الـ Normal ممكن يدّي تدفق سالب، مش مشكلة؟','احتمال m_hot < 0.1 تقريباً 0.0009% بس، وكمان بنطبّق الحد الأدنى 0.1.']},
+{t:'Task 2 – Design matrix', sec:40, ar:'جدول الـ 20 نقطة من LHS وقيمة Q لكل واحدة.', keys:'20 runs · centres of 20 intervals · coded [−1, 1]', say:'For dataset 3 the assigned design is Latin hypercube sampling with 20 runs. Each range is divided into 20 equal intervals and one point is taken at the centre of each interval. We work with coded levels between minus one and plus one and map them to the bounds. All points are admissible.', q:['يعني إيه admissible؟','جوّه حدود الجدول 2، وتحترم m ≥ 0.1 kg/s وT ≥ 25°C.']},
+{t:'Task 2 – Coverage and kink', sec:50, img:'fig02_task2_doe.png', ar:'النقط متوزعة على الصندوق كله، والصندوق بيعدّي على C_r = 1.', keys:'C_r from 0.24 to 0.995 · Q from 39.9 to 99.9 kW', say:'The twenty points cover the whole box, with one point in every interval of each input. The box also crosses the condition where the capacity ratio equals one, where the model changes branch. A smooth polynomial can only approximate this. The cost is only 20 model evaluations.', q:['ليه LHS أحسن من العشوائي البسيط؟','بيضمن تغطية كل جزء من مدى كل مدخل، من غير تكتّل أو فراغات في الإسقاط على كل محور.']},
+{t:'Task 3 – Coefficients and R²', sec:70, img:'fig03b_task3_R2.png', ar:'المعادلات التلاتة، الـ R²، وليه اخترنا التربيعية.', keys:'0.965 → 0.980 → 0.998 · gain 0.018', say:'We fitted a linear, a bilinear and a quadratic surface by least squares. R-squared increases from 0.965 to 0.980 to 0.998. The gain of the quadratic over the bilinear surface is not negligible, and the adjusted R-squared also increases, so we select the quadratic surface. The hot flow is the dominant factor, and its negative squared term shows saturation at large flow. R-squared is computed on the fitting points, so we check the surface again in Task 4.', q:['إيه معنى معامل x1² السالب؟','المنحنى مقعّر: كل ما m_hot يكبر، الزيادة في Q بتقل.']},
+{t:'Task 3 – Selected surface', sec:50, img:'fig03_task3_surfaces.png', ar:'رسومات 3D: كل رسمة لمدخلين، والتالت ثابت عند متوسطه.', keys:'3 pairs · third input at its mean', say:'These plots show the quadratic surface for the three pairs of inputs, keeping the third one at its mean. The surface follows the model closely in the central region, with larger gaps at the edges. Q grows with all three inputs and is exactly linear in the temperature.', q:['ليه ثبّتنا المدخل التالت؟','لأن Q دالة في 3 متغيرات، والرسم 3D بيعرض متغيرين بس مع الناتج.']},
+{t:'Task 4 – Monte Carlo (1/2)', sec:80, img:'fig04_task4_mc_histograms.png', ar:'20,000 عينة مشتركة للموديل وللسطح.', keys:'70.22 ± 9.04 vs 69.54 ± 8.74', say:'In Task 4 we generated one common set of 20,000 input samples and evaluated both the original model and the quadratic surface on exactly the same samples. The original model gives a mean of 70.2 kilowatts with a standard deviation of 9.0. The surface gives 69.5 and 8.7, about one percent lower in the mean and three percent lower in sigma. The CPU time of the surface is smaller, but the model is cheap here, so the gain is modest.', q:['ليه 20,000؟','العدد المطلوب في الورقة. الخطأ المعياري للمتوسط حوالي 9/√20000 ≈ 0.064 kW.']},
+{t:'Task 4 – Monte Carlo (2/2)', sec:60, img:'fig04b_task4_parity.png', ar:'مقارنة نقطة بنقطة، والخطأ برّه صندوق الـ DOE.', keys:'corr 0.9975 · RMSE 0.97 kW · 1.1% outside · max 8.9 kW', say:'Point by point, the correlation is 0.9975 and the root mean square error is 0.97 kilowatts. About 1.1 percent of the samples fall outside the box of the design. There the surface is extrapolating, and the errors are larger.', q:['ليه فيه عينات برّه الصندوق؟','لأن m_hot توزيعه طبيعي وليه ذيول، بينما حدود الـ DOE من 0.35 لـ 1.20 بس.']},
+{t:'Task 5 – Sensitivities', sec:80, img:'fig05_task5_sensitivities.png', ar:'S لكل مدخل، والفرق بين الحساسية ونصيب التباين.', keys:'1.22 · 0.51 · 0.20 · shares 20% / 77% / 3%', say:'The non-dimensional sensitivity is the percent change of Q for a one percent change of an input. We used central differences with a step of one percent. All three are positive. The temperature has the largest value, 1.22, because Q is linear in the temperature difference, so it equals 138 over 113. The hot flow has 0.51 and the cold flow 0.20. When we include the variability of each input, the hot flow explains about 77 percent of the variance of Q.', q:['ليه S لـ m_hot أقل من 1؟','زيادة m_hot بتزوّد C_min، لكن في نفس الوقت NTU وε بيقلوا، فالتأثير الصافي أقل من 1.']},
+{t:'Task 6 – RSA and the step', sec:90, img:'fig06b_task6_step_study.png', ar:'معادلات الـ RSA، 5 خطوات δ، واختيار 0.1.', keys:'δ = 0.001 … 0.1 · σ error −5.83% → −5.43%', say:'In Task 6 we applied the response sensitivity analysis around the mean inputs, with five relative steps. The mean is second order and the standard deviation is first order. The results hardly depend on the step. Against the original Monte Carlo, the best one is delta equal to 0.1.', q:['ليه خطوة كبيرة نسبياً طلعت الأحسن؟','الفرق صغير جداً. الخطوة الأكبر غيّرت المشتقة العددية شوية في اتجاه قلّل خطأ σ، وده مش معناه إنها دايماً أدق.']},
+{t:'Task 6 – Three distributions', sec:90, img:'fig06_task6_distributions.png', ar:'مقارنة الدقة والتكلفة وحدود كل طريقة.', keys:'RSA 70.21 ± 8.55 · 7 evaluations · true PDF left-skewed', say:'Here we compare the three distributions. The RSA is the cheapest, with seven model evaluations, and its mean is excellent. Its standard deviation is about five percent low, and it imposes a symmetric normal shape, while the true distribution is left skewed. The surface Monte Carlo needs 20 evaluations and gives the full distribution. The RSA assumes small, independent and nearly normal uncertainties and an almost linear model.', q:['لو المدخلات مترابطة، الـ RSA يتغير إزاي؟','نضيف حدود التغاير (covariance) في صيغة المتوسط والتباين. وفي MC نولّد عينات مترابطة.']},
+{t:'Conclusions', sec:90, ar:'تلخيص النتايج والتوصية والحدود.', keys:'direct MC for cheap models · surrogate/RSA for expensive ones', say:'To conclude, the hot flow is well described by a Normal distribution. A 20 point Latin hypercube supports a quadratic surface with R-squared 0.998. Monte Carlo gives 70.2 plus or minus 9.0 kilowatts, and the surface reproduces the mean within one percent. The temperature is the most sensitive input locally, but the hot flow dominates the variance. The RSA is accurate for the mean and about five percent low in sigma. For this cheap model direct Monte Carlo is best. For an expensive model, the surface or the RSA are the practical options. Thank you.', q:['لو معاك وقت أكتر، هتحسّن إيه؟','نختبر السطح على نقط مستقلة، ونزوّد نقط DOE قرب الـ kink أو نعمل سطحين، ونجمع داتا أكتر لـ m_cold وT.']}
+];
+
+let cur = 0, slideSec = 0, totalSec = 0, timer = null, hidden = false;
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function clock() {
+  document.getElementById('tSlide').textContent = fmt(slideSec);
+  document.getElementById('tSlide').style.color = slideSec > S[cur].sec ? 'var(--red)' : '';
+  document.getElementById('tTarget').textContent = fmt(S[cur].sec);
+  document.getElementById('tTotal').textContent = fmt(totalSec);
+}
+function draw() {
+  const s = S[cur];
+  speechSynthesisStop();
+  document.getElementById('slide').innerHTML = `<div class="card">
+    <span class="tag violet">Slide ${cur + 1}</span><h2 class="ltr" style="margin-top:8px">${s.t}</h2>
+    <div class="tip">💡 ${s.ar}</div>
+    <div class="warn"><b>أرقام مفتاحية:</b> <span class="ltr">${s.keys}</span></div>
+    ${s.img ? `<img class="fig" src="assets/img/${s.img}" alt="${s.t}">` : ''}
+    <div class="say ${hidden ? 'hidden' : ''}">${s.say}</div>
+    <details><summary>❓ ممكن يسألك: ${s.q[0]}</summary><p>${s.q[1]}</p></details>
+    ${cur === S.length - 1 ? '<button class="btn pink" id="finish">🏁 خلصت العرض، احفظ وقتي</button>' : ''}</div>`;
+  const f = document.getElementById('finish');
+  if (f) f.onclick = () => { stop(); if (totalSec > 0) Store.set('slideTime', totalSec); confetti(100); f.textContent = `🎉 وقتك ${fmt(totalSec)}`; };
+  document.getElementById('num').textContent = `${cur + 1} / ${S.length}`;
+  document.getElementById('prog').style.width = (cur + 1) / S.length * 100 + '%';
+  clock();
+}
+function go(d) { const n = cur + d; if (n < 0 || n >= S.length) return; cur = n; slideSec = 0; draw(); }
+function stop() { clearInterval(timer); timer = null; document.getElementById('start').textContent = '▶️ ابدأ المؤقت'; }
+function speechSynthesisStop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+document.getElementById('start').onclick = () => {
+  if (timer) return stop();
+  timer = setInterval(() => { slideSec++; totalSec++; clock(); }, 1000);
+  document.getElementById('start').textContent = '⏸️ وقّف';
+};
+document.getElementById('reset').onclick = () => { stop(); slideSec = totalSec = 0; clock(); };
+document.getElementById('hide').onclick = e => {
+  hidden = !hidden; e.target.textContent = hidden ? '👀 اظهر النص' : '🙈 اخفي النص';
+  document.querySelector('.say').classList.toggle('hidden', hidden);
+};
+document.getElementById('speak').onclick = () => {
+  if (!('speechSynthesis' in window)) return alert('المتصفح ده ما بيدعمش النطق.');
+  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(S[cur].say); u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.speak(u);
+};
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); });
+draw();
+</script>
+</body>
+</html>

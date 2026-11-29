@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment E (Dataset E-3) – Explanation guide / دليل الشرح</title>
+<style>
+:root{--navy:#22269b;--orange:#e8911d;--bg:#f6f6fb;--card:#fff;--txt:#2b2b2b;--mut:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+header{background:var(--navy);color:#fff;padding:22px 28px;border-bottom:6px solid var(--orange)}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ddd;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:3px 8px;border-radius:12px;background:#eef}
+nav a:hover{background:var(--orange);color:#fff}
+.langs{margin-left:auto;display:flex;gap:6px}
+.langs button{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:4px 12px;border-radius:14px;cursor:pointer;font-weight:600}
+.langs button.on{background:var(--navy);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px}
+section{background:var(--card);border-radius:10px;padding:18px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{color:var(--navy);margin:0 0 10px;border-bottom:2px solid var(--orange);padding-bottom:6px}
+h3{color:var(--navy);margin:16px 0 6px}
+.en{direction:ltr;text-align:left}
+.ar{direction:rtl;text-align:right;font-size:17px;border-right:4px solid var(--orange);padding-right:12px;margin:8px 0;background:#fffaf2}
+.en{border-left:4px solid var(--navy);padding-left:12px;margin:8px 0}
+body.only-en .ar{display:none}
+body.only-ar .en{display:none}
+body.only-ar .en-keep{display:block}
+code,.eq{font-family:Consolas,monospace;background:#f0f0f8;padding:1px 6px;border-radius:4px}
+.eq{display:block;padding:8px 12px;margin:8px 0;direction:ltr;text-align:left;overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0;width:100%;font-size:14px;direction:ltr}
+th{background:var(--navy);color:#fff;padding:6px 8px;text-align:center}
+td{border:1px solid #ddd;padding:5px 8px;text-align:center}
+tr:nth-child(even) td{background:#f6f6fb}
+td:first-child{text-align:left}
+img{max-width:100%;border:1px solid #ddd;border-radius:6px;margin:8px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:#eef;border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--navy)}
+.warn{background:#fdf1dd;border:1px solid var(--orange);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{border:1px solid #ddd;border-radius:8px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:8px 12px;font-weight:600;color:var(--navy);background:#f0f0fa;border-radius:8px}
+details[open] summary{border-bottom:1px solid #ddd;border-radius:8px 8px 0 0}
+details .body{padding:6px 12px}
+.pill{display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
+</style>
+<style>@media (max-width:700px){table{display:block;overflow-x:auto}img{max-width:100%!important;height:auto}pre,.eq,.f{white-space:pre-wrap;overflow-wrap:anywhere}body{overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<header>
+  <h1>Assignment E – Dataset E-3 · Explanation guide / دليل الشرح</h1>
+  <p>AMMADOS 2026-27 · Heat exchanger: DOE + response surfaces + RSA · for the oral exam / للتحضير للشفوي</p>
+</header>
+<nav>
+  <a href="#sum">Summary</a><a href="#model">Model</a><a href="#t1">Task 1</a><a href="#t2">Task 2</a><a href="#t3">Task 3</a>
+  <a href="#t4">Task 4</a><a href="#t5">Task 5</a><a href="#t6">Task 6</a><a href="#code">Code</a><a href="#qa">Q&amp;A</a><a href="#gloss">Glossary</a>
+  <div class="langs"><button id="b-both" class="on">AR + EN</button><button id="b-en">EN</button><button id="b-ar">عربي</button></div>
+</nav>
+<main>
+
+<section id="sum">
+<h2>0. Summary / الملخص</h2>
+<div class="en">Dataset E-3 means: m<sub>cold</sub> ~ N(0.28, 0.03) kg/s, T<sub>hot,in</sub> ~ N(138, 6) °C, A = 1.7 m² (fixed). The hot-stream flow m<sub>hot</sub> is given as 365 daily values (mean 0.787 kg/s, σ 0.160 kg/s). DOE technique: Latin hypercube (20 runs). Candidate distributions: Normal, Lognormal, Gamma. DOE bounds: m<sub>hot</sub> 0.35–1.2 kg/s, m<sub>cold</sub> 0.16–0.42 kg/s, T<sub>hot,in</sub> 120–156 °C.</div>
+<div class="ar">معنى Dataset E-3: تدفق الماء البارد m<sub>cold</sub> طبيعي (0.28 ± 0.03 كجم/ث)، ودرجة حرارة دخول الساخن T<sub>hot,in</sub> طبيعية (138 ± 6 °م)، والمساحة A = 1.7 م² ثابتة. تدفق الساخن m<sub>hot</sub> جاي كـ 365 قيمة يومية (متوسط 0.787 وانحراف 0.160 كجم/ث). تصميم التجارب المطلوب: Latin hypercube بـ 20 تجربة. التوزيعات المرشحة: Normal وLognormal وGamma.</div>
+<div class="kpi">
+ <div><b>Normal</b>Task 1 best fit of m<sub>hot</sub><br>LL = 151.4</div>
+ <div><b>20 runs</b>Task 2 LHS<br>all points admissible</div>
+ <div><b>Quadratic</b>Task 3 selected<br>R² = 0.9980</div>
+ <div><b>70.2 ± 9.0 kW</b>Task 4 MC original<br>(surface: 69.5 ± 8.7)</div>
+ <div><b>+0.51 · +0.20 · +1.22</b>Task 5 S(m<sub>hot</sub>), S(m<sub>cold</sub>), S(T)</div>
+ <div><b>δ = 0.1</b>Task 6 selected step<br>70.2 ± 8.6 kW</div>
+</div>
+<div class="warn"><div class="en"><b>Important:</b> the oral exam is individual and you must be able to explain every procedure and figure of the group assignment. Run <code>AssignmentE_main.m</code> yourself and change one parameter at a time to see what happens.</div>
+<div class="ar"><b>مهم:</b> الامتحان الشفهي فردي ولازم تقدر تشرح كل خطوة وكل رسمة. شغّل <code>AssignmentE_main.m</code> بنفسك وغيّر باراميتر واحد كل مرة وشوف النتيجة.</div></div>
+</section>
+
+<section id="model">
+<h2>1. The model / الموديل</h2>
+<div class="eq">C_hot = 1.005·m_hot,  C_cold = 4.18·m_cold  [kW/K]<br>C_min = min(C_hot, C_cold),  C_max = max(...),  C_r = C_min / C_max<br>NTU = 1.2·A / C_min<br>ε = (1 − e^(−NTU(1−C_r))) / (1 − C_r·e^(−NTU(1−C_r)))   (C_r = 1: ε = NTU/(1+NTU))<br>Q = ε · C_min · (T_hot,in − 25)  [kW]</div>
+<div class="en">A counter-flow heat exchanger transfers heat from the hot stream to the cold stream. The <b>capacity rate</b> C = ṁ·c<sub>p</sub> [kW/K] tells how much heat a stream can carry per kelvin. The stream with the smaller C (C<sub>min</sub>) limits the exchange. <b>NTU</b> (number of transfer units) measures how large the exchanger is compared with C<sub>min</sub>, and the <b>effectiveness ε</b> is the fraction of the maximum possible heat that is really recovered. Q = ε·C<sub>min</sub>·(T<sub>hot,in</sub> − 25) because the maximum possible heat is C<sub>min</sub>·(T<sub>hot,in</sub> − T<sub>cold,in</sub>) with T<sub>cold,in</sub> = 25 °C.</div>
+<div class="ar">المبادل الحراري المتعاكس بينقل الحرارة من التيار الساخن للبارد. <b>معدل السعة الحرارية</b> C = ṁ·c<sub>p</sub> [kW/K] بيقول كام حرارة التيار يقدر يشيل لكل درجة. التيار اللي سعته أقل (C<sub>min</sub>) هو اللي بيحدد التبادل. <b>NTU</b> بيقيس حجم المبادل بالنسبة لـ C<sub>min</sub>، و<b>الفعالية ε</b> هي نسبة الحرارة الفعلية المستردة من أقصى حرارة ممكنة. Q = ε·C<sub>min</sub>·(T<sub>hot,in</sub> − 25) لأن أقصى حرارة ممكنة هي C<sub>min</sub>·(T<sub>hot,in</sub> − 25) (البارد داخل على 25 °م).</div>
+<img src="assets/img/fig00_model_behaviour.png" alt="model behaviour" style="max-width:640px">
+<div class="en"><b>The kink:</b> when C<sub>hot</sub> = C<sub>cold</sub> (C<sub>r</sub> = 1, here at m<sub>hot</sub> = 1.16 kg/s for m<sub>cold</sub> = 0.28 kg/s) the role of C<sub>min</sub> switches from one stream to the other and the slope of Q changes. This lies inside the DOE box, so a smooth polynomial cannot reproduce it exactly. At the mean point C<sub>r</sub> = 0.68: the hot stream is C<sub>min</sub>.</div>
+<div class="ar"><b>الكسر (kink):</b> لما C<sub>hot</sub> = C<sub>cold</sub> (يعني C<sub>r</sub> = 1، هنا عند m<sub>hot</sub> = 1.16 كجم/ث) بيتبدل التيار اللي هو C<sub>min</sub> وميل Q بيتغير. النقطة دي جوه صندوق الـ DOE، فكثير الحدود الناعم ما يقدرش يمثّلها بالظبط. عند نقطة المتوسط C<sub>r</sub> = 0.68: التيار الساخن هو C<sub>min</sub>.</div>
+<div class="en"><b>How the tasks connect:</b> Task 1 gives the PDF of m<sub>hot</sub> → Task 2 evaluates the model at 20 designed points → Task 3 fits cheap surfaces to them → Task 4 compares Monte Carlo on the model and on the surface → Task 5 gives local sensitivities → Task 6 approximates the output distribution with only a few model runs (RSA) and compares all three methods.</div>
+<div class="ar"><b>ربط المهام:</b> Task 1 توزيع m<sub>hot</sub> ← Task 2 تقييم الموديل عند 20 نقطة مصممة ← Task 3 بناء أسطح رخيصة منها ← Task 4 مقارنة Monte Carlo على الموديل وعلى السطح ← Task 5 الحساسيات المحلية ← Task 6 تقريب توزيع الخرج بعدد قليل من التشغيلات (RSA) ومقارنة الطرق التلاتة.</div>
+</section>
+
+<section id="t1">
+<h2>2. Task 1 – Fit of m_hot / توفيق توزيع m_hot</h2>
+<table><tr><th>Distribution</th><th>Parameters</th><th>NLogL</th><th>Log-likelihood</th></tr>
+<tr><td>Normal</td><td>mu = 0.7873, sigma = 0.1598</td><td>-151.41</td><td>151.41</td></tr><tr><td>Lognormal</td><td>mu = -0.2612, sigma = 0.2143</td><td>-139.69</td><td>139.69</td></tr><tr><td>Gamma</td><td>a = 22.86, b = 0.03443</td><td>-145.91</td><td>145.91</td></tr></table>
+<img src="assets/img/fig01_task1_fit_mhot.png" alt="task 1" style="max-width:700px">
+<div class="en"><b>Procedure:</b> maximum-likelihood estimation for each candidate; the log-likelihood is minus NLogL; the largest log-likelihood wins (Normal: 151.4, Gamma 145.9, Lognormal 139.7). The three curves are drawn over the histogram of the 365 observations. The data are almost symmetric, so the Normal fits best; Gamma and Lognormal are right-skewed and put mass where there is none. The Normal gives P(m<sub>hot</sub> &lt; 0.1 kg/s) ≈ 0.001 %, so the physical limit is practically never active. This Normal is used to generate m<sub>hot</sub> in Task 4 and Task 6 reuses the same samples.</div>
+<div class="ar"><b>الطريقة:</b> تقدير أقصى احتمالية (MLE) لكل توزيع؛ الـ log-likelihood = سالب NLogL؛ الأكبر هو الأحسن (Normal: 151.4، Gamma 145.9، Lognormal 139.7). رسمنا التلاتة فوق الـ histogram للـ 365 قراءة. البيانات شبه متماثلة فالـ Normal أحسن؛ Gamma وLognormal ملتويان لليمين ويحطّوا كتلة في أماكن مفيهاش بيانات. احتمال m<sub>hot</sub> &lt; 0.1 في الـ Normal تقريباً 0.001٪ فالحد الأدنى ما بيشتغلش عملياً. الـ Normal ده بنستعمله في Task 4 وTask 6 بيعيد استخدام نفس العينات.</div>
+<div class="warn"><div class="en">I implemented the fits in base MATLAB (no Statistics Toolbox here); the formulas are the standard MLE ones, so NLogL equals what <code>fitdist</code> returns. The script cross-checks with <code>fitdist</code> automatically if the toolbox is installed.</div>
+<div class="ar">عملت الـ fit بـ MATLAB الأساسي (مفيش Statistics Toolbox عندي). الصيغ هي نفس MLE القياسية فالـ NLogL نفس اللي بيرجعه <code>fitdist</code>، والسكريبت بيقارن تلقائياً لو الـ toolbox موجود.</div></div>
+</section>
+
+<section id="t2">
+<h2>3. Task 2 – DOE (LHS, 20 runs) / تصميم التجارب</h2>
+<img src="assets/img/fig02_task2_doe.png" alt="task 2" style="max-width:900px">
+<div class="en"><b>Procedure:</b> each input range of Table 2 is divided into 20 equal-probability intervals; one point is taken at the centre of each interval, and the interval order is permuted randomly for each input (<code>randperm</code> after <code>rng(2026)</code>); this is what <code>lhsdesign(20,3,'Smooth','off')</code> does. Coded levels x ∈ [−1, 1] are mapped to physical values by Z = (lb+ub)/2 + x·(ub−lb)/2. The model is run 20 times. Admissibility: all points are inside the bounds and satisfy m ≥ 0.1 kg/s and T<sub>hot,in</sub> ≥ 25 °C. C<sub>r</sub> over the DOE ranges from 0.24 to 0.995, so the box contains the kink. The full design matrix is in <code>results/DOE_design_matrix.csv/.xlsx</code> and on slide 4.</div>
+<div class="ar"><b>الطريقة:</b> كل مدى من جدول 2 بنقسمه 20 فترة متساوية الاحتمال، ونأخذ نقطة في منتصف كل فترة، وترتيب الفترات بيتبدّل عشوائياً لكل مدخل (<code>randperm</code> بعد <code>rng(2026)</code>)؛ ده نفس ما بتعمله <code>lhsdesign(20,3,'Smooth','off')</code>. المستويات المرمّزة x ∈ [−1, 1] بتتحول للقيم الحقيقية: Z = (lb+ub)/2 + x·(ub−lb)/2. شغّلنا الموديل 20 مرة. كل النقط جوه الحدود وبتحقق m ≥ 0.1 وT ≥ 25. قيمة C<sub>r</sub> بتتراوح من 0.24 لـ 0.995 فالصندوق فيه الكسر.</div>
+<div class="warn"><div class="en">Without the Statistics Toolbox the exact random permutation differs from MATLAB's <code>lhsdesign</code>; the set of levels per input is identical (centres of 20 intervals), only the pairing differs. If the professor runs <code>lhsdesign</code> with <code>rng(2026)</code> the 20 points may be paired differently and the R² values can change slightly.</div>
+<div class="ar">من غير الـ toolbox ترتيب التبديل العشوائي مختلف عن <code>lhsdesign</code> الأصلية؛ المستويات لكل مدخل نفسها (منتصف 20 فترة) والتزاوج هو المختلف. لو الدكتور شغّل <code>lhsdesign</code> بـ <code>rng(2026)</code> ممكن النقط تتزاوج بشكل مختلف وقيم R² تتغير شوية.</div></div>
+</section>
+
+<section id="t3">
+<h2>4. Task 3 – Response surfaces / أسطح الاستجابة</h2>
+<table><tr><th>Surface</th><th>Coefficients</th><th>R²</th><th>Adjusted R²</th></tr>
+<tr><td>Linear</td><td>4</td><td>0.96465</td><td>0.95803</td></tr><tr><td>Bilinear</td><td>7</td><td>0.98010</td><td>0.97091</td></tr><tr><td>Quadratic</td><td>10</td><td>0.99798</td><td>0.99616</td></tr></table>
+<div class="eq">Q = 70.636 +20.885·x1 +7.056·x2 +10.800·x3 +6.475·x1x2 +2.530·x1x3 +0.563·x2x3 -8.869·x1² -3.099·x2² +2.559·x3²   [kW]<br>x1 = (m_hot − 0.775)/0.425,  x2 = (m_cold − 0.29)/0.13,  x3 = (T_hot,in − 138)/18</div>
+<img src="assets/img/fig03_task3_surfaces.png" alt="task 3" style="max-width:950px">
+<div class="en"><b>Procedure:</b> three least-squares fits (<code>X\Q</code>) on the 20 DOE points, in coded variables (better conditioned and the coefficients are directly comparable: they are the change of Q over half the range). R² = 1 − SSE/SST. R² never decreases when terms are added, so one prefers the simpler model when the gain is negligible. Here the quadratic improves R² by 0.018 over the bilinear (and the adjusted R² grows from 0.971 to 0.996), which is not negligible (my threshold: 0.005), so the quadratic is selected. The 3-D plots show the selected surface over each pair of inputs with the third input at its mean (Table 1 mean; sample mean for m<sub>hot</sub>), with the original model as a mesh.</div>
+<div class="ar"><b>الطريقة:</b> ثلاث fits بالمربعات الصغرى (<code>X\Q</code>) على نقط الـ DOE بمتغيرات مرمّزة (أحسن شرطياً والمعاملات قابلة للمقارنة مباشرة). R² = 1 − SSE/SST. وR² ما بتنقصش لما نزوّد حدود فنفضّل الأبسط لو الفرق صغير. هنا التربيعي بيحسّن R² بـ 0.018 عن الـ bilinear (والـ adjusted R² من 0.971 لـ 0.996)، وده مش صغير (حدي 0.005) فاخترنا التربيعي. رسومات الـ 3D بتعرض السطح لكل زوج مدخلات والمدخل التالت عند متوسطه، مع الموديل الأصلي كشبكة.</div>
+<div class="en"><b>Reading the coefficients:</b> m<sub>hot</sub> has the largest effect (+20.9 kW); the negative x1² (-8.9) means diminishing returns of more hot flow (NTU drops), x1x2 (+6.5) is the interaction through C<sub>r</sub>.</div>
+<div class="ar"><b>قراءة المعاملات:</b> m<sub>hot</sub> أكبر تأثير (+20.9 kW)؛ وx1² السالب معناه تناقص العائد مع زيادة تدفق الساخن (لأن NTU بيقل)، وx1x2 (+6.5) هو التفاعل عبر C<sub>r</sub>.</div>
+</section>
+
+<section id="t4">
+<h2>5. Task 4 – Monte Carlo: model vs surface / مقارنة Monte Carlo</h2>
+<table><tr><th>Quantity</th><th>Original model</th><th>Quadratic surface</th></tr>
+<tr><td>Mean of Q [kW]</td><td>70.22</td><td>69.54</td></tr><tr><td>σ of Q [kW]</td><td>9.04</td><td>8.74</td></tr><tr><td>CPU time [ms]</td><td>3.03</td><td>1.28</td></tr><tr><td>Model evaluations</td><td>20 000</td><td>20 (to build the surface)</td></tr></table>
+<img src="assets/img/fig04_task4_mc_histograms.png" alt="task 4" style="max-width:700px">
+<img src="assets/img/fig04b_task4_parity.png" alt="parity" style="max-width:420px">
+<div class="en"><b>Procedure:</b> <code>rng(2026)</code>, then 20 000 samples: m<sub>hot</sub> from the Normal fit, m<sub>cold</sub> and T<sub>hot,in</sub> from the normals of Table 1, limits applied. The <b>same</b> samples go to the model and to the surface so that the difference is due to the surface only. Results: mean differs by -0.98 %, σ by -3.3 %, correlation 0.9975, RMSE 0.97 kW. 1.1 % of the samples fall outside the DOE box (tails of m<sub>hot</sub>), where the polynomial extrapolates: RMSE 0.92 kW inside, 3.26 kW outside. CPU time is the average of 500 repetitions; the model is so cheap that both take only milliseconds.</div>
+<div class="ar"><b>الطريقة:</b> <code>rng(2026)</code> ثم 20 000 عينة: m<sub>hot</sub> من الـ Normal المختار، وm<sub>cold</sub> وT<sub>hot,in</sub> من جدول 1، مع تطبيق الحدود. نفس العينات اتدّت للموديل وللسطح عشان الفرق يبقى من السطح بس. النتيجة: المتوسط مختلف -0.98٪ والانحراف -3.3٪، الارتباط 0.9975، وRMSE = 0.97 kW. حوالي 1.1٪ من العينات خارج صندوق الـ DOE (ذيول m<sub>hot</sub>) حيث كثير الحدود بيعمل extrapolation: RMSE جوه الصندوق 0.92 وبره 3.26 kW. زمن الـ CPU متوسط 500 تكرار؛ الموديل رخيص جداً فالاتنين بياخدوا ملّي ثانية بس.</div>
+</section>
+
+<section id="t5">
+<h2>6. Task 5 – Local sensitivities / الحساسيات المحلية</h2>
+<table><tr><th>Input</th><th>Mean value</th><th>∂Q/∂Z</th><th>S = (Z/Q)·∂Q/∂Z</th></tr>
+<tr><td>m_hot</td><td>0.787 kg/s</td><td>+46.37 kW/(kg/s)</td><td>+0.510</td></tr><tr><td>m_cold</td><td>0.280 kg/s</td><td>+50.44 kW/(kg/s)</td><td>+0.197</td></tr><tr><td>T_hot,in</td><td>138.0 °C</td><td>+0.634 kW/°C</td><td>+1.221</td></tr></table>
+<img src="assets/img/fig05_task5_sensitivities.png" alt="task 5" style="max-width:640px">
+<div class="en"><b>Procedure:</b> at the mean point (Q = 71.63 kW), central differences of the original model with ΔZ = 0.01·Z̄: ∂Q/∂Z ≈ (Q(Z+ΔZ) − Q(Z−ΔZ))/(2ΔZ), then S = (Z/Q)·∂Q/∂Z (a 1 % change of Z changes Q by S %). <b>Explanation:</b> Q is linear in (T<sub>hot,in</sub> − 25), so S<sub>T</sub> = 138/113 = 1.221 &gt; 1. For m<sub>hot</sub>: the hot stream is C<sub>min</sub>; more flow raises C<sub>min</sub> but lowers NTU = 1.2A/C<sub>min</sub>, so ε falls and the net effect is less than proportional (S = 0.51). For m<sub>cold</sub>: more flow raises C<sub>max</sub>, lowers C<sub>r</sub>, raises ε (small effect, S = 0.20). All signs are positive.</div>
+<div class="ar"><b>الطريقة:</b> عند نقطة المتوسط (Q = 71.63 kW) بنحسب الفروق المركزية على الموديل الأصلي بخطوة ΔZ = 0.01·Z̄، وبعدين S = (Z/Q)·∂Q/∂Z (يعني لو Z زادت 1٪، Q بتزيد S٪). <b>التفسير:</b> Q خطية في (T<sub>hot,in</sub> − 25) فـ S<sub>T</sub> = 138/113 = 1.221 (أكبر من 1 بسبب الإزاحة 25). بالنسبة لـ m<sub>hot</sub>: الساخن هو C<sub>min</sub>؛ زيادة التدفق بتزوّد C<sub>min</sub> لكن بتقلل NTU فـ ε بتقل، فالتأثير أقل من التناسب (S = 0.51). وm<sub>cold</sub>: زيادة التدفق بتزوّد C<sub>max</sub> وتقلل C<sub>r</sub> فتزوّد ε (تأثير صغير S = 0.20). كل الإشارات موجبة.</div>
+<div class="en"><b>Beware:</b> a high S does not mean a high contribution to the output uncertainty: multiply by the coefficient of variation of each input. With CV(m<sub>hot</sub>) ≈ 20 %, CV(m<sub>cold</sub>) ≈ 11 %, CV(T) ≈ 4.4 %, the variance shares are about 77 %, 3 % and 20 %: m<sub>hot</sub> dominates the uncertainty although T<sub>hot,in</sub> has the largest S.</div>
+<div class="ar"><b>انتبه:</b> الحساسية العالية مش معناها مساهمة عالية في شك الخرج: لازم تضرب في معامل التغير CV لكل مدخل. مع CV لـ m<sub>hot</sub> ≈ 20٪ وm<sub>cold</sub> ≈ 11٪ وT ≈ 4.4٪ تطلع مساهمات التباين حوالي 77٪ و3٪ و20٪: m<sub>hot</sub> هو المسيطر على الشك رغم إن T<sub>hot,in</sub> أكبر حساسية.</div>
+</section>
+
+<section id="t6">
+<h2>7. Task 6 – RSA vs Monte Carlo / RSA مقابل Monte Carlo</h2>
+<table><tr><th>δ</th><th>RSA mean [kW]</th><th>RSA σ [kW]</th><th>Error mean [%]</th><th>Error σ [%]</th></tr>
+<tr><td>0.001</td><td>70.213</td><td>8.515</td><td>-0.016</td><td>-5.83</td></tr><tr><td>0.005</td><td>70.213</td><td>8.515</td><td>-0.016</td><td>-5.83</td></tr><tr><td>0.01</td><td>70.213</td><td>8.515</td><td>-0.016</td><td>-5.83</td></tr><tr><td>0.05</td><td>70.212</td><td>8.524</td><td>-0.018</td><td>-5.73</td></tr><tr><td>0.1</td><td>70.208</td><td>8.551</td><td>-0.023</td><td>-5.43</td></tr></table>
+<img src="assets/img/fig06_task6_distributions.png" alt="task 6" style="max-width:760px">
+<img src="assets/img/fig06b_task6_step_study.png" alt="step study" style="max-width:700px">
+<div class="en"><b>Procedure:</b> for each δ, ΔZ<sub>i</sub> = δ·Z̄<sub>i</sub>. First derivative (central): g′ = (g(Z+ΔZ) − g(Z−ΔZ))/(2ΔZ); second derivative: g″ = (g(Z+ΔZ) − 2g(Z) + g(Z−ΔZ))/ΔZ². Second-order mean: μ ≈ g(Z̄) + ½·Σ g″<sub>i</sub>σ<sub>i</sub>². First-order σ: σ ≈ √(Σ g′<sub>i</sub>²σ<sub>i</sub>²) (independent inputs). The σ<sub>i</sub> used are the standard deviations of the Task 4 samples. Each step needs 7 model evaluations (centre plus ± for 3 inputs). The step closest to the original-model MC is δ = 0.1, but all five steps give nearly the same result (σ error −5.4 % to −5.8 %, mean error &lt; 0.03 %), because the model is smooth at the mean point (C<sub>r</sub> = 0.68, far from the kink) and the derivatives are almost exact for every step. The −5 % in σ is therefore due to the first-order truncation: Q is nonlinear in the inputs and its true distribution is left-skewed, while the RSA gives a symmetric normal.</div>
+<div class="ar"><b>الطريقة:</b> لكل δ: ΔZ<sub>i</sub> = δ·Z̄<sub>i</sub>. المشتقة الأولى مركزية، والثانية (g(Z+ΔZ) − 2g(Z) + g(Z−ΔZ))/ΔZ². المتوسط من الدرجة التانية: μ ≈ g(Z̄) + ½·Σ g″<sub>i</sub>σ<sub>i</sub>². والانحراف من الدرجة الأولى: σ ≈ √(Σ g′<sub>i</sub>²σ<sub>i</sub>²) (مدخلات مستقلة). الـ σ<sub>i</sub> هي انحرافات عينات Task 4. كل خطوة محتاجة 7 تشغيلات للموديل. أقرب خطوة لـ MC الأصلي هي δ = 0.1 لكن الخمس خطوات تدّي تقريباً نفس النتيجة (خطأ σ من −5.4٪ لـ −5.8٪، وخطأ المتوسط أقل من 0.03٪) لأن الموديل ناعم عند المتوسط (C<sub>r</sub> = 0.68 بعيد عن الكسر) فالمشتقات شبه دقيقة لكل خطوة. فالـ −5٪ في σ سببها اقتطاع الدرجة الأولى: Q غير خطية وتوزيعها الحقيقي ملتوي لليسار، بينما الـ RSA بيدّي Normal متماثل.</div>
+<table><tr><th>Method</th><th>Mean [kW]</th><th>σ [kW]</th><th>CPU [ms]</th><th>Model evaluations</th></tr>
+<tr><td>MC original</td><td>70.22</td><td>9.04</td><td>3.03</td><td>20 000</td></tr><tr><td>MC surface</td><td>69.54</td><td>8.74</td><td>1.28</td><td>20</td></tr><tr><td>RSA (δ = 0.1)</td><td>70.21</td><td>8.55</td><td>0.180</td><td>7</td></tr></table>
+<div class="en"><b>Discussion:</b> RSA is the cheapest and gives an excellent mean but underestimates σ and yields no shape information; the surface MC gives the whole PDF with 1/1000 of the model runs but is reliable only inside the DOE box; the original MC is the reference but the most expensive. For an expensive model (say 1 s per run) the three would cost ≈5.6 h, 20 s and 7 s.</div>
+<div class="ar"><b>المناقشة:</b> RSA الأرخص وبتدّي متوسط ممتاز لكنها بتقلل σ ومفيهاش معلومة عن الشكل؛ MC على السطح بيدّي التوزيع كله بواحد على ألف من تشغيلات الموديل لكنه موثوق جوه صندوق الـ DOE بس؛ وMC الأصلي هو المرجع لكنه الأغلى. لو الموديل غالي (ثانية للتشغيل) التكلفة تبقى ≈5.6 ساعة و20 ثانية و7 ثواني.</div>
+</section>
+
+<section id="code">
+<h2>8. Code map / خريطة الكود</h2>
+<table><tr><th>Block in <code>AssignmentE_main.m</code></th><th>What it does</th><th>بيعمل إيه</th></tr>
+<tr><td>Tables 1–3</td><td>All 10 datasets; change only <code>datasetN</code></td><td>كل الـ datasets؛ بتغيّر <code>datasetN</code> بس</td></tr>
+<tr><td>Task 1</td><td><code>fitDistribution</code> (MLE), <code>plotFits</code></td><td>توفيق التوزيعات بـ MLE ورسمها</td></tr>
+<tr><td>Task 2</td><td><code>makeDOE</code> (CCD inscribed / full factorial / LHS), model evaluations</td><td>توليد الـ DOE وتقييم الموديل</td></tr>
+<tr><td>Task 3</td><td><code>designMatrix</code>, least squares <code>X\Q</code>, R², 3-D plots</td><td>المربعات الصغرى وR² ورسومات 3D</td></tr>
+<tr><td>Task 4</td><td>20 000 common samples; <code>rsPoly</code> evaluates the surface; <code>avgCPU</code></td><td>عينات مشتركة وتقييم السطح وقياس الزمن</td></tr>
+<tr><td>Task 5</td><td>central differences, bar plot</td><td>فروق مركزية ورسم أعمدة</td></tr>
+<tr><td>Task 6</td><td><code>rsaStep</code> for the 5 steps, comparison plot</td><td>RSA للخطوات الخمس ورسم المقارنة</td></tr></table>
+<div class="en">Outputs: <code>figures/*.png</code>, <code>results/results.json</code>, <code>results/results.mat</code>, <code>results/console_log.txt</code>, <code>results/DOE_design_matrix.csv/.xlsx</code>. The slides are built by <code>build_presentation.py</code> from <code>results.json</code>.</div>
+<div class="ar">المخرجات: الرسومات في <code>figures</code>، والنتائج في <code>results</code>، والـ pptx بيتبني من <code>build_presentation.py</code> اعتماداً على <code>results.json</code>.</div>
+</section>
+
+<section id="qa">
+<h2>9. Likely oral questions / أسئلة متوقعة</h2>
+<details><summary>Why is the Normal the best fit for m_hot? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the Normal the best fit for m_hot?</b><br>Because it has the largest log-likelihood (151.4 vs 145.9 Gamma and 139.7 Lognormal) and the histogram is almost symmetric. Gamma/Lognormal are skewed to the right and do not follow the data.</div><div class="ar"><b>ليه الـ Normal أحسن توزيع لـ m_hot؟</b><br>لأن عنده أكبر log-likelihood (151.4 مقابل 145.9 و139.7) والـ histogram شبه متماثل. Gamma وLognormal ملتويان لليمين وما بيطابقوش البيانات.</div></div></details>
+<details><summary>What is the log-likelihood and NLogL? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is the log-likelihood and NLogL?</b><br>The likelihood is the product of the PDF values at the data points; its logarithm is the log-likelihood; NLogL is minus that. MLE chooses the parameters that maximise the likelihood (minimise NLogL).</div><div class="ar"><b>إيه هو الـ log-likelihood والـ NLogL؟</b><br>الـ likelihood هو حاصل ضرب قيم الـ PDF عند نقط البيانات، واللوغاريتم بتاعه هو الـ log-likelihood، والـ NLogL هو سالبه. MLE بيختار الباراميترات اللي تكبّر الـ likelihood (تصغّر NLogL).</div></div></details>
+<details><summary>What is Latin hypercube sampling and why 20 points? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is Latin hypercube sampling and why 20 points?</b><br>The range of each input is split into 20 equal-probability intervals and exactly one point (the centre) is taken in each, with random pairing between inputs. It covers each input uniformly with few points and works for any number of points. 20 is the number required by the assignment.</div><div class="ar"><b>إيه هو Latin hypercube ولماذا 20 نقطة؟</b><br>كل مدى بيتقسم 20 فترة متساوية الاحتمال وبناخد نقطة واحدة بالظبط (المنتصف) من كل فترة مع تزاوج عشوائي بين المدخلات. بيغطي كل مدخل بانتظام بنقط قليلة. 20 هو الرقم المطلوب في التكليف.</div></div></details>
+<details><summary>Why coded variables? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why coded variables?</b><br>Mapping each input to [−1, 1] makes the least-squares problem well conditioned and the coefficients comparable (each is the effect of moving an input over half of its range). The surface is evaluated by mapping physical values to coded ones.</div><div class="ar"><b>ليه استخدمنا متغيرات مرمّزة؟</b><br>تحويل كل مدخل لـ [−1, 1] بيخلّي مسألة المربعات الصغرى مستقرة والمعاملات قابلة للمقارنة (كل معامل هو تأثير تحريك المدخل نصف مداه). والسطح بيتقيّم بتحويل القيم الحقيقية لمرمّزة.</div></div></details>
+<details><summary>Why did you select the quadratic surface? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why did you select the quadratic surface?</b><br>R² = 0.9647 (linear), 0.9801 (bilinear), 0.9980 (quadratic). The gain from bilinear to quadratic (0.018) is much larger than negligible and the adjusted R² (which penalises extra terms) also grows, so the curvature (x1² term) is real: the model is concave in m_hot.</div><div class="ar"><b>ليه اخترت السطح التربيعي؟</b><br>R² = 0.9647 و0.9801 و0.9980. الفرق بين bilinear والتربيعي (0.018) مش صغير والـ adjusted R² (اللي بيعاقب الحدود الزيادة) كمان زاد، فالانحناء (حد x1²) حقيقي: الموديل مقعّر في m_hot.</div></div></details>
+<details><summary>Is R² on 20 points enough to trust the surface? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Is R² on 20 points enough to trust the surface?</b><br>No: R² is computed on the fitting points and the quadratic has 10 coefficients for 20 points. That is why Task 4 validates it out of sample with 20 000 new points: correlation 0.9975, RMSE 0.97 kW, but larger errors outside the DOE box.</div><div class="ar"><b>هل R² على 20 نقطة كفاية نثق في السطح؟</b><br>لأ، R² محسوبة على نقط الـ fit والتربيعي فيه 10 معاملات لـ 20 نقطة. عشان كده Task 4 بيتحقق منه على 20 000 نقطة جديدة: ارتباط 0.9975 وRMSE 0.97 kW، لكن أخطاء أكبر خارج صندوق الـ DOE.</div></div></details>
+<details><summary>Why use exactly the same samples for the model and the surface? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why use exactly the same samples for the model and the surface?</b><br>So that any difference is due to the surface approximation and not to sampling noise (common random numbers).</div><div class="ar"><b>ليه نفس العينات للموديل وللسطح؟</b><br>عشان أي فرق يبقى سببه تقريب السطح مش ضجيج العينات (common random numbers).</div></div></details>
+<details><summary>Why is the surface MC only a few times faster here? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the surface MC only a few times faster here?</b><br>The original model is an analytic, vectorised formula and already takes a few ms for 20 000 samples (3.0 ms vs 1.3 ms for the surface). The benefit of surrogates appears when one model run is expensive (CFD, Simulink, …), because the surface needs only 20 runs.</div><div class="ar"><b>ليه MC على السطح أسرع بمرات قليلة بس؟</b><br>الموديل معادلة تحليلية vectorised وبياخد أصلاً ملّي ثواني (3.0 مقابل 1.3 ms). فايدة السطح بتبان لما تشغيل الموديل الواحد غالي (CFD أو Simulink) لأن السطح محتاج 20 تشغيل بس.</div></div></details>
+<details><summary>Why is the sensitivity of T_hot,in larger than 1? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the sensitivity of T_hot,in larger than 1?</b><br>Q ∝ (T_hot,in − 25), so S = T/(T − 25) = 138/113 = 1.22: a 1 % rise of T gives a larger relative rise of the temperature difference.</div><div class="ar"><b>ليه حساسية T_hot,in أكبر من 1؟</b><br>Q تتناسب مع (T_hot,in − 25) فـ S = T/(T − 25) = 138/113 = 1.22: زيادة 1٪ في T بتدّي زيادة نسبية أكبر في فرق الحرارة.</div></div></details>
+<details><summary>Why is the sensitivity of m_hot less than 1? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the sensitivity of m_hot less than 1?</b><br>Q = ε·C_min·ΔT with C_min = C_hot. More flow increases C_min but also reduces NTU = 1.2A/C_min and hence ε, so the product grows less than proportionally.</div><div class="ar"><b>ليه حساسية m_hot أقل من 1؟</b><br>Q = ε·C_min·ΔT وC_min = C_hot. زيادة التدفق بتزوّد C_min لكن بتقلل NTU فبتقلل ε، فالناتج بيزيد أقل من التناسب.</div></div></details>
+<details><summary>What is RSA and why second-order mean and first-order σ? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is RSA and why second-order mean and first-order σ?</b><br>RSA expands the model in a Taylor series around the mean inputs. The mean needs the second-order term to capture the curvature (Jensen); the variance is approximated with the first-order term Σ(∂g/∂Z)²σ². It needs only 1 + 2·3 model runs.</div><div class="ar"><b>إيه هو RSA وليه متوسط من الدرجة التانية وσ من الدرجة الأولى؟</b><br>RSA بتفرد الموديل بتايلور حوالين متوسط المدخلات. المتوسط محتاج الحد التاني عشان يلتقط الانحناء (Jensen)، والتباين بيتقرّب بالدرجة الأولى Σ(∂g/∂Z)²σ². ومحتاجة 1 + 2·3 تشغيلات بس.</div></div></details>
+<details><summary>How did you choose the step δ and why are the results so similar? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>How did you choose the step δ and why are the results so similar?</b><br>I compared mean and σ of each δ with the original-model MC and took the closest (δ = 0.1). The results are nearly identical because the model is smooth at the mean point, so every step approximates the derivatives well; the remaining −5 % in σ comes from neglecting higher-order terms, not from the step.</div><div class="ar"><b>إزاي اخترت الخطوة δ وليه النتايج متقاربة جداً؟</b><br>قارنت المتوسط وσ لكل δ بـ MC الأصلي واخترت الأقرب (δ = 0.1). النتايج متقاربة لأن الموديل ناعم عند المتوسط فكل خطوة بتقرّب المشتقات كويس؛ والـ −5٪ المتبقية في σ سببها إهمال الحدود العليا مش الخطوة.</div></div></details>
+<details><summary>What would happen with a very small step, e.g. 1e-10? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What would happen with a very small step, e.g. 1e-10?</b><br>Round-off error: the difference of two almost equal numbers loses significant digits and the derivative becomes noisy. Too large a step gives truncation error. The five steps used (0.001–0.1) are in the safe range.</div><div class="ar"><b>إيه اللي هيحصل لو الخطوة صغيرة جداً زي 1e-10؟</b><br>خطأ تقريب (round-off): طرح رقمين متقاربين جداً بيضيّع أرقام معنوية والمشتقة بتبقى مشوشة. والخطوة الكبيرة بتدّي خطأ اقتطاع. الخطوات الخمس (0.001–0.1) في المنطقة الآمنة.</div></div></details>
+<details><summary>What is the kink at C_r = 1 and why does it matter? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is the kink at C_r = 1 and why does it matter?</b><br>At C_r = 1 the stream that is C_min changes, so the derivative of Q changes abruptly. Polynomial surfaces are smooth and cannot follow it; this is one reason for the residual surface error near the kink. At the mean point C_r = 0.68, so RSA is unaffected unless the step is large enough to cross it.</div><div class="ar"><b>إيه هو الكسر عند C_r = 1 وليه مهم؟</b><br>عند C_r = 1 بيتبدل التيار اللي هو C_min فمشتقة Q بتتغير فجأة. الأسطح كثيرات الحدود ناعمة وما تقدرش تتبعه؛ وده سبب من أسباب الخطأ المتبقي. عند المتوسط C_r = 0.68 فالـ RSA مش متأثرة إلا لو الخطوة كبيرة لدرجة تعدّي الكسر.</div></div></details>
+<details><summary>Why the limits m ≥ 0.1 kg/s and T_hot,in ≥ 25 °C? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why the limits m ≥ 0.1 kg/s and T_hot,in ≥ 25 °C?</b><br>Flows cannot be zero or negative (NTU would blow up) and the hot inlet cannot be colder than the cold inlet (25 °C), otherwise Q would be negative. With the given distributions the limits practically never act.</div><div class="ar"><b>ليه حدود m ≥ 0.1 وT ≥ 25؟</b><br>التدفق ما ينفعش يبقى صفر أو سالب (NTU هتطلع كبيرة جداً) والساخن ما ينفعش يبقى أبرد من البارد (25 °م) وإلا Q تبقى سالبة. مع التوزيعات المعطاة الحدود دي عملياً ما بتشتغلش.</div></div></details>
+<details><summary>Which method would you recommend? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Which method would you recommend?</b><br>For this cheap analytic model: direct Monte Carlo. For an expensive model: surface MC if the whole distribution is needed (but validate it and stay inside the DOE box), RSA if only mean and σ are needed with the fewest runs.</div><div class="ar"><b>أنهي طريقة هتنصح بيها؟</b><br>لهذا الموديل الرخيص: Monte Carlo المباشرة. ولموديل غالي: MC على السطح لو محتاج التوزيع كله (مع التحقق من السطح والبقاء جوه صندوق الـ DOE)، وRSA لو محتاج المتوسط وσ بأقل عدد تشغيلات.</div></div></details>
+
+</section>
+
+<section id="gloss">
+<h2>10. Glossary / مصطلحات</h2>
+<table><tr><th>Term</th><th>EN</th><th>عربي</th></tr>
+<tr><td>DOE</td><td>Design of experiments: choosing the points where the model is run</td><td>تصميم التجارب: اختيار النقط اللي بنشغّل عندها الموديل</td></tr>
+<tr><td>LHS</td><td>Latin hypercube sampling: one point in each of N equal-probability intervals per input</td><td>نقطة واحدة في كل فترة من N فترة متساوية الاحتمال لكل مدخل</td></tr>
+<tr><td>Coded level</td><td>Input mapped to [−1, 1]</td><td>المدخل محوّل لـ [−1, 1]</td></tr>
+<tr><td>Response surface</td><td>Cheap polynomial approximating the model</td><td>كثير حدود رخيص بيقرّب الموديل</td></tr>
+<tr><td>R²</td><td>1 − SSE/SST; fraction of variance explained</td><td>نسبة التباين اللي بيفسرها السطح</td></tr>
+<tr><td>Adjusted R²</td><td>R² penalised for the number of terms</td><td>R² معدّلة بعدد الحدود</td></tr>
+<tr><td>Bilinear</td><td>Linear terms plus two-factor interactions</td><td>حدود خطية + حدود تفاعل بين متغيرين</td></tr>
+<tr><td>Quadratic</td><td>Bilinear plus squared terms</td><td>bilinear + حدود تربيعية</td></tr>
+<tr><td>Extrapolation</td><td>Using the surface outside the DOE bounds</td><td>استخدام السطح خارج حدود الـ DOE</td></tr>
+<tr><td>Sensitivity S</td><td>(Z/Y)·∂Y/∂Z: % change of Y per 1 % change of Z</td><td>نسبة تغيّر Y لكل 1٪ تغيّر في Z</td></tr>
+<tr><td>RSA</td><td>Approximated response sensitivity analysis (Taylor-based mean and σ)</td><td>تقريب المتوسط وσ بتايلور</td></tr>
+<tr><td>Central difference</td><td>(f(x+h) − f(x−h))/(2h), error O(h²)</td><td>فرق مركزي</td></tr>
+<tr><td>NTU, ε, C_r</td><td>Transfer units, effectiveness, capacity ratio</td><td>وحدات النقل، الفعالية، نسبة السعات</td></tr>
+<tr><td>CPU time</td><td>Processor time (average of repetitions)</td><td>زمن المعالج (متوسط تكرارات)</td></tr>
+<tr><td>rng(2026)</td><td>Fixes the random seed</td><td>تثبيت الـ seed</td></tr></table>
+</section>
+</main>
+<footer>Assignment E · Dataset E-3 · generated for study / preparation of the oral exam · أُعدّ للمذاكرة والتحضير للامتحان الشفهي</footer>
+<script>
+(function(){
+  var b=document.body,bt={both:document.getElementById('b-both'),en:document.getElementById('b-en'),ar:document.getElementById('b-ar')};
+  function set(m){b.classList.remove('only-en','only-ar');if(m==='en')b.classList.add('only-en');if(m==='ar')b.classList.add('only-ar');
+    for(var k in bt)bt[k].classList.toggle('on',k===m);try{localStorage.setItem('lang',m)}catch(e){}}
+  bt.both.onclick=function(){set('both')};bt.en.onclick=function(){set('en')};bt.ar.onclick=function(){set('ar')};
+  var s='both';try{s=localStorage.getItem('lang')||'both'}catch(e){}set(s);
+})();
+</script>
+<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:999;background:#ffd23f;color:#1d1a2f;border:3px solid #1d1a2f;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #1d1a2f">🏠 معمل E3</a>
+</body>
+</html>

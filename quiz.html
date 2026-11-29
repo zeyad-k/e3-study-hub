@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الكويز – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/questions.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🎯</span><h1>تحدّي الكويز</h1><p id="intro"></p></div>
+<div class="card yellow" id="menu"><h3>اختار الجولة</h3><div class="row" id="modes"></div></div>
+<div id="game" hidden>
+  <div class="row" style="justify-content:space-between"><b id="count"></b><b id="score"></b><b id="streak"></b></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card" id="qbox"></div>
+  <div class="row" style="justify-content:space-between"><button class="btn" id="quit">الرئيسية للكويز</button><button class="btn yellow" id="next" disabled>التالي ←</button></div>
+</div>
+<div id="result"></div>
+</main>
+<script>
+document.getElementById('intro').textContent = `${BANK.length} سؤال. كل إجابة ومعاها الشرح. فوق 80% يبقى إنت في الأمان.`;
+let list = [], i = 0, score = 0, streak = 0, wrong = [], full = false;
+const $ = id => document.getElementById(id);
+function addMode(label, fn, cls) { const b = document.createElement('button'); b.className = 'btn ' + (cls || ''); b.textContent = label; b.onclick = fn; $('modes').appendChild(b); }
+addMode(`🏆 الامتحان الكامل (${BANK.length})`, () => start(shuffle(BANK), true), 'pink');
+addMode('⚡ جولة سريعة (10)', () => start(shuffle(BANK).slice(0, 10)), 'teal');
+[...new Set(BANK.map(q => q.c))].forEach(c => addMode(c, () => start(shuffle(BANK.filter(q => q.c === c)))));
+function start(qs, isFull) { list = qs; full = !!isFull; i = score = streak = 0; wrong = []; $('menu').hidden = true; $('result').innerHTML = ''; $('game').hidden = false; show(); }
+function show() {
+  const box = $('qbox'); box.innerHTML = `<span class="tag">${list[i].c}</span>`;
+  $('next').disabled = true; status();
+  renderMCQ(box, list[i], ok => { if (ok) { score++; streak++; } else { streak = 0; wrong.push(list[i]); } $('next').disabled = false; status(); });
+}
+function status() {
+  $('count').textContent = `سؤال ${i + 1} / ${list.length}`; $('score').textContent = `⭐ ${score}`;
+  $('streak').textContent = streak > 1 ? `🔥 ${streak} ورا بعض` : '';
+  $('prog').style.width = (i / list.length * 100) + '%';
+}
+$('next').onclick = () => { if (++i < list.length) show(); else finish(); };
+$('quit').onclick = () => { $('game').hidden = true; $('menu').hidden = false; };
+function finish() {
+  $('game').hidden = true; $('menu').hidden = false;
+  const p = Math.round(score / list.length * 100);
+  if (full && p > Store.get('quizBest', 0)) Store.set('quizBest', p);
+  if (p >= 80) confetti(140);
+  const face = p >= 90 ? '🏆 وحش! جاهز للدكتور' : p >= 80 ? '😎 ممتاز' : p >= 60 ? '🙂 كويس، راجع الغلطات' : '💪 ارجع للدروس وجرّب تاني';
+  $('result').innerHTML = `<div class="card green"><h2>${face}</h2><p><b>${score} من ${list.length} (${p}%)</b></p></div>`;
+  if (wrong.length) {
+    const b = document.createElement('button'); b.className = 'btn pink'; b.textContent = `🔁 أعيد الغلط بس (${wrong.length})`;
+    const retry = wrong.slice(); b.onclick = () => start(shuffle(retry)); $('result').firstChild.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أسئلة الشفوي – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<style>
+  .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+  .flash .en{font-size:21px;font-weight:700;display:block}
+  .ans{border-top:3px dashed var(--ink);margin-top:16px;padding-top:12px}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🃏</span><h1>كروت الشفوي</h1><p><b>جاوب بصوت عالي بالإنجليزي الأول</b>، وبعدين اقلب الكارت وقارن. كن صريح مع نفسك 😄</p></div>
+<div class="row" style="justify-content:center">
+  <button class="btn teal" id="all">كل الكروت</button><button class="btn pink" id="todo">اللي لسه بس</button><button class="btn" id="mix">🔀 لخبط</button><button class="btn small" id="wipe">امسح التقييم</button>
+</div>
+<p style="text-align:center"><b id="info"></b></p><div class="bar"><i id="prog"></i></div>
+<div class="card yellow flash" id="card" tabindex="0"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="no">😅 لسه</button><button class="btn yellow" id="flip">🔄 اقلب</button><button class="btn green" id="yes">😎 عرفتها</button></div>
+</main>
+<script>
+/* [English question, Arabic answer, English answer to say] */
+const C = [
+['What is the goal of your assignment?','نقارن 3 طرق لتقدير متوسط وσ لـ Q من حيث الدقة والتكلفة.','To compare Monte Carlo, a response surface and RSA for estimating the uncertainty of Q.'],
+['What is uncertainty quantification?','إننا نعرف عدم التأكد في المدخلات بيتنقل إزاي للناتج.','Propagating the uncertainty of the inputs to the output.'],
+['Explain the effectiveness–NTU method.','ε = الحرارة الفعلية ÷ القصوى، وبتعتمد على NTU وC_r. وQ = ε·C_min·ΔT_max.','Effectiveness is the actual over the maximum heat transfer; it depends on NTU and the capacity ratio.'],
+['What does NTU represent physically?','حجم المبادل (UA) بالنسبة لسعة التيار الأضعف.','The size of the exchanger relative to the minimum capacity rate.'],
+['Why is there a kink in the model?','عند C_r = 1 التيار اللي هو C_min بيتبدّل، فالمشتقة بتتغير فجأة.','The minimum-capacity stream switches, so the slope changes.'],
+['What is maximum likelihood estimation?','اختيار المعاملات اللي بتعظّم احتمال البيانات المشاهدة (أو مجموع لوغاريتم الكثافة).','We choose the parameters that maximise the sum of the log densities of the data.'],
+['Why did you choose the Normal distribution?','أكبر log-likelihood (151.4)، ومناسب لهيستوجرام شبه متماثل.','It has the largest log-likelihood and matches the nearly symmetric histogram.'],
+['What are the limits of that fit?','سنة داتا واحدة، ومفترضين القيم اليومية مستقلة ومن نفس التوزيع، من غير اختبار goodness-of-fit رسمي.','One year of data, assumed independent and identically distributed; no formal goodness-of-fit test.'],
+['What is a design of experiments?','اختيار منظّم لنقط المدخلات عشان ناخد أكبر معلومة بأقل تقييمات.','A planned choice of input points to get the most information with few evaluations.'],
+['How does Latin hypercube sampling work?','كل مدى بيتقسم N خانة متساوية الاحتمال، نقطة في كل خانة، ومزاوجة عشوائية.','Each range is split into N intervals, each used exactly once, randomly paired.'],
+['LHS versus full factorial?','factorial: كل التوليفات وعددها بيكبر أسياً. LHS: عدد النقط نختاره، ومستويات أكتر لكل مدخل، بس مش بيضمن الأركان.','Factorial grows exponentially; LHS has any number of runs and many levels, but may miss corners.'],
+['What is an inscribed central composite design?','نقط factorial جوّه، ومحورية على الحدود، ومركز. بتقدّر الانحناء من غير ما تطلع برّه الحدود.','A CCD scaled so the axial points lie on the bounds and the factorial points inside.'],
+['What is a response surface?','دالة بسيطة (متعددة حدود هنا) بتقرّب الموديل جوّه مدى معين.','A cheap approximation of the model, valid inside the design space.'],
+['How are the coefficients found?','بالـ least squares: بنصغّر مجموع مربعات البواقي. في MATLAB: X\\y.','By least squares, minimising the sum of squared residuals.'],
+['Why use coded variables?','كل المدخلات على نفس المقياس: المعاملات تتقارن، والحسابات مستقرة عددياً.','Same scale: comparable coefficients and better numerical conditioning.'],
+['Define R-squared and its weakness.','1 − SSE/SST. عمره ما بيقل بإضافة حدود، وما بيقيسش الدقة على نقط جديدة.','Fraction of explained variance; it never decreases with more terms.'],
+['Why quadratic and not bilinear?','R² زاد من 0.980 لـ 0.998، وadjusted R² من 0.971 لـ 0.996، وفيه انحناء واضح في m_hot.','The improvement is significant and there is clear curvature in the hot flow.'],
+['How would you validate the surface?','على نقط مستقلة ما دخلتش في التركيب. في Task 4: RMSE = 0.97 kW وcorr = 0.9975 على 20,000 عينة.','On independent points; Task 4 gives an RMSE of 0.97 kW.'],
+['How does Monte Carlo simulation work?','عينات من توزيعات المدخلات، تقييم الموديل، وإحصاء على النواتج.','Sample the inputs, evaluate the model, and compute statistics of the output.'],
+['How do you know 20,000 samples are enough?','الخطأ المعياري للمتوسط ≈ 9/√20000 ≈ 0.064 kW، وده أصغر بكتير من فرق السطح (0.69).','The standard error of the mean is about 0.06 kilowatts.'],
+['Why must both methods use the same samples?','عشان نعزل خطأ السطح عن ضوضاء العشوائية.','To isolate the surrogate error from sampling noise.'],
+['When is a surrogate really useful?','لما التقييم الواحد غالي، ونحتاج آلاف التقييمات (UQ أو optimization).','When each model run is expensive and many evaluations are needed.'],
+['What is a local sensitivity coefficient?','S = (Z/Y)·∂Y/∂Z عند نقطة معينة: نسبة تغير الناتج لنسبة تغير المدخل.','The relative change of the output per relative change of an input, at one point.'],
+['Local versus global sensitivity?','المحلية: مشتقة عند نقطة. العالمية: على المدى كله وبتوزيعات المدخلات (مثلاً مؤشرات Sobol).','Local uses derivatives at one point; global covers the whole input distribution.'],
+['Why does the hot flow dominate the variance?','حاصل ضرب (المشتقة × σ) ليه هو الأكبر: 7.46 مقابل 3.81 للحرارة و1.51 للبارد.','Its derivative times standard deviation is the largest.'],
+['Derive the RSA mean and variance.','تايلور حوالين المتوسط وناخد التوقع: E[g] ≈ g + ½Σg″σ². وللتباين نكتفي بالحد الخطي: Σg′²σ².','Expand in a Taylor series about the mean and take the expectation and variance.'],
+['Why is the RSA sigma about 5% low?','صيغة الدرجة الأولى بتهمل مساهمة الانحناء والتفاعلات في التباين.','The first-order variance neglects curvature and interaction terms.'],
+['Does the step size matter here?','قليل جداً: خطأ σ بين −5.83% و−5.43%. اخترنا 0.1 كأقرب للمرجع.','Very little; the error is dominated by the truncation of the series.'],
+['What assumptions does your study make?','مدخلات مستقلة، m_cold وT طبيعيين، A ثابتة، U ثابت = 1.2، ودخول البارد 25°C.','Independent inputs, fixed area, constant overall coefficient and cold inlet temperature.'],
+['Which method would you recommend?','هنا MC المباشر لأن الموديل رخيص. لو غالي: السطح لو محتاج التوزيع، وRSA لو محتاج μ وσ بسرعة.','Direct Monte Carlo here; a surrogate or RSA for expensive models.']
+];
+let order = C.map((_, i) => i), pos = 0, flipped = false;
+const $ = id => document.getElementById(id);
+const known = () => Store.get('cards', {});
+function draw() {
+  const k = known(), n = C.filter((_, i) => k[i]).length;
+  $('prog').style.width = n / C.length * 100 + '%';
+  if (!order.length) { $('card').innerHTML = '<h2>🎉 مفيش كروت فاضلة!</h2><p>دوس «كل الكروت» للمراجعة.</p>'; $('info').textContent = `عرفت ${n} من ${C.length}`; return; }
+  pos = (pos + order.length) % order.length;
+  const i = order[pos], c = C[i];
+  $('info').textContent = `كارت ${pos + 1} / ${order.length} · عرفت ${n} من ${C.length}`;
+  $('card').innerHTML = `<div>${k[i] ? '<span class="tag green">عرفتها</span>' : '<span class="tag pink">لسه</span>'}</div>
+    <span class="en ltr">${c[0]}</span>` + (flipped ? `<div class="ans"><p>${c[1]}</p><div class="say">${c[2]}</div></div>` : '<p style="color:var(--muted)">دوس على الكارت عشان تشوف الإجابة</p>');
+}
+function flip() { flipped = !flipped; draw(); }
+function rate(v) {
+  if (!order.length) return;
+  const k = known(); k[order[pos]] = v; Store.set('cards', k);
+  if (v) confetti(14);
+  pos++; flipped = false; draw();
+}
+$('card').onclick = flip; $('flip').onclick = flip;
+$('card').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+$('yes').onclick = () => rate(true); $('no').onclick = () => rate(false);
+$('all').onclick = () => { order = C.map((_, i) => i); pos = 0; flipped = false; draw(); };
+$('todo').onclick = () => { const k = known(); order = C.map((_, i) => i).filter(i => !k[i]); pos = 0; flipped = false; draw(); };
+$('mix').onclick = () => { order = shuffle(order); pos = 0; flipped = false; draw(); };
+$('wipe').onclick = () => { if (confirm('أمسح تقييم كل الكروت؟')) { Store.set('cards', {}); draw(); } };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حكاية الرياح والشك – AMMADOS</title>
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1d2433; --muted:#5b6578; --line:#e3dfd3;
+  --accent:#0f766e; --accent2:#b45309; --ok:#15803d; --okbg:#dcfce7; --bad:#b91c1c; --badbg:#fee2e2;
+  --term:#eef6f5; --story:#fff9ec; --storyline:#f1d9a6; --code:#f1f5f9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141c; --card:#1a2030; --ink:#e8ecf4; --muted:#9aa5bb; --line:#2a3246;
+    --accent:#34d399; --accent2:#fbbf24; --ok:#4ade80; --okbg:#10321f; --bad:#f87171; --badbg:#3a1616;
+    --term:#16262b; --story:#2a2414; --storyline:#5a4a1e; --code:#222a3b;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.95;font-size:17px}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;flex:1;min-width:200px}
+.bar{flex:2;min-width:160px;height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.score{font-size:14px;color:var(--muted);white-space:nowrap}
+.layout{display:flex;gap:20px;max-width:1280px;margin:0 auto;padding:16px}
+nav.side{width:260px;flex:none;position:sticky;top:64px;align-self:flex-start;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+nav.side a{display:flex;justify-content:space-between;gap:6px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.6}
+nav.side a:hover{background:var(--term)}
+nav.side a .b{font-size:12px;color:var(--muted);white-space:nowrap}
+nav.side a.done .b{color:var(--ok);font-weight:700}
+main{flex:1;min-width:0}
+section.ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:26px}
+.chhead{display:flex;gap:14px;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:12px}
+.chhead .em{font-size:42px;line-height:1}
+.chhead h2{margin:0;font-size:24px}
+.chhead .lec{color:var(--muted);font-size:13px}
+.story{background:var(--story);border:1px solid var(--storyline);border-radius:14px;padding:6px 20px;margin:12px 0}
+.story p{margin:10px 0}
+.story .who{font-weight:700;color:var(--accent2)}
+.story q{quotes:"«" "»"}
+.lesson{border-right:5px solid var(--accent);background:var(--term);padding:8px 14px;border-radius:8px;margin:12px 0}
+h3{margin:22px 0 8px;font-size:19px;color:var(--accent)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.term{background:var(--term);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.8}
+.term .en{display:block;direction:ltr;text-align:left;font-weight:700;color:var(--accent);font-family:Consolas,"Courier New",monospace;font-size:14.5px}
+.f,code{direction:ltr;unicode-bidi:embed;display:inline-block;font-family:Consolas,"Courier New",monospace;background:var(--code);padding:0 6px;border-radius:6px;font-size:.92em}
+.fb{display:block;direction:ltr;text-align:left;font-family:Consolas,"Courier New",monospace;background:var(--code);padding:6px 12px;border-radius:8px;margin:8px 0;overflow-x:auto;font-size:15px}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--card)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:16px;line-height:1.7;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.dim{opacity:.7}
+.exp{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--term);font-size:15.5px}
+.exp.good{border-right:5px solid var(--ok)}
+.exp.wrong{border-right:5px solid var(--bad)}
+.sum{padding:10px 14px;border-radius:12px;background:var(--term);margin-top:10px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button.btn{font:inherit;font-size:15px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:6px 16px;cursor:pointer}
+@media (prefers-color-scheme: dark){button.btn{color:#062}}
+button.btn.alt{background:var(--accent2)}
+#gloss input{width:100%;font:inherit;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+table.t{border-collapse:collapse;margin:10px 0;direction:ltr;font-size:15px}
+table.t td,table.t th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.warn{border-right:5px solid var(--accent2);background:var(--story);padding:8px 14px;border-radius:8px;margin:12px 0}
+@media (max-width:900px){nav.side{display:none}.layout{padding:10px}section.ch{padding:14px 14px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🌬️ حكاية الرياح والشك — كورس AMMADOS (الجزء A)</h1>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="score" id="pscore">0 / 0</div>
+</header>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const CHAPTERS=[];
+CHAPTERS.push({
+id:"c0",num:0,em:"🗺️",title:"خريطة الكورس: نموذج، شك، وتحسين",lec:"المحاضرة A0 – مقدمة الكورس",
+story:[
+`في وادٍ صغير جنب جنوة اسمه <b>«وادي الريح»</b>، وصل <span class="who">كريم</span> الطالب الجديد في أول يوم شغل له في مزرعة رياح عائلة العم منصور. استقبلته <span class="who">م. ليلى</span> المهندسة الخبيرة وقالتله: <q>الكورس بتاعك (AMMADOS) معناه: طرق متقدمة للمراقبة والتصميم. إحنا في الجزء A هنتعلم حاجتين بس: إزاي نحسب الشك، وإزاي نختار أحسن تصميم.</q>`,
+`قالتله: <q>تخيّل إن عندنا توربينة رياح. عايزين نعرف هتنتج كام كيلوواط وهتكسب كام يورو. أنا هكتب معادلة (ده اسمه <b>model</b>)، وأدخّل فيها سرعة الريح وكثافة الهواء وسعر الكهربا، وتطلعلي الإيراد. لما أشغّل المعادلة على الكمبيوتر ده اسمه <b>simulation</b>.</q>`,
+`كريم سأل: <q>طيب ما نحط متوسط سرعة الريح ونخلص؟</q> ضحكت ليلى: <q>الريح مش ثابتة، وسعر الكهربا بيتغير، وكثافة الهواء بتتغير مع الطقس. المدخلات دي <b>غير يقينية (uncertain)</b>. لو حطيت رقم واحد لكل مدخل هتاخد رقم واحد للإيراد وده كدب مريح. الصح إننا نطلّع <b>توزيع احتمالي</b> للإيراد. ده شغل <b>Uncertainty Quantification (UQ)</b>.</q>`,
+`وكملت: <q>وبعد ما نعرف الشك، عايزين نختار أحسن حجم للتوربينة: مساحة الريشة وقدرة المولّد. ده شغل <b>Optimization</b>: في دالة هدف (<b>objective function</b>) عايزين نكبّرها أو نصغّرها، ومتغيرات تصميم (<b>design variables</b>) بنلعب فيها، وقيود (<b>constraints</b>) لازم نحترمها.</q>`,
+`<b>خريطة الرحلة اللي هنمشيها بالترتيب:</b> احتمالات وإحصاء ← أنواع الشك وتحليل الحساسية وANOVA ← Monte Carlo ← الطرق التقريبية (Taylor وPCE) ← تصميم التجارب DoE وسطوح الاستجابة RSM ← التحسين (عادي، بقيود، عشوائي PSO/GA، متعدد الأهداف) ← التصميم المتين (Robust) والاعتمادية (Reliability) ← تطبيقات حقيقية ← وفي الآخر مشروعك Assignment C (توربينة الرياح، Dataset C-3).`
+],
+lesson:"الكورس كله سلسلة واحدة: <b>model</b> بيحسب ← مدخلاته فيها <b>شك</b> ← نقيس أثر الشك (UQ) ← نختار تصميم يكون أحسن وأأمن (Optimization).",
+terms:[
+["Model","معادلات أو كود بيمثّل نظام حقيقي (مثلاً: قدرة التوربينة = ½·Cp·ρ·A·v³)."],
+["Simulation","تشغيل الـ model على الكمبيوتر بمدخلات معينة عشان نطلّع مخرجات."],
+["Input / Output","مدخلات النموذج (سرعة الريح، ρ، السعر) ومخرجاته (القدرة، الإيراد)."],
+["Deterministic","نفس المدخلات تدّي نفس المخرجات دايماً، مفيش عشوائية."],
+["Stochastic / Random","فيه عشوائية: نفس الظروف ممكن تدّي نتايج مختلفة، بنوصفها بالاحتمالات."],
+["Uncertainty","عدم اليقين في قيمة مدخل أو في صحة النموذج نفسه."],
+["Uncertainty Quantification (UQ)","علم قياس أثر الشك في المدخلات على المخرجات (متوسط، انحراف معياري، توزيع…)."],
+["Design variable","متغير إحنا اللي بنختاره وبنتحكم فيه (مساحة الريشة A، القدرة المقدرة P_rated)."],
+["Objective function","الدالة اللي بنسعى نصغّرها أو نكبّرها (مثلاً: ناقص الربح السنوي)."],
+["Constraint","شرط لازم يتحقق (مثلاً: متوسط القدرة ≥ 70 kW)."],
+["Optimization","البحث عن قيم متغيرات التصميم اللي تدّي أحسن قيمة للدالة الهدف مع احترام القيود."],
+["Black box","نتعامل مع النموذج كصندوق أسود: ندّيله مدخلات ونستلم مخرجات من غير ما نغيّر في داخله."],
+["Surrogate model / Metamodel","نموذج بديل سريع وبسيط يقلّد النموذج الأصلي البطيء (زي سطح الاستجابة RSM)."],
+["CPU time","وقت الحساب على المعالج؛ مهم لأن Monte Carlo بيشغّل النموذج آلاف المرات."]
+],
+mcq:[
+{q:"إيه الفرق الأساسي بين النموذج <b>Deterministic</b> والنموذج <b>Stochastic</b>؟",o:["الـ Deterministic نفس المدخلات تدّي دايماً نفس المخرجات، أما الـ Stochastic فيه عشوائية","الـ Deterministic دايماً أدق من الـ Stochastic","الـ Stochastic ما بيستخدمش معادلات خالص","الـ Deterministic ما بيقبلش أكتر من مدخل واحد"],a:0,e:"في الـ deterministic مفيش عنصر عشوائي؛ لو كررت التشغيل بنفس المدخلات هتاخد نفس الرقم."},
+{q:"ليه ما ينفعش نحسب إيراد التوربينة بمتوسط سرعة الريح بس؟",o:["لأن المدخلات غير يقينية والنموذج غير خطي، فمتوسط المخرج ≠ المخرج عند متوسط المدخل","لأن المتوسط صعب الحساب","لأن سرعة الريح ثابتة","لأن النموذج مالوش معادلات"],a:0,e:"القدرة تتناسب مع v³ (غير خطية)، فالمتوسط المحسوب بالتوزيع أكبر من القيمة عند متوسط السرعة (ده بنسميه Jensen's inequality وهنشوفه في المشروع)."},
+{q:"في مسألة تحسين التوربينة، <b>مساحة الريشة A</b> هي:",o:["Design variable","Constraint","Random output","Surrogate model"],a:0,e:"A بنختارها إحنا ونغيّرها عشان نحسّن الأداء، فهي متغير تصميم."},
+{q:"الشرط «متوسط القدرة لازم يكون ≥ 70 kW» بيتسمى:",o:["Constraint (قيد)","Objective function","Design variable","Probability density"],a:0,e:"القيد شرط لازم يتحقق في الحل، أما الدالة الهدف فهي اللي بنحسّنها."},
+{q:"إيه الغرض من الـ <b>Surrogate model</b>؟",o:["يقلّد النموذج الأصلي بحساب أسرع بكتير","يزوّد الشك في المدخلات","يحذف القيود","يحوّل المسألة لـ deterministic بالسحر"],a:0,e:"لما النموذج الأصلي غالي (زي Simulink بيأخذ ~7000 ثانية)، بنبني بديل بسيط (polynomial) ونشغّله ملايين المرات."}
+]
+});
+
+CHAPTERS.push({
+id:"c1",num:1,em:"🎲",title:"الاحتمالات من الصفر: الفضاء، الحدث، والمتغير العشوائي",lec:"المحاضرة A1 – Introduction to Probability and Statistics (الجزء 1)",
+story:[
+`العم منصور جه يسأل: <q>هل بكرة هتبقى فيه ريح قوية؟</q> قالتله ليلى: <q>أنا مش هقولك آه أو لأ، هقولك <b>احتمال</b> كام. الاحتمال رقم بين 0 (مستحيل) و1 (أكيد).</q>`,
+`كريم سأل: <q>الرقم ده جايبينه منين؟</q> ليلى: <q>فيه مدرستين. المدرسة التكرارية <b>(Frequentist)</b>: لو كررت التجربة مرات كتير جداً، الاحتمال هو النسبة اللي حصل فيها الحدث. المدرسة <b>البايزية (Bayesian)</b>: الاحتمال هو درجة اعتقادي في الحدث، وبحدّثه لما تيجي بيانات جديدة.</q>`,
+`وبدأت تبني المفاهيم بالترتيب: <q>نبدأ بـ <b>Sample space Ω</b>: مجموعة كل النتايج الممكنة. مثلاً لو بقيس سرعة الريح، Ω = كل الأرقام الموجبة. <b>Event</b> أو الحدث: مجموعة جزئية من Ω، مثلاً «السرعة أكبر من 12 m/s». عشان نقدر نقيس الاحتمال بشكل سليم رياضياً بنحتاج <b>σ-algebra (σ-field)</b>: عيلة من الأحداث بنسمح بحساب احتمالها، بتقبل الاتحاد والمكمّل. والثلاثية (Ω، σ-field، P) هي <b>Probability space</b>.</q>`,
+`<q>أما <b>Random variable X</b> فهي دالة بتحوّل نتيجة التجربة لرقم. لو الرقم متقطع (عدد أيام الريح) نوصفها بـ <b>PMF</b> (Probability Mass Function) اللي بتدّي احتمال كل قيمة. لو متصل (سرعة الريح) نوصفها بـ <b>PDF</b> (Probability Density Function) f(x) واللي الاحتمال فيها هو المساحة تحت المنحنى. وفي الحالتين فيه <b>CDF</b> F(x) = P(X ≤ x) وهي بتزيد من 0 لـ 1.</q>`,
+`كريم لاحظ: <q>يعني قيمة الـ PDF نفسها ممكن تعدّي 1؟</q> <span class="who">ليلى:</span> <q>أيوه! الـ PDF كثافة مش احتمال. الاحتمال هو المساحة، ومساحة الكل = 1.</q>`
+],
+lesson:"احتمال ∈ [0,1]. المتغير العشوائي يتوصف بـ PDF (متصل) أو PMF (متقطع)، والـ CDF هي المساحة المتراكمة. الاحتمال = مساحة تحت PDF.",
+terms:[
+["Probability","رقم بين 0 و1 بيقيس فرصة حدوث حدث."],
+["Frequentist interpretation","الاحتمال = النسبة المتوقعة للحدوث لو كررنا التجربة عدد لا نهائي من المرات."],
+["Bayesian interpretation","الاحتمال = درجة اعتقاد، بتتحدّث بالبيانات الجديدة."],
+["Sample space (Ω)","مجموعة كل النتايج الممكنة للتجربة."],
+["Event","مجموعة جزئية من الـ sample space (نتيجة أو أكتر)."],
+["σ-algebra (σ-field)","عيلة من الأحداث مقفولة على المكمّل والاتحاد العدود؛ هي اللي بنعرّف عليها الاحتمال."],
+["Probability space","الثلاثية (Ω, σ-field, P): فضاء النتايج + الأحداث المسموحة + دالة الاحتمال."],
+["Random variable (RV)","دالة بتحوّل نتيجة تجربة عشوائية لرقم حقيقي."],
+["Discrete / Continuous RV","متقطع (قيم معدودة) أو متصل (أي قيمة في فترة)."],
+["PMF","Probability Mass Function: احتمال كل قيمة في المتغير المتقطع."],
+["PDF f(x)","Probability Density Function: كثافة الاحتمال للمتغير المتصل. P(a≤X≤b)=∫f dx ومساحتها الكلية 1."],
+["CDF F(x)","Cumulative Distribution Function: F(x)=P(X≤x)، دالة غير متناقصة من 0 لـ 1."],
+["Axioms of probability","P(A)≥0، P(Ω)=1، واحتمال اتحاد أحداث منفصلة = مجموع احتمالاتها."]
+],
+mcq:[
+{q:"الـ <b>CDF</b> F(x) تساوي:",o:["P(X ≤ x)","P(X = x)","مشتقة الـ PDF","1 − PDF"],a:0,e:"الـ CDF هي احتمال إن X تكون أصغر من أو تساوي x. والـ PDF هي مشتقة الـ CDF (وليس العكس)."},
+{q:"أيّ جملة صحيحة عن الـ <b>PDF</b> لمتغير متصل؟",o:["ممكن قيمتها تعدّي 1 ولكن المساحة تحتها = 1","قيمتها دايماً بين 0 و1","هي احتمال إن X تساوي x بالظبط","لازم تكون متماثلة حوالين الصفر"],a:0,e:"الـ PDF كثافة؛ ممكن تكون كبيرة في فترة ضيقة. الاحتمال الفعلي هو المساحة."},
+{q:"عدد أيام الريح القوية في الشهر (0، 1، 2، …) بيتوصف بـ:",o:["PMF","PDF","Covariance","Hessian"],a:0,e:"القيم متقطعة ومعدودة، فبنستخدم Probability Mass Function."},
+{q:"التفسير <b>التكراري Frequentist</b> للاحتمال بيقول إن:",o:["الاحتمال هو النسبة طويلة المدى لتكرار الحدث","الاحتمال هو اعتقاد شخصي بيتحدّث بالبيانات","الاحتمال دايماً 0.5","الاحتمال بيتحدد بالـ σ-field بس"],a:0,e:"التفسير البايزي هو اللي بيتكلم عن درجة الاعتقاد."},
+{q:"الـ <b>Probability space</b> بتتكوّن من:",o:["Ω و σ-field ودالة الاحتمال P","المتوسط والانحراف المعياري فقط","PDF و CDF فقط","المتغيرات المستقلة والتابعة"],a:0,e:"(Ω, F, P)."},
+{q:"أي من دول <b>مش</b> من بديهيات الاحتمال؟",o:["P(A) ≤ 0 لأي حدث","P(Ω) = 1","P(A) ≥ 0","احتمال اتحاد أحداث منفصلة = مجموع احتمالاتها"],a:0,e:"الاحتمال لازم يكون ≥ 0 مش ≤ 0."}
+]
+});
+
+CHAPTERS.push({
+id:"c2",num:2,em:"📊",title:"التوزيعات: Uniform وNormal وWeibull وGamma، والمتوسط والتباين",lec:"المحاضرة A1 – Introduction to Probability and Statistics (الجزء 2)",
+story:[
+`في الأسبوع التاني جابت ليلى 365 رقم: سرعة الريح اليومية في سنة كاملة. قالت: <q>الأرقام دي <b>عيّنة (sample)</b> من ظاهرة عشوائية. أول حاجة نعملها نلخّصها في أرقام قليلة.</q>`,
+`<q>الأول <b>القيمة المتوقعة (Expected value / mean)</b> E[X] وهي «مركز الثقل» للتوزيع. وبعدها <b>التباين (Variance)</b> Var[X] = E[(X−μ)²] وهو متوسط مربع البعد عن المتوسط، وجذره <b>الانحراف المعياري σ</b> بنفس وحدة X. كل ما σ كبيرة، الريح أكتر تقلباً.</q>`,
+`وبعدين عرّفتله على <b>العيلة المشهورة للتوزيعات</b>: <q><b>Uniform</b>: كل القيم في فترة [a,b] متساوية الفرصة. <b>Normal (Gaussian)</b>: الجرس المتماثل، محدد بـ μ وσ، وقاعدة <b>68-95-99.7</b>: 68% من القيم في ±1σ، و95% في ±2σ، و99.7% في ±3σ. <b>Weibull</b>: زي الجرس بس مائل، بتتحدد بـ scale وshape، وهي الأشهر لسرعة الريح لأنها موجبة دايماً. <b>Gamma</b>: توزيع موجب مائل برضو، بـ shape وscale.</q>`,
+`كريم سأل: <q>أنا شفت لمدخلات الكثافة ρ توزيع Normal ولسعر الكهربا برضو، ومش مشكلة الأرقام السالبة؟</q> ليلى: <q>كويس إنك سألت. الـ Normal ممكن يدّي قيم سالبة نظرياً حتى لو الاحتمال ضئيل. عشان كده في مشروعك في حدود: ρ ≥ 0.90 وp ≥ 0.01. وده درس مهم: <b>التوزيع المناسب لازم يحترم طبيعة الكمية الفيزيائية</b>.</q>`,
+`وأخيراً قالتله عن <b>MLE (Maximum Likelihood Estimation)</b>: <q>لو معاك بيانات وعايز تعرف أنهي توزيع وأنهي معاملات تمثّلها أحسن، بتدوّر على المعاملات اللي بتخلي احتمال ظهور بياناتك <b>أعلى ما يمكن</b>. بنشتغل بـ log عشان نحوّل الضرب لجمع، ونصغّر <b>NLogL = −log-likelihood</b>. أقل NLogL = أحسن توفيق.</q>`
+],
+lesson:"المتوسط يوصف المركز والـ σ يوصف التشتت. Normal للقيم المتماثلة، Weibull وGamma للقيم الموجبة المائلة. MLE بيختار المعاملات اللي تعظّم احتمال البيانات، ونقارن التوزيعات بـ NLogL (الأقل أفضل).",
+terms:[
+["Sample","مجموعة ملاحظات (مثلاً 365 سرعة ريح) مسحوبة من ظاهرة عشوائية."],
+["Population","كل القيم الممكنة اللي العيّنة مسحوبة منها."],
+["Expected value E[X] / Mean μ","المتوسط المرجّح بالاحتمالات: ∫x f(x)dx. بيمثّل مركز التوزيع."],
+["Sample mean","متوسط العيّنة (مجموع القيم ÷ عددها)، تقدير لـ μ."],
+["Variance Var[X] (σ²)","E[(X−μ)²]: متوسط مربع الانحراف عن المتوسط."],
+["Standard deviation σ","جذر التباين، بنفس وحدة المتغير."],
+["Uniform distribution U(a,b)","كل القيم في [a,b] متساوية الاحتمال. المتوسط (a+b)/2 والتباين (b−a)²/12."],
+["Normal distribution N(μ,σ)","توزيع الجرس المتماثل. ممتد من −∞ لـ +∞."],
+["68–95–99.7 rule","في Normal: 68% من القيم داخل ±1σ، و95% داخل ±2σ، و99.7% داخل ±3σ."],
+["Weibull distribution","توزيع موجب مائل بمعاملي scale (a) وshape (b)؛ شائع لسرعة الريح. لو b=2 بيبقى Rayleigh."],
+["Gamma distribution","توزيع موجب مائل بمعاملي shape وscale؛ مناسب لقيم موجبة زي الإيراد."],
+["Lognormal distribution","لو log(X) تبع Normal يبقى X تبع Lognormal؛ موجب ومائل لليمين."],
+["Maximum Likelihood Estimation (MLE)","اختيار معاملات التوزيع اللي تعظّم احتمال ظهور البيانات الملاحظة."],
+["Likelihood / Log-likelihood","حاصل ضرب الكثافات عند نقاط البيانات / لوغاريتمه (بيحوّل الضرب لجمع)."],
+["NLogL","Negative log-likelihood = −LL. بنصغّرها؛ الأقل = توفيق أفضل."],
+["Goodness of fit","مدى توافق التوزيع المفترض مع البيانات (بالرسم وبالـ NLogL)."]
+],
+mcq:[
+{q:"في توزيع <b>Normal</b>، النسبة التقريبية للقيم اللي بتقع داخل ±2σ من المتوسط هي:",o:["95%","68%","99.7%","50%"],a:0,e:"القاعدة 68-95-99.7: ±1σ→68%، ±2σ→95%، ±3σ→99.7%."},
+{q:"أي توزيع <b>مش</b> مناسب نظرياً لكمية موجبة دايماً زي سرعة الريح لو مش عايزين قيم سالبة؟",o:["Normal","Weibull","Gamma","Lognormal"],a:0,e:"الـ Normal ممتد على كل الأعداد الحقيقية، فبيدّي احتمال (صغير) للقيم السالبة."},
+{q:"في <b>MLE</b>، اختيار أحسن توزيع بيتم بإيه؟",o:["أقل Negative Log-Likelihood (أو أكبر log-likelihood)","أكبر NLogL","أكبر σ","أصغر عدد من المعاملات دايماً"],a:0,e:"NLogL = −LL، فأقل قيمة = احتمال بيانات أعلى = توفيق أفضل (لو عدد المعاملات متساوي)."},
+{q:"متوسط توزيع <b>Uniform</b> على الفترة [2, 10] يساوي:",o:["6","5","8","12"],a:0,e:"(a+b)/2 = (2+10)/2 = 6."},
+{q:"التباين <b>Variance</b> بيقيس:",o:["متوسط مربع الانحراف عن المتوسط","أكبر قيمة في العيّنة","مركز التوزيع","احتمال الحدث"],a:0,e:"Var = E[(X−μ)²]، وجذره هو الانحراف المعياري."},
+{q:"لو لسرعة الريح التوزيع <b>Weibull</b> (scale a=7.9، shape b=2.6)، المعاملان بيحددوا إيه؟",o:["a يحدد حجم/مقياس القيم، وb يحدد شكل الذيل والميل","a المتوسط وb الانحراف المعياري بالظبط","a الحد الأدنى وb الحد الأقصى","a وb احتمالات"],a:0,e:"scale = مقياس، shape = شكل. المتوسط والانحراف دوال في a وb لكن مش هما نفسهم."},
+{q:"أي من التوزيعات دي بيتسمى <b>Gaussian</b>؟",o:["Normal","Uniform","Weibull","Gamma"],a:0,e:"Gaussian = Normal."}
+]
+});
+
+CHAPTERS.push({
+id:"c3",num:3,em:"🔗",title:"متغيرات مع بعض: التغاير، الارتباط، وقاعدة بايز",lec:"المحاضرة A1 – Introduction to Probability and Statistics (الجزء 3)",
+story:[
+`العم منصور لاحظ إن لما الريح تقوى، الهواء بيبقى أبرد وأكثف. سأل: <q>الاتنين مرتبطين؟</q> ليلى فتحت الدفتر: <q>لما بنتكلم عن أكتر من متغير عشوائي بنستخدم <b>Random vector</b> Z = (Z1, Z2, …). وصفه الكامل بـ <b>Joint PDF</b>: كثافة الاحتمال المشتركة.</q>`,
+`<q>أقيس الارتباط بـ <b>Covariance</b>: Cov(X,Y)=E[(X−μx)(Y−μy)]. موجبة يعني بيزيدوا مع بعض، سالبة يعني واحد يزيد والتاني يقل. بس وحدتها غريبة، فبنقسمها على σxσy فتطلع <b>Pearson correlation ρ</b> بين −1 و+1.</q>`,
+`كريم: <q>لو ρ = 0 يعني مستقلين؟</q> ليلى: <q>لأ! الاستقلال <b>(Independence)</b> أقوى: P(A∩B)=P(A)P(B). الاستقلال بيستلزم ρ=0 لكن العكس مش دايماً صحيح. ρ=0 معناها مفيش علاقة <b>خطية</b> بس.</q>`,
+`وبعدين الجزء المثير: <q>نفترض إن عندك مستشعر بيطلّع إنذار «ريح عاصفة». إنت عايز تعرف: لو الإنذار اشتغل، إيه احتمال إن فعلاً فيه عاصفة؟ ده <b>Conditional probability</b> P(A|B)=P(A∩B)/P(B). ومعاها <b>Bayes' theorem</b>: <span class="f">P(A|B) = P(B|A)·P(A) / P(B)</span>. ببدأ من اعتقاد مسبق <b>prior</b> P(A)، وأحدّثه بالبيانات (<b>likelihood</b>) فيطلع اعتقاد جديد <b>posterior</b>.</q>`,
+`<q>وبكده تفهم ليه تحليل UQ ممكن يكون <b>Forward</b> (من المدخلات للمخرجات) أو <b>Backward</b> (من المخرجات لتقدير المدخلات)؛ والاتجاه العكسي (calibration) غالباً بيستخدم الفكر البايزي.</q>`
+],
+lesson:"Covariance وPearson ρ بيقيسوا العلاقة الخطية. الاستقلال ⇒ ρ=0 لكن العكس غلط. Bayes: posterior ∝ likelihood × prior.",
+terms:[
+["Random vector","مجموعة متغيرات عشوائية بتتعامل معاها كمتجه Z=(Z1,…,Zn)."],
+["Joint distribution / Joint PDF","التوزيع المشترك للمتغيرات مع بعض."],
+["Marginal distribution","توزيع متغير واحد بعد ما «نكمّل» (نتجاهل) باقي المتغيرات."],
+["Covariance Cov(X,Y)","E[(X−μx)(Y−μy)]: بتقيس مدى تغير المتغيرين مع بعض. وحدتها وحدة X × وحدة Y."],
+["Covariance matrix","مصفوفة تحط تباينات المتغيرات على القطر والتغايرات خارج القطر."],
+["Pearson correlation coefficient ρ","ρ = Cov(X,Y)/(σxσy) ∈ [−1,1]. بيقيس العلاقة الخطية فقط."],
+["Independence","الحدثان مستقلان لو P(A∩B)=P(A)·P(B). (للمتغيرات: الـ joint PDF = حاصل ضرب الـ marginals.)"],
+["Uncorrelated","ρ=0. مش لازم يعني مستقلين."],
+["Conditional probability P(A|B)","احتمال A بشرط إن B حصل: P(A∩B)/P(B)."],
+["Bayes' theorem","P(A|B)=P(B|A)P(A)/P(B)."],
+["Prior","الاعتقاد المبدئي قبل رؤية البيانات."],
+["Likelihood","احتمال ظهور البيانات لو الفرضية صحيحة."],
+["Posterior","الاعتقاد المحدّث بعد رؤية البيانات."],
+["Mutually exclusive events","أحداث ما تحصلش مع بعض (A∩B=∅)؛ مش نفس الاستقلال!"]
+],
+mcq:[
+{q:"لو <b>Pearson ρ = 0</b> بين X وY، نقدر نقول:",o:["مفيش علاقة خطية، لكن مش بالضرورة مستقلين","هما مستقلان حتماً","هما متطابقان","الـ covariance لا نهائية"],a:0,e:"ممكن Y=X² وρ≈0 (لما X متماثل حوالين الصفر) ومع ذلك بينهم علاقة قوية."},
+{q:"قيمة معامل ارتباط بيرسون دايماً:",o:["بين −1 و+1","بين 0 و1","أي رقم حقيقي","بين 0 و100"],a:0,e:"ρ = Cov/(σxσy) ومحصور في [−1,1]."},
+{q:"<b>Bayes' theorem</b> بيقول:",o:["P(A|B) = P(B|A)·P(A) / P(B)","P(A|B) = P(A)+P(B)","P(A|B) = P(A)·P(B)","P(A|B) = P(B|A)/P(A)"],a:0,e:"Posterior = likelihood × prior ÷ evidence."},
+{q:"لو A وB <b>مستقلين</b>، يبقى P(A∩B) يساوي:",o:["P(A)·P(B)","P(A)+P(B)","P(A|B)/P(B)","0"],a:0,e:"ده تعريف الاستقلال."},
+{q:"الـ <b>Covariance</b> السالبة بين الكثافة ρ وسرعة الريح v معناها:",o:["لما واحد يزيد، التاني في المتوسط بيقل","المتغيران مستقلان","الارتباط +1","التباين سالب"],a:0,e:"الإشارة السالبة = حركة عكسية في المتوسط."},
+{q:"الـ <b>Posterior</b> في الإحصاء البايزي هو:",o:["الاعتقاد المحدّث بعد مشاهدة البيانات","الاعتقاد قبل البيانات","احتمال البيانات فقط","التباين"],a:0,e:"Prior → (بيانات/likelihood) → Posterior."}
+]
+});
+
+CHAPTERS.push({
+id:"c4",num:4,em:"🧪",title:"Verification وValidation وأنواع الأخطاء والشك",lec:"المحاضرة A2 – Uncertainty, Sensitivity and Analysis of Variance (الجزء 1)",
+story:[
+`كريم حسب إيراد التوربينة وطلع 176 يورو/يوم. فرح وراح للعم منصور. العم منصور سأل: <q>وإنت متأكد إن الكود صح؟ وإن المعادلة نفسها بتمثّل التوربينة الحقيقية؟</q> كريم اتلخبط. ليلى ابتسمت: <q>سؤالين مختلفين! <b>Verification</b> معناها: هل بنحل المعادلات <b>صح</b>؟ (الكود مفيهوش أخطاء، الحل العددي دقيق). <b>Validation</b> معناها: هل بنحل <b>المعادلات الصح</b>؟ (النموذج بيطابق الواقع، بنقارنه بقياسات حقيقية).</q>`,
+`وكملت: <q>الأخطاء نوعين. <b>Acknowledged errors</b> أخطاء إحنا عارفينها: تقريب (round-off)، تقسيم الزمن أو المكان (discretization)، عدم تقارب كامل (convergence)، معادلات مبسّطة. و<b>Unacknowledged errors</b> أخطاء مش واخدين بالنا منها: bug في الكود، استخدام غلط للنموذج، وحدة غلط.</q>`,
+`ودخلنا في صلب الموضوع: <q>الشك (Uncertainty) نوعين: <b>Aleatory uncertainty</b>: عشوائية حقيقية في الطبيعة (سرعة الريح كل يوم مختلفة)، ومش بتقل مهما جمعنا بيانات، عشان كده اسمها <b>irreducible</b>. و<b>Epistemic uncertainty</b>: نقص في معرفتنا (مش عارفين قيمة معامل بدقة)، وبتقل لو جمعنا معلومات أكتر، فاسمها <b>reducible</b>.</q>`,
+`كريم سأل: <q>وإيه فايدة نحسب الشك أصلاً؟</q> ليلى عدّدت الأسباب: <q>نعرف مدى ثقتنا في النتيجة، ونتجنب التصميم الهش، ونعرف أي مدخل يستحق قياس أدق، ونقارن مع القياسات التجريبية بأمانة، ونتخذ قرارات (زي ضمانات وتأمين) على أساس احتمالات الفشل.</q>`
+],
+lesson:"Verification = حل المعادلات صح، Validation = المعادلات الصح. الشك العشوائي (aleatory) ما بيتقللش، والشك المعرفي (epistemic) بيتقلل بالمعرفة.",
+terms:[
+["Verification","هل النموذج متنفّذ صح؟ (الكود والحل العددي)."],
+["Validation","هل النموذج بيمثّل الواقع؟ (مقارنة بالقياسات)."],
+["Acknowledged error","خطأ معروف ومتوقع: round-off، discretization، تبسيطات."],
+["Unacknowledged error","خطأ غير معروف: bug أو استخدام خاطئ."],
+["Round-off error","خطأ بسبب تمثيل الأعداد بعدد محدود من الخانات في الكمبيوتر."],
+["Discretization error","خطأ ناتج عن تحويل المسألة المتصلة لمسألة متقطعة (شبكة/خطوات)."],
+["Aleatory uncertainty","عشوائية طبيعية لا يمكن تقليلها (irreducible / stochastic variability)."],
+["Epistemic uncertainty","نقص معرفة، بيتقلل بزيادة المعلومات (reducible)."],
+["Parametric uncertainty","شك في قيم المعاملات والمدخلات (مثلاً ρ وp وCp)."],
+["Model-form uncertainty","شك في صحة صيغة النموذج نفسه."],
+["Measurement uncertainty","شك ناتج عن دقة أجهزة القياس."],
+["Input / Output uncertainty","شك في المدخلات / شك ناتج على المخرجات بعد ما اتنقل عبر النموذج."],
+["Robustness","قدرة التصميم على الحفاظ على أدائه رغم الشك."]
+],
+mcq:[
+{q:"إيه معنى <b>Verification</b>؟",o:["هل بنحل المعادلات صح؟ (الكود والحل العددي)","هل المعادلات بتمثّل الواقع؟","هل البيانات مجمّعة صح؟","هل التصميم أرخص؟"],a:0,e:"Verification = solving the equations right؛ Validation = solving the right equations."},
+{q:"مقارنة نتايج النموذج بقياسات حقيقية من توربينة شغّالة هي:",o:["Validation","Verification","Sensitivity","Optimization"],a:0,e:"Validation بتشوف هل النموذج يطابق الواقع."},
+{q:"سرعة الريح اليومية المتغيرة بطبيعتها مثال على:",o:["Aleatory uncertainty","Epistemic uncertainty","Unacknowledged error","Verification"],a:0,e:"عشوائية طبيعية ما بتقلش بزيادة القياسات (لكن بتتوصف أدق)."},
+{q:"عدم معرفتنا بقيمة معامل Cp بدقة (ممكن نقيسه أحسن) هو:",o:["Epistemic uncertainty","Aleatory uncertainty","Random walk","Round-off"],a:0,e:"نقص معرفة ممكن يتقلل بقياسات أكتر."},
+{q:"Bug في الكود بيحسب وحدات غلط يتصنّف:",o:["Unacknowledged error","Acknowledged error","Aleatory uncertainty","Discretization error"],a:0,e:"خطأ مش مقصود وغير معروف."},
+{q:"أي ده <b>acknowledged error</b>؟",o:["خطأ التقريب لعدد محدود من الخانات (round-off)","كتابة معادلة غلط بالغلط","استخدام وحدة psi بدل kPa بالغلط","حذف سطر من الكود بالغلط"],a:0,e:"الـ round-off خطأ معروف ومتوقع ومش خطأ بشري."}
+]
+});
+
+CHAPTERS.push({
+id:"c5",num:5,em:"⚖️",title:"تحليل الحساسية: مين المدخل اللي بيحرّك النتيجة؟",lec:"المحاضرة A2 – Uncertainty, Sensitivity and Analysis of Variance (الجزء 2)",
+story:[
+`ليلى سألت كريم: <q>عندك 3 مدخلات غير يقينية: سرعة الريح v، كثافة الهواء ρ، السعر p. لو عندك ميزانية قياس لمدخل واحد بس، تقيس مين؟</q> كريم: <q>مش عارف!</q> قالت: <q>هنا بييجي <b>Sensitivity analysis</b> (تحليل الحساسية): بنقيس مدى تأثر المخرج Y لما نغيّر مدخل Z شوية.</q>`,
+`<q>أبسط حاجة <b>المشتقة الجزئية</b> ∂Y/∂Z. لكن المشكلة: المدخلات لها وحدات مختلفة (m/s، kg/m³، EUR/kWh)، فمش ممكن نقارن مشتقاتها. الحل: <b>Non-dimensional sensitivity</b>: <span class="f">S = (Z/Y)·∂Y/∂Z</span>. معناها: لو غيّرت Z بنسبة 1%، المخرج بيتغير بنسبة S%. وبكده نقارن <b>التأثير النسبي</b> بشكل عادل.</q>`,
+`في توربينتنا: القدرة P = ½·Cp·ρ·A·v³. فالحساسية بالنسبة لـ v = <b>3</b> (لأنها أُس)، وبالنسبة لـ ρ = <b>1</b>. يعني زيادة 1% في السرعة بتزوّد القدرة 3%. والإيراد R = 24·p·P فحساسيته لـ p = 1 وللـ P (يعني لـ ρ) = 1. أما لو القدرة مقطوعة بالحد الأقصى P_rated فالحساسية للـ v و ρ = <b>0</b> لأن المخرج ثابت.</q>`,
+`وهنا جه الفخ اللي ليلى حذّرت منه: <q><b>الحساسية العالية ≠ الشك العالي!</b> المدخل ممكن يكون مخرجي شديد الحساسية له لكن هو نفسه ثابت تقريباً (σ صغيرة)، فتأثيره على الشك قليل. والعكس: مدخل حساسيته متوسطة لكن شكه كبير جداً. عشان كده الحساسية لوحدها مش كفاية، لازم نضم الشك (الـ σ) كمان، وهنا بييجي دور تحليل التباين ANOVA وطرق UQ.</q>`,
+`وفي المحاضرة مثال: <span class="f">M = 5·Z1² + 3·Z2³</span>. ممكن الحساسية تبان أعلى لـ Z2 لكن لو Z2 ثابت تقريباً بيبقى Z1 هو اللي بيصنع التباين.`
+],
+lesson:"S = (Z/Y)·∂Y/∂Z بتخلّي المقارنة عادلة بين مدخلات بوحدات مختلفة. لكن لازم نفرّق بين حساسية عالية وشك عالي.",
+terms:[
+["Sensitivity analysis","دراسة كيف يتغير المخرج عند تغيير المدخلات."],
+["Local sensitivity","حساسية عند نقطة معينة (بالمشتقات)، مش على كل المدى."],
+["Global sensitivity","حساسية على كامل مدى المدخلات (مثل ANOVA / sampling)."],
+["Partial derivative ∂Y/∂Z","معدل تغير Y بالنسبة لـ Z مع تثبيت باقي المدخلات."],
+["Non-dimensional sensitivity S","S=(Z/Y)∂Y/∂Z: التغير النسبي في Y لكل تغير نسبي 1% في Z؛ بدون وحدات."],
+["Central difference","تقدير المشتقة بـ (f(z+h)−f(z−h))/(2h)."],
+["Sensitivity ranking","ترتيب المدخلات حسب |S| للتعرف على الأهم."],
+["High sensitivity ≠ high uncertainty","مدخل حساس لكن ثابت تقريباً مش بيسبب شك كبير في المخرج."],
+["Screening","تحليل أولي بسيط لتحديد المدخلات اللي تستحق التركيز."],
+["Active / Inactive constraint","قيد نشط لو الحل عند حدّه (مساواة)، وغير نشط لو الحل داخل المنطقة المسموحة."]
+],
+mcq:[
+{q:"الـ <b>non-dimensional sensitivity</b> بتتحسب بالمعادلة:",o:["S = (Z/Y)·∂Y/∂Z","S = ∂Y/∂Z فقط","S = Y/Z","S = Z·Y"],a:0,e:"بتضرب المشتقة في Z/Y عشان تتخلّص من الوحدات."},
+{q:"في P = ½·Cp·ρ·A·v³ (بدون قطع بحد أقصى)، الحساسية لـ <b>v</b> تساوي:",o:["3","1","0.5","0"],a:0,e:"P ∝ v³ فـ S = (v/P)·3·P/v = 3."},
+{q:"لو التوربينة وصلت لـ P_rated (القدرة اتقطعت)، حساسية القدرة لسرعة الريح v بتبقى:",o:["0","3","1","غير معرّفة"],a:0,e:"المخرج ثابت = P_rated فالمشتقة صفر."},
+{q:"أيّ جملة صحيحة؟",o:["الحساسية العالية ما بتعنيش بالضرورة شك عالي في المخرج","المدخل الأكثر حساسية دايماً الأكثر شكاً","الحساسية تساوي التباين","الحساسية لا تعتمد على النموذج"],a:0,e:"لازم تاخد σ للمدخل في الاعتبار؛ فالمدخل الحساس الثابت تقريباً مش بيعمل شك كبير."},
+{q:"لو S=−2 لمدخل Z، ده معناه:",o:["زيادة Z بنسبة 1% بتقلل Y بنحو 2%","زيادة Z بنسبة 1% بتزوّد Y بـ 2%","Y لا تتأثر","Z بتقل 2%"],a:0,e:"الإشارة السالبة = تأثير عكسي، والقيمة 2 = حجم التأثير النسبي."},
+{q:"ليه بنحتاج صيغة <b>non-dimensional</b> للحساسية؟",o:["عشان مدخلات بوحدات مختلفة تنقارن بعدل","عشان نخلّص من الـ σ","عشان نزوّد الدقة العددية","عشان المخرجات تبقى صفر"],a:0,e:"المشتقات الخام بوحدات مختلفة فمقارنتها غير منطقية."}
+]
+});
+
+CHAPTERS.push({
+id:"c6",num:6,em:"🧮",title:"ANOVA: تحليل التباين واختبار F",lec:"المحاضرة A2 – Uncertainty, Sensitivity and Analysis of Variance (الجزء 3)",
+story:[
+`ليلى حطّت قدام كريم 3 مجموعات قياسات لقدرة التوربينة، كل مجموعة اتجمعت في موقع مختلف. قالت: <q>سؤال: متوسطات القدرة في المواقع التلاتة <b>مختلفة فعلاً</b> ولا الفرق ده مجرد ضجيج عشوائي؟</q>`,
+`<q>أداة ده هي <b>ANOVA – Analysis of Variance</b>. الفكرة ذكية: نفصل التباين الكلي لجزئين. <b>SST</b> (Total Sum of Squares): مجموع مربعات الفرق بين كل قيمة والمتوسط العام. بيتقسم لـ <b>SSB</b> (Between groups): تباين سببه اختلاف المجموعات عن بعضها، و<b>SSW</b> (Within groups): تباين جوّه نفس المجموعة (ضجيج). والمعادلة المقدسة: <span class="f">SST = SSB + SSW</span>.</q>`,
+`<q>نقسم كل واحدة على <b>درجات الحرية (Degrees of Freedom, DF)</b> بتاعتها: DFB = k−1 (k عدد المجموعات) وDFW = N−k (N عدد القياسات كلها). بنطلّع <b>Mean squares</b>: MSB = SSB/DFB وMSW = SSW/DFW. ونحسب <b>إحصائية F = MSB / MSW</b>.</q>`,
+`<q>الفرضية الصفرية <b>H0 (null hypothesis)</b>: كل متوسطات المجموعات متساوية. لو F كبيرة قوي (أكبر من القيمة الحرجة في <b>F-table</b> عند مستوى معنوية <b>α</b> مثل 0.05) نرفض H0 ونقول: الفرق حقيقي ومش صدفة. لو F صغيرة، ما نقدرش نرفض H0.</q>`,
+`كريم قال: <q>ده شبه الحساسية بس بطريقة إحصائية!</q> ليلى: <q>بالضبط. في التصميم بنستخدم ANOVA كمان لنحكم هل الـ RSM الخطي كفاية ولا نحتاج تربيعي، زي ما حصل في تطبيق الـ fuel cell hybrid (هنجيله).</q>`
+],
+lesson:"SST = SSB + SSW. F = MSB/MSW. لو F أكبر من الحرجة (أو p<α) نرفض الفرضية الصفرية: الفروق بين المجموعات حقيقية.",
+terms:[
+["ANOVA","Analysis of Variance: اختبار بيفصل التباين الكلي لتباين بين المجموعات وتباين داخلها."],
+["SST","Total Sum of Squares: مجموع مربعات انحرافات كل القيم عن المتوسط العام."],
+["SSB","Sum of Squares Between: تباين بسبب اختلاف متوسطات المجموعات."],
+["SSW","Sum of Squares Within: تباين داخل المجموعات (ضجيج/خطأ)."],
+["SST = SSB + SSW","المعادلة الأساسية للـ ANOVA."],
+["Degrees of freedom (DF)","عدد القيم الحرة: DFB=k−1، DFW=N−k، DFT=N−1."],
+["Mean square (MS)","مجموع المربعات ÷ درجات الحرية."],
+["F statistic","F = MSB/MSW. كبيرة ⇒ الفروق بين المجموعات أكبر من الضجيج."],
+["Null hypothesis H0","الافتراض إن كل المتوسطات متساوية (لا يوجد تأثير)."],
+["Significance level α","احتمال رفض H0 وهي صحيحة (خطأ من النوع الأول)، عادةً 0.05."],
+["F-table / critical value","قيمة F الحرجة اللي لو تعدّيناها نرفض H0."],
+["p-value","احتمال الحصول على F بالحجم ده أو أكبر لو H0 صحيحة؛ لو أصغر من α نرفض H0."],
+["Factor / Level","العامل المتغير في التجربة / القيم اللي ياخدها."]
+],
+mcq:[
+{q:"المعادلة الأساسية في ANOVA هي:",o:["SST = SSB + SSW","SST = SSB × SSW","SSB = SST + SSW","SSW = SST + SSB"],a:0,e:"التباين الكلي = تباين بين المجموعات + تباين داخلها."},
+{q:"إحصائية <b>F</b> بتتحسب كـ:",o:["MSB / MSW","SSB / SSW مباشرة بدون قسمة على DF","MSW / MSB","SST / N"],a:0,e:"F=(SSB/(k−1))/(SSW/(N−k))."},
+{q:"عندك 4 مجموعات بكل مجموعة 10 قياسات (إجمالي N=40). درجات الحرية <b>Between</b> تساوي:",o:["3","4","36","39"],a:0,e:"DFB = k−1 = 3. وDFW = N−k = 36."},
+{q:"لو قيمة F المحسوبة <b>أكبر</b> من القيمة الحرجة في F-table عند α=0.05، نعمل إيه؟",o:["نرفض H0 ونقول المتوسطات مختلفة معنوياً","نقبل H0","نكرر القياسات من الصفر","نزوّد α لـ 1"],a:0,e:"F كبيرة = الفروق بين المجموعات أكبر من الضجيج."},
+{q:"إيه هي الفرضية الصفرية <b>H0</b> في ANOVA؟",o:["كل متوسطات المجموعات متساوية","كل المجموعات مختلفة","التباين = صفر","N = k"],a:0,e:"H0: μ1=μ2=…=μk."},
+{q:"مستوى المعنوية α=0.05 معناه تقريباً:",o:["فرصة 5% إننا نرفض H0 وهي صحيحة","فرصة 95% إن H0 خاطئة","فرصة 5% إن البيانات غلط","احتمال F = 0.05"],a:0,e:"α هو معدل الخطأ من النوع الأول."}
+]
+});
+
+CHAPTERS.push({
+id:"c7",num:7,em:"🎰",title:"قياس الشك: Forward/Backward وطريقة Monte Carlo",lec:"المحاضرة A3 – Uncertainty Quantification and Monte Carlo Simulation (الجزء 1)",
+story:[
+`ليلى قالت لكريم: <q>خلاص عرفنا نوع الشك. دلوقتي نقيسه. فيه اتجاهين: <b>Forward UQ</b>: بنعرف توزيع المدخلات ونعدّيه من النموذج لنطلّع توزيع المخرجات. و<b>Backward (inverse) UQ</b>: عندنا قياسات مخرجات ونعمل عكس، نقدّر المدخلات أو معاملات النموذج (calibration). إحنا في كورسنا بنركّز على الـ Forward.</q>`,
+`<q>وفي الـ Forward فيه عيلتين طرق: <b>Intrusive</b>: بنغيّر في معادلات النموذج نفسه (زي Galerkin PCE). و<b>Non-intrusive</b>: النموذج صندوق أسود، ندّيله مدخلات ونستلم مخرجات (زي Monte Carlo). وبرضو فيه <b>Sampling methods</b> (نسحب عينات) و<b>Approximate methods</b> (نقرّب النموذج برسم أو متسلسلة زي Taylor).</q>`,
+`كريم: <q>طب ونبدأ بأبسط واحدة؟</q> ليلى: <q>أحلى حاجة: <b>Monte Carlo (MC)</b>. الخطوات: <b>1)</b> نختار توزيع كل مدخل. <b>2)</b> نسحب N عينة عشوائية من المدخلات. <b>3)</b> نشغّل النموذج لكل عينة فنحصل N مخرج. <b>4)</b> نحسب من المخرجات متوسط وانحراف معياري وhistogram. زي ما عملنا: R = 254.3 ± 263.8 يورو/يوم.</q>`,
+`<q>وسر السحب: <b>Inverse transform sampling</b>: نسحب u من توزيع منتظم U(0,1) ونحسب x = F⁻¹(u) فنحصل على عينة من التوزيع اللي الـ CDF بتاعه F. أما Normal فبنستخدم <span class="f">randn</span> مباشرة.</q>`,
+`<q>وأكبر ميزة وعيب: <b>سرعة التقارب لا تعتمد على عدد المدخلات</b> لكنها بطيئة: الخطأ بيقل بمعدل <span class="f">O(N^−1/2)</span>. يعني عشان تقلل الخطأ للنص لازم تضرب N في 4! وعشان كده بنتوه في أسئلة: كام عينة تكفي؟ ده موضوع الفصل الجاي.</q>`
+],
+lesson:"Forward UQ = مدخلات ← مخرجات. Monte Carlo طريقة non-intrusive وسهلة، بخطأ O(N^−1/2) مستقل عن عدد المدخلات.",
+terms:[
+["Forward UQ","نشر شك المدخلات عبر النموذج لحساب شك المخرجات."],
+["Backward / Inverse UQ","استنتاج المدخلات أو معاملات النموذج من القياسات (calibration)."],
+["Intrusive method","طريقة بتغيّر معادلات أو كود النموذج (مثلاً Galerkin PCE)."],
+["Non-intrusive method","طريقة بتستخدم النموذج كصندوق أسود (MC، regression PCE)."],
+["Sampling method","طرق بتعتمد على عينات عشوائية أو مخطط لها."],
+["Approximate method","طرق بتقرّب النموذج (Taylor, RSA, PCE) بدل ما تشغّله كتير."],
+["Monte Carlo simulation","سحب عينات عشوائية من المدخلات وتشغيل النموذج عليها وحساب إحصاءات المخرجات."],
+["Inverse transform sampling","x=F⁻¹(u) حيث u~U(0,1)، لتوليد عينات من أي توزيع."],
+["Pseudo-random numbers","أرقام بتبان عشوائية لكنها مولّدة بخوارزمية (rng seed بيخليها قابلة للتكرار)."],
+["Seed (rng)","بذرة المولّد: نفس البذرة = نفس السلسلة العشوائية."],
+["Convergence rate O(N^−1/2)","خطأ MC بيقل بجذر عدد العينات."],
+["Histogram / empirical PDF","تقدير شكل التوزيع من العينات."],
+["Sample size N","عدد عينات MC (في مشروعك: 5500 بعد تحليل MSPE)."],
+["Jensen's inequality","لو الدالة غير خطية، E[g(Z)] ≠ g(E[Z]) (في مشروعك: 254 مقابل 176.5)."]
+],
+mcq:[
+{q:"إيه الفرق بين طرق <b>Intrusive</b> و<b>Non-intrusive</b>؟",o:["الـ intrusive بتعدّل معادلات النموذج، والـ non-intrusive بتستعمله كصندوق أسود","الـ intrusive ما بتحتاجش نموذج","الـ non-intrusive بتحتاج حل المعادلات من الصفر","مفيش فرق"],a:0,e:"Monte Carlo مثال non-intrusive؛ Galerkin PCE مثال intrusive."},
+{q:"<b>Forward UQ</b> بيعمل إيه؟",o:["ينقل شك المدخلات للمخرجات","يقدّر المدخلات من المخرجات","يحسّن التصميم","يقلل عدد المدخلات"],a:0,e:"الاتجاه العكسي هو backward/inverse UQ."},
+{q:"معدل تقارب Monte Carlo الكلاسيكي:",o:["O(N^−1/2)","O(N^−1)","O(N^−2)","O(log N)"],a:0,e:"عشان تقلّل الخطأ للنص تحتاج 4 أضعاف العينات."},
+{q:"في <b>inverse transform sampling</b> بنحسب العينة x كالتالي:",o:["x = F⁻¹(u) حيث u~U(0,1)","x = F(u)","x = PDF(u)","x = u²"],a:0,e:"بنعكس الـ CDF."},
+{q:"أي مما يلي من ميزات <b>Monte Carlo</b>؟",o:["معدل تقاربه ما بيعتمدش على عدد المدخلات","سريعة جداً","محتاجة تغيير في المعادلات","دقيقة بعدد عينات صغير جداً"],a:0,e:"ميزتها: بسيطة، non-intrusive، وتقاربها مستقل عن البُعد (لكن بطيء)."},
+{q:"ليه متوسط الإيراد من MC (254) أكبر من الإيراد عند متوسط المدخلات (176.5)؟",o:["لأن النموذج غير خطي (v³) وبيتأثر بقيم الريح العالية: Jensen","بسبب bug","لأن MC بيزوّد الأرقام","لأن الـ seed غلط"],a:0,e:"E[g(Z)] ≠ g(E[Z]) للدوال غير الخطية؛ وكمان فيه حد أقصى P_rated."}
+]
+});
+
+CHAPTERS.push({
+id:"c8",num:8,em:"📏",title:"كام عينة تكفي؟ MSPE وQuasi-MC وLatin Hypercube + Exercise #1",lec:"المحاضرة A3 (الجزء 2) + Exercise #1 (الكانتيليفر)",
+story:[
+`كريم شغّل MC بـ 100 عينة وطلع متوسط 230، وبـ 1000 عينة طلع 262، وبـ 5000 طلع 255 (أرقام للتوضيح بس). العم منصور: <q>أنهي رقم أصدّق؟</q> ليلى: <q>الأرقام دي بتتذبذب لأن العينات عشوائية. نحتاج نعرف <b>أقل عدد عينات N يخلّي الخطأ مقبول</b>.</q>`,
+`<q>الأداة: <b>MSPE – Mean Square Pure Error</b>. بنشغّل MC <b>K مرة (replications)</b> بنفس N، ونحسب متوسط كل تشغيل x̄_j(N). بعدين: <span class="f">MSPE(N) = Σⱼ (x̄ⱼ(N) − x̄)² / (K−1)</span> حيث x̄ متوسط الكل. بنعيد الحساب لـ N تزيد (500، 1000، …) ونرسم MSPE ضد N: المنحنى بينزل. نقف لما √MSPE ÷ التقدير يبقى أقل من حد مقبول (مثلاً 2%). ده اللي عملناه: n = 5500.</q>`,
+`كريم: <q>ممكن أسرّع التقارب؟</q> ليلى: <q>أيوه، بـ <b>Quasi-Monte Carlo</b>: بدل أرقام عشوائية بنستخدم متتاليات منخفضة التباين <b>low-discrepancy sequences</b> (Halton، Sobol) بتغطي الفضاء بانتظام، فالتقارب يبقى تقريباً <span class="f">O((log N)^d / N)</span> أسرع من N^−1/2. وفيه كمان <b>Stratified sampling</b>: نقسّم الفضاء لطبقات (strata) ونسحب من كل طبقة. وأشهر واحدة منها <b>Latin Hypercube Sampling (LHS)</b>: نقسّم مدى كل متغير لـ N فترات متساوية الاحتمال ونسحب عينة واحدة بالظبط من كل فترة وبنرتّبهم عشوائياً.</q>`,
+`وبعدين جاب لهم تمرين <b>Exercise #1</b>: كانتيليفر (كابولي) طوله L = 100 in، عرض w=4 in وسمك t=2 in. المدخلات العشوائية: <span class="f">R~N(40000,2000)</span> psi (إجهاد الخضوع)، <span class="f">E~N(2.9e7, 1.45e6)</span> psi (معامل يونج)، <span class="f">X~N(500,100)</span> lbf (حمل أفقي)، <span class="f">Y~N(1000,100)</span> lbf (حمل رأسي). المخرجات: الإزاحة D والإجهاد S. المطلوب: MC بحجم كبير، ومعرفة المتوسط والانحراف لـ D وS، ثم تحليل MSPE.`,
+`المعادلات: <span class="f">D = (4L³ / (E·w·t)) · √((Y/t²)² + (X/w²)²)</span> و <span class="f">S = 600·Y/(w·t²) + 600·X/(w²·t)</span>. والفشل بيحصل لو D > D0=2.25 in أو S > R. <b>ملحوظة:</b> في سكريبت MC.m وRSA_cantilever.m بتاع الكلاس متوسط E مكتوب 2.97e7 بينما نص التمرين والتعليق جوه الكود بيقولوا 2.9e7؛ خد بالك من الفرق لو قارنت أرقامك بأرقام حد تاني.`
+],
+lesson:"MSPE بتحدد N الكافي. Quasi-MC وLHS بتحسّن التغطية. في الكانتيليفر: 4 مدخلات عشوائية ← MC ← توزيع D وS.",
+terms:[
+["MSPE","Mean Square Pure Error: Σ(x̄j(N)−x̄)²/(K−1) على K تشغيل MC؛ بيقيس تذبذب التقدير مع N."],
+["Replication","تشغيل كامل مستقل لـ MC بنفس N، بنستخدمه لقياس التذبذب."],
+["MSPE evolution analysis","رسم MSPE ضد N لتحديد أقل عدد عينات يحقق الدقة المطلوبة."],
+["Relative error criterion","√MSPE ÷ التقدير ≤ نسبة مقبولة (2% في مشروعك)."],
+["Quasi-Monte Carlo (QMC)","MC بمتتاليات منتظمة بدل عشوائية، تقارب أسرع."],
+["Low-discrepancy sequence","متتالية بتغطي الفضاء بانتظام: Halton، Sobol."],
+["Halton / Sobol","أمثلة لمتتاليات low-discrepancy."],
+["Stratified sampling","تقسيم الفضاء لطبقات والسحب من كل طبقة لتحسين التغطية."],
+["Latin Hypercube Sampling (LHS)","N فترات متساوية الاحتمال لكل متغير وعينة واحدة من كل فترة."],
+["Cantilever beam","كابولي: عارضة مثبتة من طرف وحرة من التاني؛ مثال التمرين."],
+["Yield stress R","إجهاد الخضوع: لو S>R العارضة تفشل."],
+["Young's modulus E","معامل المرونة للمادة (psi)."],
+["D0 (displacement limit)","أقصى إزاحة مسموحة = 2.25 in."]
+],
+mcq:[
+{q:"إيه هو MSPE؟",o:["متوسط مربع انحراف متوسطات تشغيلات MC عن المتوسط الكلي","مجموع كل العينات","متوسط الأخطاء النظامية","احتمال الفشل"],a:0,e:"MSPE=Σ(x̄j(N)−x̄)²/(K−1)."},
+{q:"لما بنزوّد N في MC، منحنى MSPE:",o:["بينزل (التذبذب بيقل)","بيطلع","ثابت","بيتذبذب بالصدفة"],a:0,e:"تقدير أدق = تذبذب أقل بين التشغيلات."},
+{q:"ميزة <b>Quasi-Monte Carlo</b> مقارنة بـ MC:",o:["تقارب أسرع (حوالي O((logN)^d/N))","لا تحتاج نموذج","تستخدم عشوائية أكتر","بتشتغل بس لمتغير واحد"],a:0,e:"المتتاليات المنتظمة بتغطي الفضاء أحسن من العشوائي."},
+{q:"في <b>Latin Hypercube Sampling</b> لـ N عينة، بنسحب:",o:["عينة واحدة بالظبط من كل فترة من N فترات متساوية الاحتمال لكل متغير","N عينات من فترة واحدة","عينات فقط من الأطراف","عينات من أول الفترة"],a:0,e:"ده بيضمن تغطية منتظمة لمدى كل متغير."},
+{q:"في كانتيليفر Exercise #1 المتغيرات العشوائية هي:",o:["R وE وX وY","w وt فقط","L وD0","D وS"],a:0,e:"w وt ثابتين (4 و2 in) في التمرين الأول، وL وD0 ثوابت."},
+{q:"شرط الفشل في الكانتيليفر:",o:["D > D0 أو S > R","D < D0","S < R","X = Y"],a:0,e:"العارضة غير آمنة لو الإزاحة أو الإجهاد تعدّوا الحدود."},
+{q:"عدد العينات N=5500 في مشروعك اتحدد بإيه؟",o:["تحليل MSPE بمعيار √MSPE/التقدير ≤ 2%","رقم عشوائي","أقصى عدد ممكن","التوزيع الطبيعي"],a:0,e:"اخترنا أول N يحقق الدقة المطلوبة للمتوسط والانحراف المعياري."}
+]
+});
+
+CHAPTERS.push({
+id:"c9",num:9,em:"✂️",title:"الطرق التقريبية: RSA وتايلور والفروق المحدودة + Exercise #2",lec:"المحاضرة A4 – Approximated Methods for UQ + Numerical differentiation + Exercise #2",
+story:[
+`العم منصور اشتكى: <q>MC بيشغّل النموذج آلاف المرات. لو النموذج بياخد ساعة للمرة الواحدة؟ هنقعد سنين!</q> ليلى: <q>عشان كده عندنا الـ <b>Approximated methods</b>. بدل ما نشغّل النموذج كتير، نقرّبه بدالة بسيطة حوالين متوسط المدخلات ونحسب الإحصاءات بالمعادلات مباشرة. أشهر واحدة اسمها <b>RSA – Response Surface Approximation</b> (أو Taylor-based).</q>`,
+`<q>الفكرة: <b>متسلسلة تايلور</b> لدالة Y=g(Z) حوالين المتوسط μ. من الدرجة الأولى: <span class="f">μ_Y ≈ g(μ)</span>. ولو أضفنا الدرجة التانية: <span class="f">μ_Y ≈ g(μ) + ½ Σ (∂²g/∂Zᵢ²)·νᵢ</span> حيث νᵢ=σᵢ² تباين المدخل. أما التباين فبالدرجة الأولى: <span class="f">ν_Y ≈ Σ (∂g/∂Zᵢ)²·νᵢ</span> (بافتراض مدخلات مستقلة). يعني كل مدخل بيساهم بحساسيته² × تباينه.</q>`,
+`كريم: <q>والمشتقات نجيبها منين لو النموذج كود مش معادلة؟</q> ليلى: <q><b>Finite differences (الفروق المحدودة)</b>: نقرّب المشتقة بتغيير بسيط في المدخل. <b>Forward</b>: <span class="f">(f(x+h)−f(x))/h</span> بدقة <span class="f">O(h)</span>. <b>Backward</b>: <span class="f">(f(x)−f(x−h))/h</span> بدقة <span class="f">O(h)</span>. <b>Central</b>: <span class="f">(f(x+h)−f(x−h))/(2h)</span> بدقة <span class="f">O(h²)</span> (أحسن). ومن الدرجة الرابعة: <span class="f">(f(x−2h)−8f(x−h)+8f(x+h)−f(x+2h))/(12h)</span> بدقة <span class="f">O(h⁴)</span> وده اللي في كود RSA_cantilever.m. والمشتقة التانية المركزية: <span class="f">(f(x+h)−2f(x)+f(x−h))/h²</span>.</q>`,
+`<q>أما اختيار <b>الخطوة h (perturbation step)</b> فهو فن: لو صغيرة قوي بيطلع <b>round-off error</b>، ولو كبيرة قوي بيطلع <b>truncation error</b> لأن تايلور مبقاش مناسب. في مثال المحاضرة <span class="f">δ=1 مع 1/Z2</span> بتعطي نتيجة مجنونة لأن الخطوة تعدّت المنطقة الصالحة للدالة. عشان كده في التمرين #2 جرّبنا δ0 = 0.01 و0.1 و1 و10 (كنسبة من المتوسط) وقارنا بـ MC. وسكريبت الكلاس RSA_cantilever.m بيستخدم step = 0.1 (10% من المتوسط) وبيعلّق إن الخطوة 1 بتعمل مشاكل في المشتقة الأولى.</q>`,
+`<q>الميزة: عدد تشغيلات النموذج قليل جداً (مثلاً 2 أو 4 لكل مدخل). العيب: دقتها بتقل لو النموذج غير خطي قوي أو الشك كبير، لأن تايلور بيفترض إن الدالة قريبة من الخطية حوالين المتوسط. ولما التوزيع الناتج مش Normal (زي الإيراد في توربينتنا بقطع P_rated) بتوصف بس المتوسط والتباين.</q>`
+],
+lesson:"RSA = تايلور + مشتقات بالفروق المحدودة. تباين المخرج = Σ(∂g/∂Z)²·ν. اختار h متوسطة: مش صغيرة (round-off) ولا كبيرة (truncation).",
+terms:[
+["Approximated methods","طرق بتحسب إحصاءات المخرج بتقريب النموذج بدالة بسيطة (Taylor, PCE)."],
+["Response Surface Approximation (RSA)","طريقة تقريب بتايلور حوالين المتوسط باستخدام مشتقات النموذج."],
+["Taylor series","g(Z)≈g(μ)+g′(μ)(Z−μ)+½g″(μ)(Z−μ)²+…"],
+["First-order mean","μ_Y ≈ g(μ)."],
+["Second-order mean","μ_Y ≈ g(μ)+½Σ g″·ν_Z."],
+["Variance propagation","ν_Y ≈ Σ (∂g/∂Zᵢ)² νᵢ (مدخلات مستقلة)."],
+["Finite differences","تقدير المشتقات بتغيير بسيط في المدخل."],
+["Forward difference","(f(x+h)−f(x))/h، دقة O(h)."],
+["Backward difference","(f(x)−f(x−h))/h، دقة O(h)."],
+["Central difference","(f(x+h)−f(x−h))/2h، دقة O(h²)."],
+["4th-order central difference","(f(x−2h)−8f(x−h)+8f(x+h)−f(x+2h))/12h، دقة O(h⁴)."],
+["Truncation error","خطأ بسبب إهمال الحدود العليا في تايلور؛ بيزيد مع h."],
+["Round-off error","خطأ تقريب الحاسب؛ بيزيد لما h تبقى صغيرة جداً."],
+["Perturbation step (δ, h)","حجم التغيير الصغير في المدخل لحساب المشتقة (كنسبة من المتوسط)."],
+["Linearity assumption","RSA بتفترض النموذج قريب من الخطي حوالين المتوسط."]
+],
+mcq:[
+{q:"الـ <b>variance propagation</b> من الدرجة الأولى بتقول:",o:["ν_Y ≈ Σ (∂g/∂Zᵢ)²·νᵢ","ν_Y = Σ νᵢ","ν_Y = g(μ)","ν_Y = Σ ∂g/∂Zᵢ"],a:0,e:"كل مدخل بيساهم بمربع حساسيته × تباينه (للمستقلين)."},
+{q:"أدق صيغة بين دول لتقدير المشتقة الأولى بخطوة h:",o:["4th-order central","forward","backward","كلهم نفس الدقة"],a:0,e:"4th-order central دقتها O(h⁴)، والـ central العادية O(h²)، والـ forward/backward O(h)."},
+{q:"لو خطوة h صغيرة جداً (مثلاً 1e-14)، المشكلة هتبقى:",o:["Round-off error","Truncation error لأن Taylor مش مناسب","تقارب سريع","تحسن الدقة دايماً"],a:0,e:"الطرح بين رقمين متقاربين جداً يضيّع الأرقام المعنوية."},
+{q:"لو h كبيرة جداً (زي δ=1 لـ 1/Z2)، المشكلة الأساسية:",o:["Truncation error (التقريب بتايلور مش صالح)","Round-off","الكود بطيء","احتمال سالب"],a:0,e:"الخطوة الكبيرة بتخرج من المنطقة اللي الدالة فيها قريبة من الخطية."},
+{q:"أنسب عدد تشغيلات للنموذج في RSA مقارنة بـ MC:",o:["قليل جداً (حوالي 2–4 لكل مدخل)","ملايين","نفس MC","لا يحتاج تشغيل"],a:0,e:"بنحتاج بس تقييمات حوالين المتوسط لحساب المشتقات."},
+{q:"أيّ دالة هتبقى RSA فيها <b>غير دقيقة</b>؟",o:["غير خطية بقوة مع شك كبير في المدخلات","خطية","مدخلات شكها صغير جداً","دالة ثابتة"],a:0,e:"تايلور بيفترض خطية قريبة حوالين المتوسط."},
+{q:"المتوسط من الدرجة التانية μ_Y ≈ g(μ) + ½Σ g''ν بيعالج إيه؟",o:["انحياز الخطية (فرق E[g(Z)] عن g(E[Z]))","الـ round-off","سحب العينات","الفشل"],a:0,e:"الحد التاني يصحّح تأثير انحناء الدالة (متعلق بـ Jensen)."}
+]
+});
+
+CHAPTERS.push({
+id:"c10",num:10,em:"🌀",title:"Polynomial Chaos Expansion: التمثيل بكثيرات الحدود المتعامدة",lec:"المحاضرة A4 – Approximated Methods for UQ (الجزء 2)",
+story:[
+`ليلى فتحت لكريم باب أقوى: <q>تايلور بيعتمد على نقطة واحدة (المتوسط). بس فيه طريقة تغطي <b>التوزيع كله</b>: <b>Polynomial Chaos Expansion – PCE</b>. بنكتب المخرج كمجموع كثيرات حدود في المدخلات العشوائية: <span class="f">Y ≈ Σ cᵢ·Ψᵢ(Z)</span>.</q>`,
+`<q>كثيرات الحدود Ψᵢ بتكون <b>orthonormal basis</b>: متعامدة ومعيّرة بالنسبة لتوزيع المدخلات. لكل توزيع كثيرات حدود مناسبة (Askey scheme): <b>Hermite</b> لـ Normal، <b>Legendre</b> للـ Uniform، <b>Laguerre</b> للـ Gamma. والجمال إن لما نعرف المعاملات cᵢ، نطلع الإحصاءات مجاناً: <span class="f">المتوسط = c₀</span> و<span class="f">التباين = Σᵢ≥₁ cᵢ²</span>.</q>`,
+`كريم: <q>وإزاي نجيب المعاملات؟</q> <q>طريقتين. <b>Intrusive (Galerkin projection)</b>: نعوّض بالتمثيل في معادلات النموذج الأصلي ونحل معادلات جديدة للمعاملات، ده محتاج تعديل الكود. و<b>Non-intrusive</b>: نشغّل النموذج على عينات (أو نقاط مختارة) ونعمل <b>regression</b> (انحدار) لحساب cᵢ بطريقة المربعات الصغرى.</q>`,
+`<q>ونقطة مهمة: لما درجة كثير الحدود p وعدد المدخلات d، عدد الحدود <span class="f">(p+d)! / (p!·d!)</span> ممكن يزيد بسرعة (curse of dimensionality). فنختار p صغيرة (2 أو 3).</q>`
+],
+lesson:"PCE تمثّل المخرج بمجموع حدود متعامدة. متوسط = c0، تباين = Σc². Galerkin = intrusive، regression = non-intrusive.",
+terms:[
+["Polynomial Chaos Expansion (PCE)","تمثيل المخرج Y بمجموع cᵢΨᵢ(Z) حيث Ψ كثيرات حدود متعامدة."],
+["Orthonormal basis","مجموعة دوال متعامدة ولها norm=1 بالنسبة لتوزيع المدخلات."],
+["Hermite polynomials","الأساس المناسب لتوزيع Normal."],
+["Legendre polynomials","الأساس المناسب لتوزيع Uniform."],
+["Laguerre polynomials","الأساس المناسب لتوزيع Gamma."],
+["Askey scheme / Wiener-Askey","الجدول اللي بيربط التوزيع بكثيرات الحدود المناسبة."],
+["PCE mean","c₀ (معامل الحد الثابت)."],
+["PCE variance","مجموع مربعات باقي المعاملات Σ_{i≥1} cᵢ²."],
+["Galerkin projection (intrusive)","إسقاط معادلات النموذج على الأساس لحل معاملات PCE؛ يحتاج تعديل النموذج."],
+["Regression-based PCE (non-intrusive)","تقدير المعاملات بالمربعات الصغرى من تشغيلات النموذج."],
+["Truncation order p","أعلى درجة بنحتفظ بيها في الـ PCE."],
+["Curse of dimensionality","عدد الحدود بيزيد بسرعة مع عدد المتغيرات والدرجة."]
+],
+mcq:[
+{q:"في <b>PCE</b> بالأساس المتعامد المعيّر، متوسط المخرج بيساوي:",o:["c₀","Σcᵢ","c₁","صفر دايماً"],a:0,e:"باقي الحدود متوسطها صفر بسبب التعامد."},
+{q:"تباين المخرج في PCE:",o:["مجموع مربعات المعاملات من i=1 وفوق","مجموع المعاملات","c₀²","حاصل ضرب المعاملات"],a:0,e:"Var = Σ_{i≥1} cᵢ² لو الأساس orthonormal."},
+{q:"كثيرات الحدود المناسبة لمدخل <b>Normal</b>:",o:["Hermite","Legendre","Laguerre","Chebyshev فقط"],a:0,e:"Hermite→Gaussian، Legendre→Uniform، Laguerre→Gamma."},
+{q:"أي طريقة PCE بتحتاج <b>تعديل في معادلات النموذج</b>؟",o:["Galerkin (intrusive)","Regression (non-intrusive)","Monte Carlo","Latin Hypercube"],a:0,e:"الـ regression بيستخدم النموذج كصندوق أسود."},
+{q:"عيب PCE لما عدد المدخلات كبير:",o:["عدد الحدود بيزيد جداً (curse of dimensionality)","بتفقد المتوسط","مش بتشتغل مع Normal","لازم النموذج خطي"],a:0,e:"عدد الحدود (p+d)!/(p!d!)."}
+]
+});
+
+CHAPTERS.push({
+id:"c11",num:11,em:"🧩",title:"تصميم التجارب DoE: Factorial وCCD وLHS",lec:"المحاضرة A5 – Design of Experiment and Robust Design (الجزء 1)",
+story:[
+`ليلى قالت: <q>لو عايزين نبني سطح استجابة، لازم نختار <b>نقط التجارب</b> بذكاء. اختيار النقط ده اسمه <b>DoE – Design of Experiments</b>. كل متغير اسمه <b>factor</b> وليه <b>levels</b> (قيم معينة).</q>`,
+`<q>أبسط تصميم: <b>Full factorial</b>: كل التوليفات الممكنة، فعدد التجارب <span class="f">N = ∏ Lᵢ</span>. لـ k عوامل بمستويين: 2^k، وبثلاث مستويات: 3^k. دقيق لكن غالي. لو k=4 ومستويين: 16 تجربة، وثلاث مستويات: 81.</q>`,
+`<q>لو التكلفة عالية نستخدم <b>Fractional factorial</b> (2^(k−p)): نأخذ جزء من التجارب باستخدام <b>generator</b> (مثلاً D=ABC). الثمن: <b>aliasing</b> أي إن تأثيرين مختلفين بيبقوا متداخلين ومش قادرين نفصلهم. ولكل تصميم <b>Resolution</b> بتحدد أي تأثيرات بتتداخل.</q>`,
+`<q>ولو محتاجين نفرّق التأثيرات التربيعية، بنستخدم <b>Central Composite Design (CCD)</b>: نقط factorial (2^k) + نقط محورية <b>axial</b> (2k) + نقط في المركز n0. العدد: <span class="f">2^k + 2k + n0</span>. وله 3 أنواع: <b>CCC (Circumscribed)</b>: النقط المحورية خارج المكعب (α>1)، <b>CCF (Face-centered)</b>: النقط المحورية على أوجه المكعب (α=1) والتصميم المستخدم في الـ fuel cell hybrid، و<b>CCI (Inscribed)</b>: كل النقط جوّه المدى (النقط المحورية على الحدود والـ factorial مُصغّرة). وفي تمرين #3 استخدمنا ccdesign بـ type=inscribed.</q>`,
+`<q>وآخر أداة: <b>Latin Hypercube (LHS)</b> كتصميم: نقسّم كل متغير لـ N فترة ونأخذ نقطة من كل فترة بحيث تتوزع بانتظام في الفضاء. بتديك أي عدد نقاط تحبه مش مرتبط بقوى 2 أو 3. مفيش مشكلة لو زوّدنا العوامل. ودي مفضلة مع RSM لنماذج غير خطية.</q>`
+],
+lesson:"Full factorial = ∏Lᵢ (غالي لكن كامل). Fractional بتقلل العدد بس فيها aliasing. CCD = 2^k+2k+n0 وبتسمح بتربيعي. LHS مرنة في عدد النقاط.",
+terms:[
+["Design of Experiments (DoE)","اختيار نقط الفضاء اللي هنشغّل عندها النموذج/التجربة بطريقة منظمة."],
+["Factor","متغير داخل في التجربة (مدخل)."],
+["Level","قيمة معينة بياخدها العامل (مثلاً أدنى/متوسط/أعلى)."],
+["Full factorial","كل توليفات المستويات؛ N=∏Lᵢ."],
+["2^k factorial","k عوامل بمستويين ⇒ 2^k تجربة."],
+["Fractional factorial 2^(k−p)","جزء من الـ full factorial لتقليل التكلفة."],
+["Generator","علاقة بتحدد أي عمود بيتولد من حاصل ضرب أعمدة أخرى (مثلاً D=ABC)."],
+["Aliasing / Confounding","تداخل تأثيرين بحيث لا يمكن فصلهما."],
+["Resolution","بتحدد مستوى التداخل بين التأثيرات الرئيسية والتفاعلات."],
+["Central Composite Design (CCD)","factorial + axial + center points: عدد 2^k+2k+n0."],
+["Axial (star) points","نقط على محاور العوامل عند ±α."],
+["Center point","نقطة المنتصف، بتتكرر لتقدير الخطأ والانحناء."],
+["CCC / CCF / CCI","Circumscribed (خارج المكعب)، Face-centered (على الأوجه α=1)، Inscribed (جوه المدى)."],
+["Latin Hypercube design","N نقطة بحيث كل فترة من N فترات لكل متغير فيها نقطة واحدة."],
+["Space-filling design","تصميم بيغطي الفضاء بانتظام (LHS مثال)."]
+],
+mcq:[
+{q:"عدد تجارب <b>full factorial</b> لـ 4 عوامل كل واحد بـ 3 مستويات:",o:["81","12","16","64"],a:0,e:"3^4 = 81."},
+{q:"عدد نقاط CCD لـ k=3 عوامل و n0=1 نقطة مركز:",o:["15","14","8","27"],a:0,e:"2^3 + 2·3 + 1 = 8 + 6 + 1 = 15."},
+{q:"<b>Aliasing</b> في الـ fractional factorial معناه:",o:["تأثيران متداخلان لا يمكن فصلهما","زيادة الدقة","نقاط مركزية","تكرار التجارب"],a:0,e:"ده ثمن تقليل عدد التجارب."},
+{q:"في CCD نوع <b>CCF</b> النقط المحورية:",o:["على أوجه المكعب (α=1)","خارج المكعب (α>1)","في المركز","عشوائية"],a:0,e:"CCC خارج المكعب، CCI داخل المدى."},
+{q:"ميزة <b>Latin Hypercube</b> كتصميم تجارب:",o:["تقدر تختار أي عدد نقاط وتغطي الفضاء بانتظام","تعطي دايماً 2^k نقطة","محتاجة generators","مش بتغطي الأطراف"],a:0,e:"بخلاف factorial اللي عدد نقطها محدد بالمستويات."},
+{q:"تصميم يقدر يقدّر الانحناء (حدود تربيعية) بكفاءة:",o:["CCD","2^k factorial بمستويين فقط","Fractional 2^(4−1) فقط","نقطة واحدة"],a:0,e:"بمستويين بس مفيش طريقة لتقدير x²، يحتاج نقط محورية أو 3 مستويات."}
+]
+});
+
+CHAPTERS.push({
+id:"c12",num:12,em:"🏔️",title:"سطح الاستجابة RSM + Exercise #3",lec:"المحاضرة A5 – RSM (Cavazzuti) + Exercise #3",
+story:[
+`بعد ما شغّل كريم النموذج على نقاط الـ DoE، ليلى قالت: <q>دلوقتي نركّب على النقاط دي <b>دالة بسيطة</b> بدل النموذج الغالي. ده اسمه <b>Response Surface Methodology (RSM)</b>. الدالة دي هي الـ <b>surrogate / metamodel</b> بتاعنا.</q>`,
+`<q>أشكال الـ RSM: <b>Linear</b>: <span class="f">y = b0 + Σ bᵢxᵢ</span>. <b>Bilinear</b>: بتضيف حدود تفاعل xᵢxⱼ. <b>Quadratic</b>: بتضيف xᵢ². وفيه <b>Cubic</b> أعلى. عدد المعاملات للتربيعي لـ k متغيرات: <span class="f">(k+1)(k+2)/2</span>. لـ k=4: 15 معامل، فلازم عدد النقاط أكبر من أو يساوي 15 (مش ينفع fractional بـ 8 نقاط).</q>`,
+`<q>المعاملات بنحسبها بـ <b>least squares regression</b>: نقلّل مجموع مربعات الفروق بين قيم النموذج وقيم السطح. وبنقيّم الجودة بـ <b>R²</b> (coefficient of determination): <span class="f">R² = 1 − SSE/SST</span>. لو R² قريبة من 1 يبقى السطح قريب من البيانات. لكن R² على بيانات التدريب لوحدها ممكن تخدعك (overfitting) لو عدد المعاملات قريب من عدد النقاط.</q>`,
+`<q>وفي <b>Exercise #3</b> (كانتيليفر): المدخلات R وE ±10% وX وY ±20% حوالين الأسماء، وطلبنا: توليد DoE بأربع طرق (<span class="f">fracfact</span> وfullfact بـ 3 مستويات وccdesign inscribed وlhsdesign بـ 20)، شغّلنا النموذج، ركّبنا <b>سطح خطي لـ D</b> و<b>تربيعي لـ S</b>، وقارنا R². والتمرين نفسه بيحذّر إن الـ fractional factorial ممكن يفشل مع الشكل التربيعي لقلة النقاط.</q>`,
+`<q>وفي تطبيق الـ fuel cell hybrid استخدمنا ANOVA لاختيار الشكل (اتضح التربيعي أنسب)، وكانت R² المعدّلة (Adjusted R²) بين 0.9974 و0.9997، وبعدين شغّلنا MC على السطح بـ 10⁶ عينة لأن تشغيل النموذج الأصلي (≈7000 ثانية) 10⁶ مرة مستحيل، بينما السطح ≈ 10⁻⁵ ثانية.</q>`
+],
+lesson:"RSM = ركّب دالة بسيطة (surrogate) على نقط DoE بالمربعات الصغرى، وقيّمها بـ R². ما تستخدمش شكل فيه معاملات أكتر من النقاط.",
+terms:[
+["Response Surface Methodology (RSM)","بناء دالة تقريبية (سطح) للمخرج بدلالة المدخلات من نقط DoE."],
+["Linear model","y=b0+Σbᵢxᵢ."],
+["Bilinear / interaction model","يضيف حدود xᵢxⱼ."],
+["Quadratic model","يضيف xᵢ²؛ عدد معاملاته (k+1)(k+2)/2."],
+["Cubic model","يضيف حدود من الدرجة التالتة."],
+["Least squares regression","تقدير المعاملات بتقليل مجموع مربعات الأخطاء."],
+["Residual","الفرق بين قيمة النموذج الحقيقية وقيمة السطح عند نقطة."],
+["SSE","Sum of Squared Errors: مجموع مربعات البواقي."],
+["R² (coefficient of determination)","1−SSE/SST: نسبة التباين اللي بيفسره السطح (0 إلى 1)."],
+["Adjusted R²","R² معدّلة بعدد المعاملات لتجنب الخداع بزيادة الحدود."],
+["Overfitting","السطح بيطابق نقط التدريب بس ما يعمّمش، غالباً لقلة النقاط أو كثرة المعاملات."],
+["Meta-model validation","اختبار السطح على نقط جديدة مش مستخدمة في التركيب."]
+],
+mcq:[
+{q:"عدد معاملات سطح <b>تربيعي كامل</b> لأربع متغيرات:",o:["15","8","10","21"],a:0,e:"(4+1)(4+2)/2 = 15."},
+{q:"<b>R²</b> بتتحسب كـ:",o:["1 − SSE/SST","SSE/SST","SST − SSE","SSE × SST"],a:0,e:"كل ما SSE أقل، R² تقرب من 1."},
+{q:"لو R² = 0.2 لسطح RSM، ده معناه:",o:["السطح ضعيف جداً في تمثيل البيانات","السطح ممتاز","النموذج غلط","النقاط كتير"],a:0,e:"R² قليلة = السطح يفسّر نسبة قليلة من التباين."},
+{q:"ليه الـ fractional factorial (8 نقط) فشل مع نموذج تربيعي لـ 4 متغيرات؟",o:["عدد النقاط (8) أقل من عدد المعاملات (15)","النموذج بطيء","النقاط بعيدة","الـ R² كبيرة أوي"],a:0,e:"لازم عدد النقاط ≥ عدد المعاملات."},
+{q:"ليه بنبني RSM قبل MC في تطبيق الـ fuel cell hybrid؟",o:["لأن تشغيل النموذج الأصلي مليون مرة غير ممكن زمنياً","لأن MC ما بتشتغلش على النموذج","لأن السطح أدق من النموذج","لتقليل المدخلات"],a:0,e:"~7000 s للنموذج الأصلي مقابل ~1e-5 s للسطح."},
+{q:"المشكلة اللي ممكن تحصل لو زوّدنا حدود السطح بشكل كبير مقارنة بعدد النقاط:",o:["Overfitting","Underfitting","Convergence","Aliasing فقط"],a:0,e:"السطح يمسك الضجيج بدل الاتجاه العام."}
+]
+});
+
+CHAPTERS.push({
+id:"c13",num:13,em:"⛰️",title:"التحسين الحتمي: التدرج، Line search، Newton وNelder–Mead",lec:"المحاضرة A5 – Optimization (الجزء 1: Deterministic)",
+story:[
+`ليلى أخدت كريم على جبل صغير وقالتله: <q>تخيّل إنك على سفح جبل مغطى بضباب وعايز توصل لأوطى نقطة في الوادي. مش شايف الخريطة، بس تحس بميل الأرض تحت رجلك. ده بالظبط <b>Optimization</b>: نبدأ من نقطة ونمشي في اتجاه بيقلل دالة الهدف f(x).</q>`,
+`<q>الميل = <b>Gradient ∇f</b>: متجه المشتقات الجزئية، بيشاور على اتجاه أسرع صعود، فالنزول عكسه <b>−∇f</b> (steepest descent). والانحناء = <b>Hessian H</b>: مصفوفة المشتقات التانية. النقطة المثلى (بدون قيود) شرطها <b>∇f = 0</b>، وH موجبة التحديد (positive definite) في الحد الأدنى.</q>`,
+`<q>الخوارزميات بتمشي بتكرار: <span class="f">x_{k+1} = x_k + αₖ·dₖ</span> حيث d اتجاه البحث وα طول الخطوة. اختيار α هو <b>Line search</b>، وبيحقق <b>شروط Wolfe</b>: (1) <b>sufficient decrease (Armijo)</b>: الخطوة تقلل f بشكل كافي، (2) <b>curvature condition</b>: الميل بعد الخطوة قل بما يكفي. فيه كمان بديل اسمه <b>Trust region</b>: نحدد منطقة نثق فيها بنموذج تربيعي ونحل جواها.</q>`,
+`<q><b>Newton</b>: <span class="f">d = −H⁻¹∇f</span>، بيوصل بسرعة تربيعية لكنه محتاج Hessian (غالي). <b>Quasi-Newton (مثل BFGS)</b>: بيقرّب H من تغيّرات الـ gradient. وللدوال اللي مفيهاش مشتقات أو فيها ضجيج: <b>Nelder–Mead simplex</b>: نبني مثلث (في 2D) أو simplex، ونبدّل أسوأ رأس بانعكاس/تمدد/انكماش (derivative-free).</q>`,
+`<q>وفيه تحذير: ما ينفعش نعتمد على الاتجاه المحلي لوحده، لأن فيه <b>local minima</b> (أودية صغيرة) غير <b>global minimum</b>. عشان كده المنهج بيوصي بالجمع: الأول استكشاف عالمي، وبعدين تنعيم محلي (هنشوفه).</q>`
+],
+lesson:"∇f=0 شرط الحد الأدنى. Newton سريع لكن بيحتاج Hessian. Quasi-Newton بيقرّبه. Nelder–Mead بدون مشتقات. Wolfe conditions تضبط خطوة line search.",
+terms:[
+["Optimization problem","min f(x) بشرط قيود: g(x)≤0 وh(x)=0، وx ضمن حدود."],
+["Gradient ∇f","متجه المشتقات الجزئية؛ اتجاه أسرع زيادة."],
+["Hessian H","مصفوفة المشتقات التانية؛ بتوصف الانحناء."],
+["Stationary point","نقطة فيها ∇f=0."],
+["Local / Global minimum","أصغر قيمة في جوار صغير / أصغر قيمة في المجال كله."],
+["Positive definite","مصفوفة قيمها الذاتية كلها موجبة؛ شرط كفاية للحد الأدنى."],
+["Steepest descent","النزول في اتجاه −∇f."],
+["Line search","اختيار طول الخطوة α على اتجاه معين."],
+["Wolfe conditions","شرطان للخطوة: sufficient decrease (Armijo) وcurvature."],
+["Armijo condition","f(x+αd) ≤ f(x) + c₁α∇fᵀd: نقصان كافٍ."],
+["Trust region","تقريب النموذج في منطقة محدودة نثق فيها ونحل جواها."],
+["Newton's method","d=−H⁻¹∇f؛ تقارب تربيعي، لكن يحتاج الـ Hessian."],
+["Quasi-Newton / BFGS","تقريب الـ Hessian من الـ gradients المتتالية بدون حسابه مباشرة."],
+["Nelder–Mead simplex","طريقة بدون مشتقات: simplex بيتحرك بالانعكاس والتمدد والانكماش."],
+["Derivative-free","خوارزمية ما تحتاجش مشتقات."],
+["Convergence criterion","شرط التوقف (تغير صغير في f أو x أو gradient صغير)."]
+],
+mcq:[
+{q:"شرط الحد الأدنى (من الدرجة الأولى) لدالة بدون قيود:",o:["∇f = 0","∇f = 1","H = 0","f = 0"],a:0,e:"والـ Hessian لازم يكون positive (semi)definite عشان تكون minimum."},
+{q:"في <b>Newton method</b> اتجاه البحث:",o:["d = −H⁻¹∇f","d = −∇f","d = H∇f","d = random"],a:0,e:"Steepest descent هو −∇f."},
+{q:"أي خوارزمية <b>بدون مشتقات</b>؟",o:["Nelder–Mead simplex","Newton","BFGS","Steepest descent"],a:0,e:"Nelder–Mead بتعتمد على قيم الدالة بس."},
+{q:"شروط <b>Wolfe</b> بتتعلق بـ:",o:["اختيار طول الخطوة في line search (sufficient decrease وcurvature)","اختيار الـ seed","اختيار التوزيع","حساب R²"],a:0,e:"Armijo (نقصان كافٍ) + curvature."},
+{q:"عيب الطرق المبنية على gradient عادةً:",o:["ممكن تقع في local minimum","ما بتتقاربش أبداً","لازم 1000 متغير","ما بتستخدمش دالة"],a:0,e:"بتتقارب لأقرب حد أدنى محلي ممكن مش عالمي."},
+{q:"الـ <b>Hessian</b> هي:",o:["مصفوفة المشتقات الثانية","متجه المشتقات الأولى","متوسط الدالة","تباين الدالة"],a:0,e:"بتوصف انحناء الدالة."}
+]
+});
+
+CHAPTERS.push({
+id:"c14",num:14,em:"🚧",title:"التحسين بقيود: Lagrange، العقوبة، والحاجز",lec:"المحاضرة A5 – Optimization (الجزء 2: Constrained)",
+story:[
+`كريم قال: <q>عايز أصغّر تكلفة التوربينة!</q> ليلى: <q>حلو، لو مفيش قيود هتقولك «ما تبني توربينة خالص» فالتكلفة صفر! لازم قيود: القدرة ≥ حد أدنى، الإجهاد ≤ إجهاد الخضوع. الـ constrained optimization بتدوّر على أحسن نقطة <b>جوه المنطقة المسموحة (feasible region)</b>.</q>`,
+`<q>القيد ممكن يكون <b>مساواة h(x)=0</b> أو <b>متباينة g(x)≤0</b>. القيد المتباينة <b>نشط (active)</b> لو الحل عنده على الحد (g=0)، و<b>غير نشط (inactive)</b> لو الحل جواه (g<0). في مشروعك قيد القدرة المتوسطة 76.06 kW فوق الحد 70 kW فهو <b>inactive</b>: الحل الأمثل داخلي (interior).</q>`,
+`<q>طرق الحل: <b>Elimination</b>: لو القيد مساواة نعوّض به ونقلل المتغيرات. <b>Lagrange multipliers</b>: ندمج القيد في الدالة <span class="f">L = f + λ·h</span> ونحل ∇L=0. ولمتباينات نستخدم <b>KKT conditions</b>. و<b>Penalty method</b> (exterior): نضيف عقوبة لما نخرج من المنطقة المسموحة، زي ما عملنا: <span class="f">σ·max(0, Pmin−P̄)²</span> وσ كبيرة. و<b>Barrier method</b> (interior): نضيف حاجز بيزيد لما نقرّب من الحد فنفضل جوه المنطقة.</q>`,
+`<q>وتحذير: لو σ صغيرة، الحل ممكن يخرج من المنطقة المسموحة؛ ولو كبيرة جداً، الدالة بتبقى صعبة (ill-conditioned) للخوارزمية. وده اللي بنشوفه في تمرين PSO #4 لما جرّبنا σ=10⁶ و10³ و10.</q>`,
+`<q>وبحسب نوع المسألة فيه تصنيفات: <b>LP</b> (دالة وقيود خطية)، <b>QP</b> (هدف تربيعي وقيود خطية)، <b>NLP</b> (غير خطية)، <b>MIP</b> (متغيرات صحيحة ومستمرة)، <b>NSO</b> (nonsmooth).</q>`
+],
+lesson:"القيود بتحدد المنطقة المسموحة. القيد النشط = الحل على حدّه. Lagrange/KKT للحل التحليلي، Penalty/Barrier لتحويل المقيّدة لغير مقيّدة تقريباً.",
+terms:[
+["Constrained optimization","تحسين مع قيود مساواة أو متباينة."],
+["Feasible region","مجموعة النقاط اللي بتحقق كل القيود."],
+["Equality constraint h(x)=0","قيد مساواة."],
+["Inequality constraint g(x)≤0","قيد متباينة."],
+["Active constraint","قيد متباينة الحل عنده على الحد (g=0)."],
+["Inactive constraint","قيد غير مؤثر لأن الحل جوه المنطقة (g<0)."],
+["Elimination method","حذف متغير بالتعويض من قيد المساواة."],
+["Lagrange multiplier λ","معامل بيدمج القيد في دالة لاغرانج L=f+λh."],
+["KKT conditions","شروط Karush–Kuhn–Tucker لوجود حل أمثل مع متباينات."],
+["Penalty method","إضافة عقوبة لانتهاك القيد (exterior)."],
+["Barrier method","إضافة حاجز يمنع الخروج من المنطقة (interior)."],
+["Penalty coefficient σ","معامل بيحدد شدة العقوبة (مثلاً 10⁶ في تمرين PSO)."],
+["Linear Programming (LP)","هدف وقيود خطية."],
+["Quadratic Programming (QP)","هدف تربيعي وقيود خطية."],
+["Nonlinear Programming (NLP)","هدف أو قيود غير خطية."],
+["Mixed-Integer Programming (MIP)","بعض المتغيرات صحيحة."],
+["Nonsmooth optimization (NSO)","دوال غير قابلة للاشتقاق."]
+],
+mcq:[
+{q:"قيد متباينة بيكون <b>active</b> لما:",o:["الحل يكون على حد القيد (g=0)","الحل داخل المنطقة بعيد عن القيد","القيد مش موجود","القيد مساواة فقط"],a:0,e:"الـ inactive لما g<0 عند الحل."},
+{q:"في مشروعك متوسط القدرة المثالي 76.06 kW والحد الأدنى 70 kW، القيد:",o:["inactive","active","مخالف","غير معرّف"],a:0,e:"الحل جوه المنطقة المسموحة؛ الحد غير مؤثر."},
+{q:"<b>Penalty method</b> بيعمل إيه؟",o:["يضيف عقوبة لما الحل ينتهك القيد","يمنع كل نقطة خارج المنطقة بشكل صلب","يحذف الدالة الهدف","يزيد عدد المتغيرات"],a:0,e:"العقوبة بتحوّل المسألة لغير مقيّدة تقريباً."},
+{q:"في <b>Barrier method</b> الحل بيفضل:",o:["جوه المنطقة المسموحة","خارجها","على الحد فقط","عشوائي"],a:0,e:"الحاجز بيزيد بشدة قرب الحد فبيبقى الحل interior."},
+{q:"دالة لاغرانج لقيد مساواة h=0:",o:["L = f + λh","L = f · h","L = f − h²","L = λ/f"],a:0,e:"بنحل ∇L = 0 مع القيد."},
+{q:"لو معامل العقوبة σ صغير جداً، النتيجة المحتملة:",o:["الحل ينتهك القيد","الحل دايماً feasible","التقارب أسرع دايماً","الدالة تبقى خطية"],a:0,e:"العقوبة ضعيفة فمعاملة القيد مش جادة."}
+]
+});
+
+CHAPTERS.push({
+id:"c15",num:15,em:"🐦",title:"التحسين العشوائي: PSO والخوارزميات الجينية + Exercise #4",lec:"المحاضرة A5 – Stochastic Optimization + Exercise #4 (PSO Cantilever)",
+story:[
+`ليلى خدت كريم لمزرعة العم منصور وقالت: <q>جبل بوديان كتير؟ مش هنمشي واحد واحد. هنرمي <b>سرب طيور</b>! ده <b>Particle Swarm Optimization (PSO)</b>. كل طير (<b>particle</b>) ليه موضع x وسرعة v، وبيفتكر أحسن موضع وصله هو (<b>pbest</b>) وبيعرف أحسن موضع وصله السرب كله (<b>gbest</b>).</q>`,
+`<q>التحديث في كل دورة: <span class="f">v ← w·v + c1·r1·(pbest − x) + c2·r2·(gbest − x)</span> ثم <span class="f">x ← x + v</span>. حيث w <b>inertia</b> (الاستمرار في الاتجاه القديم)، c1 <b>cognitive</b> (الثقة في تجربتي)، c2 <b>social</b> (الثقة في السرب)، وr1، r2 أرقام عشوائية في [0,1]. عادةً w بتنزل خطياً من 0.9 لـ 0.4: استكشاف أولاً ثم تدقيق.</q>`,
+`<q>ومن الأنواع: <b>topology</b> بتحدد مين بيتواصل مع مين (global/ring…). ومن العائلة الأوسع <b>Evolutionary Algorithms</b> ومنها <b>Genetic Algorithms (GA)</b>: كل حل <b>chromosome</b> (genotype: الشفرة، phenotype: الحل الفعلي)، وبنطبّق <b>selection</b> (اختيار الأحسن) و<b>crossover</b> (تزاوج) و<b>mutation</b> (طفرة عشوائية) على <b>population</b> لأجيال.</q>`,
+`<q>الميزة: ما بتحتاجش مشتقات وبتهرب من local minima لحد كبير. العيب: ما بتضمنش الوصول للأمثل، وبتحتاج تقييمات كتير للنموذج، ونتيجتها بتتغير مع الـ seed. عشان كده في التمرين نعيد التشغيل 5 مرات مستقلة ونحسب المتوسط والانحراف.</q>`,
+`<b>Exercise #4:</b> نقلل مساحة مقطع الكانتيليفر A=w·t بشرط D≤D0 وS≤R وw,t∈[1,10] in. الإعدادات: 30 particles، 100 iterations، c1=1.5، c2=1.8، inertia 0.9→0.4، penalty σ=10⁶. دالة العقوبة: <span class="f">P=σ(P_D²+P_S²)</span> حيث <span class="f">P_D=max(0, D/D0−1)</span> و<span class="f">P_S=max(0, S/R−1)</span> (لاحظ إنها نسبية فمفيش مشاكل وحدات). المطلوب: تقرير w,t,A,D,S ومخالفات القيود، تفسير convergence plot وdesign-space plot، تأثير حجم السرب (10/30/60)، تأثير σ (1000 و10)، و5 تشغيلات مستقلة.`
+],
+lesson:"PSO: v=w·v+c1r1(pbest−x)+c2r2(gbest−x). GA: selection+crossover+mutation. العشوائية ⇒ كرر التشغيل وسجّل المتوسط والانحراف.",
+terms:[
+["Stochastic optimization","خوارزميات بتستخدم عشوائية في البحث (PSO, GA)."],
+["Particle Swarm Optimization (PSO)","سرب جسيمات بتتحرك في فضاء التصميم متأثرة بأحسن موضع شخصي وأحسن موضع عام."],
+["Particle","حل مرشح له موضع وسرعة."],
+["pbest","أحسن موضع زاره الجسيم نفسه."],
+["gbest","أحسن موضع زاره السرب كله."],
+["Inertia weight w","وزن السرعة السابقة؛ كبير = استكشاف، صغير = تدقيق."],
+["Cognitive factor c1","وزن الانجذاب لـ pbest."],
+["Social factor c2","وزن الانجذاب لـ gbest."],
+["Swarm size / Iterations","عدد الجسيمات / عدد الدورات."],
+["Swarm topology","شكل التواصل بين الجسيمات (global أو ring…)."],
+["Evolutionary algorithm","خوارزمية مستوحاة من التطور: population + selection + variation."],
+["Genetic Algorithm (GA)","خوارزمية تطورية بكروموسومات وتزاوج وطفرة."],
+["Chromosome / Gene","تمثيل الحل / مكوّن فيه."],
+["Genotype / Phenotype","الشفرة الوراثية للحل / الحل الفعلي المعبَّر عنه."],
+["Selection / Crossover / Mutation","اختيار الأفضل / دمج حلين / تغيير عشوائي صغير."],
+["Fitness","قيمة الدالة الهدف (مع العقوبة) اللي بتحدد جودة الحل."],
+["Premature convergence","التقارب المبكر لحل محلي رديء قبل استكشاف كافٍ."]
+],
+mcq:[
+{q:"معادلة تحديث السرعة في PSO:",o:["v ← w·v + c1·r1·(pbest−x) + c2·r2·(gbest−x)","v ← x + gbest","v ← c1+c2","v ← w·x"],a:0,e:"ثم x ← x+v."},
+{q:"لما <b>inertia w</b> بتنزل من 0.9 لـ 0.4:",o:["السرب بيتحول من استكشاف لتدقيق","السرب بيستكشف أكتر","الجسيمات بتقف فوراً","c1 بيبقى صفر"],a:0,e:"w الكبير بيدّي زخم واستكشاف، الصغير بيركّز."},
+{q:"c2 في PSO هو:",o:["Social learning factor (الانجذاب لأحسن موضع في السرب)","Cognitive factor","Inertia","Penalty"],a:0,e:"c1 cognitive، c2 social."},
+{q:"في GA، تبديل أجزاء من حلين لإنتاج حل جديد هو:",o:["Crossover","Mutation","Selection","Fitness"],a:0,e:"Mutation هي التغيير العشوائي الصغير."},
+{q:"الـ <b>phenotype</b> في GA هو:",o:["الحل الفعلي (القيم الحقيقية للمتغيرات)","شفرة الجينات","الطفرة","العقوبة"],a:0,e:"genotype = الشفرة، phenotype = ما تعنيه فعلياً."},
+{q:"ليه بنعمل <b>5 تشغيلات مستقلة</b> للـ PSO؟",o:["لأن النتيجة بتتغير بحسب seed عشوائية وعاوزين نقيس ثباتها","علشان الكود بطيء","لأن MATLAB بتطلب كده","لزيادة σ"],a:0,e:"نحسب متوسط وانحراف المساحة النهائية ونشوف التقارب لتصميم ثابت."},
+{q:"في Exercise #4 دالة العقوبة بتكون:",o:["σ·(P_D² + P_S²) حيث P_D وP_S نسب انتهاك القيود","σ·(D+S)","σ/(D·S)","صفر دايماً"],a:0,e:"P_D=D/D0−1 لو D>D0، P_S=S/R−1 لو S>R."},
+{q:"أي جملة صحيحة عن PSO؟",o:["ما بتحتاجش مشتقات","لازم Hessian","بتضمن حل أمثل عالمي","ما بتستخدمش عشوائية"],a:0,e:"هي بتعتمد على قيم الدالة فقط، وبتستخدم r1,r2 عشوائية."}
+]
+});
+
+CHAPTERS.push({
+id:"c16",num:16,em:"⚔️",title:"التحسين متعدد الأهداف وخط الأنابيب الموصى به",lec:"المحاضرة A5 – Multi-objective optimization + Recommended workflow",
+story:[
+`العم منصور قال: <q>عايز توربينة رخيصة وقوية في نفس الوقت!</q> ليلى: <q>الهدفان متعارضان. لو الأرخص ضعيف والأقوى غالي. ده <b>Multi-Objective Optimization (MOO)</b>: مفيش حل واحد «أحسن»، فيه مجموعة تنازلات.</q>`,
+`<q>نقول إن حل A <b>يسيطر (dominates)</b> حل B لو A مش أسوأ في أي هدف وأحسن في هدف واحد على الأقل. الحلول اللي ما حدّش يسيطر عليها هي <b>Pareto optimal</b> ومجموعتها <b>Pareto front</b>. بعد ما نعرف الـ front، بنختار منه حل واحد بـ <b>MCDM – Multi-Criteria Decision Making</b> بحسب أولوياتنا (أوزان أو قواعد).</q>`,
+`<q>أما <b>خط الأنابيب الموصى به</b> لمسألة تحسين حقيقية: <b>1) DoE</b> لاستكشاف الفضاء بتكلفة قليلة. <b>2) RSM</b> نبني سطح بديل رخيص. <b>3) Stochastic Optimization</b> (PSO/GA) على السطح البديل للبحث العالمي. <b>4) Deterministic Optimization</b> (gradient/Newton…) نبدأ من أحسن نقطة للتدقيق المحلي. ده بيجمع قوة الاستكشاف والسرعة والدقة.</q>`,
+`كريم: <q>وفين الشك؟</q> ليلى: <q>جاي في الفصل الجاي: التصميم المتين.</q>`
+],
+lesson:"لما الأهداف تتعارض ⇒ Pareto front. الحل الأمثل مش واحد؛ نختار بقرار (MCDM). الخط: DoE → RSM → Stochastic → Deterministic.",
+terms:[
+["Multi-objective optimization (MOO)","تحسين أكتر من هدف في نفس الوقت."],
+["Dominance","A يسيطر B لو A ≤ B في كل الأهداف وأحسن في واحد على الأقل."],
+["Pareto optimal solution","حل لا يمكن تحسين هدف فيه دون تدهور هدف آخر."],
+["Pareto front","مجموعة كل الحلول Pareto optimal."],
+["MCDM","Multi-Criteria Decision Making: اختيار حل واحد من الـ front بحسب الأولويات."],
+["Weighted sum","دمج الأهداف بأوزان في هدف واحد."],
+["Trade-off","تنازل بين هدفين متعارضين."],
+["Recommended workflow","DoE → RSM → Stochastic opt → Deterministic opt."],
+["Global exploration","بحث واسع (stochastic) لتجنب local minima."],
+["Local refinement","تدقيق قرب الحل (deterministic)."]
+],
+mcq:[
+{q:"الحل A <b>يسيطر</b> على B لما:",o:["A مش أسوأ في أي هدف وأحسن في واحد على الأقل","A أحسن في هدف واحد فقط وأسوأ في الباقي","A = B","A أرخص بس"],a:0,e:"ده تعريف الـ dominance."},
+{q:"الـ <b>Pareto front</b> هو:",o:["مجموعة الحلول غير المسيطر عليها","كل الحلول الممكنة","الحل الأرخص فقط","حلول مخالفة للقيود"],a:0,e:"كل نقطة عليه تنازل مختلف."},
+{q:"الخط الموصى به في المنهج بالترتيب:",o:["DoE → RSM → Stochastic opt → Deterministic opt","Deterministic → RSM → DoE","RSM → MC → DoE","PSO → DoE → ANOVA"],a:0,e:"استكشاف، سطح رخيص، بحث عالمي، تدقيق محلي."},
+{q:"لما نحصل على Pareto front، الخطوة اللي بتيجي بعدها:",o:["MCDM: اختيار حل بحسب الأولويات","نحذف الأهداف","نرجع للـ DoE","نكرر PSO"],a:0,e:"بنختار نقطة واحدة تناسب القرار."},
+{q:"ليه بنستخدم stochastic optimization قبل deterministic؟",o:["للاستكشاف العالمي وتجنب local minima","لأنها أدق دايماً","لأنها بتحتاج مشتقات","لأنها أسرع دايماً"],a:0,e:"ثم تدقيق محلي بالـ deterministic."}
+]
+});
+
+CHAPTERS.push({
+id:"c17",num:17,em:"🛡️",title:"التصميم المتين Robust Design وMORDO والاعتمادية Reliability",lec:"المحاضرة A5 – Robust Design + Reliability analysis",
+story:[
+`بعد ما صمّم كريم توربينة «مثالية» عند القيم الاسمية، ليلى قالت: <q>التصميم ده أحسن لو الدنيا ثابتة. بس لو الريح اتغيرت شوية، الأداء ممكن ينهار! التصميم الأحسن هو اللي <b>متين (robust)</b>: أداؤه ما بيتأثرش كتير بالشك.</q>`,
+`<q><b>Robust Design Analysis</b>: بندمج التحسين مع UQ. بدل ما نصغّر f عند القيم الاسمية بس، بنهتم بالمتوسط والتباين مع بعض. وده اسمه <b>MORDO – Multi-Objective Robust Design Optimization</b>: هدفان: نصغّر <b>متوسط</b> الهدف μ_f ونصغّر <b>انحرافه σ_f</b>. وبنحصل على Pareto front بين «أداء متوسط» و«ثبات».</q>`,
+`<q>وفيه سؤال تاني: <b>ما احتمال إن التصميم يفشل؟</b> ده <b>Reliability analysis</b>. نعرّف <b>Limit State Function g(Z)</b> بحيث g>0 آمن، g<0 فشل، وg=0 هو الحد. مثلاً <span class="f">g = R − S</span> (المقاومة − الإجهاد). <b>احتمال الفشل Pf = P(g<0)</b>. ولو g تتبع Normal بمتوسط μg وانحراف σg فإن <b>مؤشر الاعتمادية β = μg/σg</b> وPf = Φ(−β) حيث Φ الـ CDF للـ Normal القياسي. كل ما β أكبر، Pf أصغر (β=3 ⇒ Pf≈0.13%).</q>`,
+`<q>ومن طرق حسابه: Monte Carlo (عدّ نسبة العينات اللي g<0)، أو تقريب Taylor حوالين المتوسط.</q>`
+],
+lesson:"Robust = أداء جيد وتشتت قليل (MORDO: min μ وmin σ). Reliability: g=R−S، Pf=P(g<0)، β=μg/σg، Pf=Φ(−β) لو g Normal.",
+terms:[
+["Robust design","تصميم أداؤه قليل الحساسية للشك."],
+["Robust Design Analysis","تحليل بيجمع تحسين + UQ."],
+["MORDO","Multi-Objective Robust Design Optimization: تصغير المتوسط والانحراف المعياري كهدفين."],
+["Mean / Standard deviation of objective","μ_f وσ_f تحت الشك."],
+["Reliability analysis","تقدير احتمال أن التصميم يعمل ضمن الحدود."],
+["Limit State Function g(Z)","دالة بتفصل الأمان (g>0) عن الفشل (g<0)."],
+["Failure probability Pf","P(g<0)."],
+["Reliability index β","β = μg/σg (للـ Normal)؛ كل ما كبرت، الأمان أكبر."],
+["Standard normal CDF Φ","Pf = Φ(−β)."],
+["Safety margin","الفرق R−S بين المقاومة والحمل."],
+["Reliability-based design optimization (RBDO)","تحسين مع قيد على Pf."]
+],
+mcq:[
+{q:"هدفا <b>MORDO</b> هما:",o:["تصغير المتوسط وتصغير الانحراف المعياري للهدف","تكبير المتوسط والتباين","تصغير الوقت والتكلفة","تصغير عدد المتغيرات"],a:0,e:"أداء متوسط جيد وثبات عالي."},
+{q:"الـ <b>Limit State Function</b> g(Z):",o:["g>0 آمن، g<0 فشل","g>0 فشل","g=1 دايماً","g هو التباين"],a:0,e:"g=R−S مثال: مقاومة ناقص حمل."},
+{q:"مؤشر الاعتمادية لـ g تتبع Normal:",o:["β = μg/σg","β = σg/μg","β = μg·σg","β = Pf"],a:0,e:"وPf=Φ(−β)."},
+{q:"لو β زادت (مثلاً من 2 لـ 4)، احتمال الفشل:",o:["يقل","يزيد","ثابت","يبقى 1"],a:0,e:"Pf = Φ(−β) بتقل بسرعة مع زيادة β."},
+{q:"ليه التصميم الأمثل عند القيم الاسمية ممكن يكون سيئاً عملياً؟",o:["لأن الأداء ممكن ينهار مع تغير بسيط بسبب الشك","لأنه دايماً أغلى","لأنه ما بيحققش القيود","لأنه غير موجود"],a:0,e:"الحل متين يوازن بين المتوسط والتشتت."}
+]
+});
+
+CHAPTERS.push({
+id:"c18",num:18,em:"🏭",title:"تطبيقات UQ حقيقية: Micro gas turbine وRecuperator وFuel cell",lec:"المحاضرة A6 – UQ Applications",
+story:[
+`في آخر الجزء النظري، ليلى جابت لكريم أبحاث حقيقية عملها فريق Thermochemical Power Group في جامعة جنوة، علشان يشوف الكلام ده بيتطبق إزاي.`,
+`<b>1) Micro gas turbine (Turbec T100):</b> نموذج steady-state على Matlab-Simulink معايَر على بيانات تجريبية. الافتراضات: استثمار 130 k€ + 1% صيانة، إيراد من كهرباء وحرارة، تكلفة وقود، 8000 ساعة/سنة. النتايج الحتمية: PBP = 1.17 سنة، Pel = 97 kW، η = 0.34. استخدموا <b>MSPE</b> لتحديد أقل عدد عينات، ثم MC بـ 1000 عينة فطلع: PBP = 1.18 ± 0.04 سنة، Pel = 96.05 ± 15.36 kW. وقارنوا MC بـ RSA فطلعت المتوسطات قريبة جداً وشكل التوزيع شبه متطابق ⇒ الانحراف المعياري قريب.`,
+`<b>2) Compact plate-fin recuperator:</b> بحث عن تأثير شك التصميم على التكلفة والحجم. المدخلات (Normal): effectiveness μ=0.835 σ=0.05، pressure drop cold μ=0.61 σ=0.05 (%)، hot μ=1.77 σ=0.1 (%). MC بمليون عينة: متوسط التكلفة 1982 €، الحجم 5.993 dm³، والتوزيعات شبه Weibull. لكن MC لا يقول مين المدخل الأقوى تأثيراً ⇒ <b>sensitivity analysis</b>: التكلفة والحجم شديدا الاعتماد على effectiveness، وضغط الجانب الساخن تأثيره صغير جداً، والجانب البارد بلا تأثير. بعدها طبّقوا RSA على recuperators تجارية لاختيار الأرخص (L8.70)، الأكثر إحكاماً (P25.79T)، وأفضل توفيق (S16.12D).`,
+`<b>3) Pressurised Fuel Cell Hybrid System:</b> بنوا RSM باستخدام <b>CCF</b> (2^k + 2k + n0 نقطة) لسبعة عوامل شك: pressure drop hot/cold، قطر النفث (ejector)، معامل الفقد الأومي kohm، نسبة CO2، وكفاءة الضاغط والتوربين. المدى = ±3σ لأن Normal يحتوي 99.73% من القيم. خمس مخرجات: Pnet وηnet وSTCR وṁWG وNshaft. ANOVA اختار النموذج التربيعي، وR² المعدّلة 0.9997 وأخواتها (إلى 0.9974). ثم MC بـ 10⁶ عينة على السطح (الوقت 10⁻⁵ ثانية لكل تشغيل مقابل ~7×10³ ثانية للنموذج الأصلي). معظم التوزيعات Gaussian والـ STCR مشابه لـ Weibull.`
+],
+lesson:"التطبيقات بتجمع: MSPE لتحديد N، MC/RSA لنشر الشك، sensitivity لمعرفة الأهم، وDoE+RSM+ANOVA+MC لما النموذج غالي.",
+terms:[
+["Micro gas turbine","توربينة غاز صغيرة (مثل Turbec T100 بقدرة ≈100 kW) لتوليد كهرباء وحرارة."],
+["PBP (Payback period)","فترة استرداد الاستثمار بالسنين."],
+["Plate-fin recuperator","مبادل حراري مدمج يسترجع حرارة العادم في الـ micro turbine."],
+["Effectiveness","كفاءة المبادل الحراري (0–1)."],
+["Pressure drop","فقد الضغط في المبادل (% )."],
+["Fuel cell hybrid system","نظام خلية وقود مدمج مع توربين غاز."],
+["CCF design","Face-centered central composite (α=1)."],
+["±3σ range","مدى بيحتوي 99.73% في Normal."],
+["Adjusted R²","R² المعدّلة؛ 0.9997 للـ Pnet في التطبيق."],
+["STCR","Steam-to-Carbon Ratio."],
+["Turbocharger shaft speed (Nshaft)","سرعة عمود التوربوشارجر."]
+],
+mcq:[
+{q:"ليه ما استخدموش MC مباشرة على نموذج الـ Simulink الأصلي للـ fuel cell hybrid؟",o:["لأن تشغيله ≈7000 ثانية ومليون تشغيل مستحيل","لأنه غير دقيق","لأنه ما بيقبلش مدخلات","لأن MC ما بتشتغلش مع Normal"],a:0,e:"بنوا RSM وشغّلوا MC عليه (≈1e-5 s للتشغيل)."},
+{q:"في الـ recuperator، أي مدخل كان تأثيره <b>أكبر</b> على التكلفة والحجم؟",o:["Effectiveness","Pressure drop cold side","Pressure drop hot side","كلهم متساويين"],a:0,e:"ضغط البارد بلا تأثير، والساخن تأثيره صغير."},
+{q:"ليه اختاروا مدى ±3σ في RSM؟",o:["لأن Normal بيحتوي حوالي 99.73% من القيم فيه","لأنه أصغر مدى","لأنه الافتراضي في MATLAB","لتقليل عدد النقاط"],a:0,e:"بيغطي تقريباً كل القيم المحتملة."},
+{q:"نوع الـ CCD المستخدم في الـ fuel cell hybrid:",o:["CCF (face-centered)","CCC","CCI","Latin hypercube"],a:0,e:"2^k+2k+n0 نقطة بـ α=1."},
+{q:"في الـ micro gas turbine، مقارنة MC بـ RSA بينت:",o:["متوسطات قريبة وتوزيعات متشابهة ⇒ انحراف معياري قريب","RSA غلط تماماً","MC ما قدرت تحسب المتوسط","التوزيعات مختلفة كلياً"],a:0,e:"RSA قدّرت المتوسط والانحراف كويس."},
+{q:"أي تحليل بيحدد المدخل الأقوى تأثيراً؟",o:["Sensitivity analysis","MC فقط","Optimization فقط","Validation"],a:0,e:"MC لوحدها بتدّي التوزيع لكن مش بتقول مين المسؤول."}
+]
+});
+
+/* ================= ENGINE ================= */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function order(n,seedStr){const r=rng(hash(seedStr));const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const KEY="ammados_story_v1";
+let STATE={ans:{},att:{}};
+try{const s=localStorage.getItem(KEY);if(s)STATE=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE));}catch(e){}}
+
+const LET=["أ","ب","ج","د","هـ"];
+
+function buildQuiz(host, items, store, onChangeOrig, seedPrefix){
+  const onChange=()=>{summary();onChangeOrig();};
+  host.innerHTML="";
+  const sumEl=document.createElement("div");
+  const qEls=[];
+  items.forEach((it,idx)=>{
+    const att=(store.att[it.id]||0);
+    const ord=order(it.o.length, seedPrefix+it.id+":"+att);
+    const box=document.createElement("div");box.className="q";
+    const qt=document.createElement("div");qt.className="qt";qt.innerHTML=(idx+1)+") "+it.q;box.appendChild(qt);
+    const btns=[];
+    ord.forEach((oi,pos)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";
+      b.innerHTML="<b>"+LET[pos]+".</b> "+it.o[oi];
+      b.onclick=()=>{ if(store.ans[it.id]!==undefined)return; store.ans[it.id]=oi; paint(); onChange(); };
+      box.appendChild(b);btns.push([b,oi]);
+    });
+    const ex=document.createElement("div");box.appendChild(ex);
+    function paint(){
+      const c=store.ans[it.id];
+      if(c===undefined){ex.innerHTML="";ex.className="";btns.forEach(([b])=>{b.disabled=false;b.className="opt";});return;}
+      btns.forEach(([b,oi])=>{b.disabled=true;b.className="opt"+(oi===it.a?" ok":(oi===c?" bad":" dim"));});
+      const good=(c===it.a);
+      ex.className="exp "+(good?"good":"wrong");
+      ex.innerHTML=(good?"✅ <b>صح!</b> ":"❌ <b>غلط.</b> الإجابة الصحيحة: <b>"+it.o[it.a]+"</b>. ")+it.e;
+    }
+    paint();
+    host.appendChild(box);qEls.push(paint);
+  });
+  host.appendChild(sumEl);
+  function summary(){
+    const ans=items.filter(i=>store.ans[i.id]!==undefined).length;
+    const good=items.filter(i=>store.ans[i.id]===i.a).length;
+    if(ans<items.length){sumEl.className="";sumEl.innerHTML="";return;}
+    const pct=good/items.length;
+    let msg=pct===1?"ممتاز! فاهم الفصل ده 100% 🎉":pct>=0.7?"كويس جداً، راجع الأسئلة الغلط بس 👍":"محتاج ترجع تقرا الحكاية والمصطلحات تاني 📖";
+    sumEl.className="sum";
+    sumEl.innerHTML="<span>نتيجتك: "+good+" / "+items.length+" — "+msg+"</span>";
+    const rb=document.createElement("button");rb.className="btn alt";rb.textContent="🔁 أعد الأسئلة";
+    rb.onclick=()=>{items.forEach(i=>{delete store.ans[i.id];store.att[i.id]=(store.att[i.id]||0)+1;});onChangeOrig();buildQuiz(host,items,store,onChangeOrig,seedPrefix);};
+    sumEl.appendChild(rb);
+  }
+  summary();
+}
+
+/* ====== page ====== */
+const main=document.getElementById("main");
+const nav=document.getElementById("nav");
+const allQ=[];
+function qid(ch,i){return ch.id+"-"+i;}
+CHAPTERS.forEach(ch=>{ch.mcq.forEach((m,i)=>{m.id=qid(ch,i);m.ch=ch;allQ.push(m);});});
+
+function refreshProgress(){
+  let a=0,g=0;
+  allQ.forEach(m=>{if(STATE.ans[m.id]!==undefined){a++;if(STATE.ans[m.id]===m.a)g++;}});
+  document.getElementById("pbar").style.width=(100*a/allQ.length)+"%";
+  document.getElementById("pscore").textContent="أجبت "+a+"/"+allQ.length+" — صح: "+g;
+  CHAPTERS.forEach(ch=>{
+    const el=document.getElementById("nv-"+ch.id);if(!el)return;
+    const done=ch.mcq.filter(m=>STATE.ans[m.id]!==undefined).length;
+    const good=ch.mcq.filter(m=>STATE.ans[m.id]===m.a).length;
+    el.querySelector(".b").textContent=done===0?"":(done<ch.mcq.length?done+"/"+ch.mcq.length:"✔ "+good+"/"+ch.mcq.length);
+    el.className=done===ch.mcq.length?"done":"";
+  });
+}
+
+CHAPTERS.forEach(ch=>{
+  const a=document.createElement("a");a.href="#ch-"+ch.id;a.id="nv-"+ch.id;
+  a.innerHTML="<span>"+ch.em+" "+ch.num+". "+ch.title+"</span><span class='b'></span>";nav.appendChild(a);
+
+  const s=document.createElement("section");s.className="ch";s.id="ch-"+ch.id;
+  let h='<div class="chhead"><div class="em">'+ch.em+'</div><div><h2>'+ch.num+'. '+ch.title+'</h2><div class="lec">'+ch.lec+'</div></div></div>';
+  h+='<h3>📖 الحكاية</h3><div class="story">'+ch.story.map(p=>'<p>'+p+'</p>').join("")+'</div>';
+  if(ch.lesson)h+='<div class="lesson"><b>🎯 خلاصة الدرس:</b> '+ch.lesson+'</div>';
+  h+='<h3>📚 مصطلحات الفصل (اتعلمها بالإنجليزي – الشفوي بالإنجليزي)</h3><div class="terms">'+ch.terms.map(t=>'<div class="term"><span class="en">'+t[0]+'</span>'+t[1]+'</div>').join("")+'</div>';
+  h+='<h3>✍️ اختبر نفسك</h3><div class="quiz" id="quiz-'+ch.id+'"></div>';
+  s.innerHTML=h;main.appendChild(s);
+  buildQuiz(s.querySelector(".quiz"),ch.mcq,STATE,()=>{save();refreshProgress();},"");
+});
+
+/* final exam */
+(function(){
+  const a=document.createElement("a");a.href="#final";a.innerHTML="<span>🏁 الامتحان الشامل</span><span class='b'></span>";nav.appendChild(a);
+  const g=document.createElement("a");g.href="#gloss";g.innerHTML="<span>🔎 قاموس المصطلحات</span><span class='b'></span>";nav.appendChild(g);
+
+  const s=document.createElement("section");s.className="ch";s.id="final";
+  s.innerHTML='<div class="chhead"><div class="em">🏁</div><div><h2>الامتحان الشامل (أسئلة عشوائية من كل الفصول)</h2><div class="lec">كل مرة بتدوس الزر هتاخد 20 سؤال مختلفين</div></div></div><button class="btn" id="startFinal">ابدأ امتحان جديد</button><div id="finalBox"></div>';
+  main.appendChild(s);
+  document.getElementById("startFinal").onclick=()=>{
+    const r=rng(Date.now());const idx=[...Array(allQ.length).keys()];
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+    const items=idx.slice(0,Math.min(20,allQ.length)).map(i=>{const m=allQ[i];return Object.assign({},m,{id:"F"+Date.now()+"_"+m.id});});
+    buildQuiz(document.getElementById("finalBox"),items,{ans:{},att:{}},()=>{},"final"+Date.now());
+  };
+
+  const gl=document.createElement("section");gl.className="ch";gl.id="gloss";
+  const terms=[];CHAPTERS.forEach(ch=>ch.terms.forEach(t=>terms.push({en:t[0],ar:t[1],ch:ch})));
+  gl.innerHTML='<div class="chhead"><div class="em">🔎</div><div><h2>قاموس كل المصطلحات ('+terms.length+' مصطلح)</h2><div class="lec">اكتب أي كلمة بالإنجليزي أو العربي</div></div></div><input id="gq" placeholder="ابحث…"><div class="terms" id="gterms"></div>';
+  main.appendChild(gl);
+  function draw(f){
+    f=(f||"").toLowerCase();
+    document.getElementById("gterms").innerHTML=terms.filter(t=>!f||(t.en+" "+t.ar).toLowerCase().includes(f))
+     .map(t=>'<div class="term"><span class="en">'+t.en+'</span>'+t.ar+'<div style="font-size:12px;color:var(--muted)">فصل '+t.ch.num+'</div></div>').join("");
+  }
+  draw("");document.getElementById("gq").oninput=e=>draw(e.target.value);
+})();
+refreshProgress();
+</script>
+<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:999;background:#ffd23f;color:#1d1a2f;border:3px solid #1d1a2f;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #1d1a2f">🏠 معمل E3</a>
+</body>
+</html>

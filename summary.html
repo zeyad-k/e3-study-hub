@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الملخص السريع – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">⚡</span><h1>الملخص في صفحة</h1><button class="btn yellow" onclick="print()">🖨️ اطبع / احفظ PDF</button></div>
+
+<div class="card violet"><h3>🎬 المشروع في 30 ثانية</h3>
+<div class="say">We quantify the uncertainty of the heat duty of a counter-flow heat exchanger with three uncertain inputs. We compare Monte Carlo on the original model, Monte Carlo on a quadratic response surface built from a 20-point Latin hypercube, and an approximated response sensitivity analysis, in terms of accuracy and cost.</div></div>
+
+<div class="card"><h3>⚙️ الموديل</h3>
+<div class="eq">C_hot = 1.005 m_hot          C_cold = 4.18 m_cold
+C_r = C_min/C_max            NTU = 1.2 A / C_min        A = 1.7 m²
+ε = (1-z)/(1-C_r z),  z = exp(-NTU(1-C_r))              ε = NTU/(1+NTU) if C_r = 1
+Q = ε C_min (T_hot,in - 25)</div>
+<p>عند المتوسط: <span class="ltr">C_r = 0.676, NTU = 2.58, ε = 0.801, Q = 71.6 kW</span></p></div>
+
+<div class="card teal"><h3>📥 المدخلات</h3><div class="scroll"><table>
+<tr><th>المدخل</th><th>التوزيع</th><th>حدود الـ DOE</th></tr>
+<tr><td>m_hot [kg/s]</td><td class="ltr">N(0.787, 0.160²) – fitted</td><td class="ltr">0.35 – 1.20</td></tr>
+<tr><td>m_cold [kg/s]</td><td class="ltr">N(0.28, 0.03²)</td><td class="ltr">0.16 – 0.42</td></tr>
+<tr><td>T_hot,in [°C]</td><td class="ltr">N(138, 6²)</td><td class="ltr">120 – 156</td></tr></table></div></div>
+
+<div class="card pink"><h3>🔢 الأرقام حسب الـ Tasks</h3><div class="scroll"><table>
+<tr><th>Task</th><th>المطلوب</th><th>النتيجة</th></tr>
+<tr><td>1</td><td>Fit (MLE)</td><td>Normal 151.4 &gt; Gamma 145.9 &gt; Lognormal 139.7</td></tr>
+<tr><td>2</td><td>DOE</td><td>LHS، 20 نقطة، كلها مقبولة، Q من 39.9 لـ 99.9 kW</td></tr>
+<tr><td>3</td><td>Response surfaces</td><td>R²: خطي 0.9647، bilinear 0.9801، تربيعي 0.9980 ✔</td></tr>
+<tr><td>4</td><td>MC بـ 20,000</td><td>موديل 70.22 ± 9.04، سطح 69.54 ± 8.74 kW</td></tr>
+<tr><td>5</td><td>S</td><td>T: 1.22، m_hot: 0.51، m_cold: 0.20</td></tr>
+<tr><td>6</td><td>RSA (δ = 0.1)</td><td>70.21 ± 8.55 kW (mean −0.02%، σ −5.4%)</td></tr></table></div></div>
+
+<div class="card yellow"><h3>📐 قوانين لازم تتحفظ</h3>
+<div class="eq">coded:        x = (Z - centre) / half-range
+least squares: b = (XᵀX)⁻¹ Xᵀy            (MATLAB: b = X\y)
+R² = 1 - SSE/SST        R²adj = 1 - (1-R²)(n-1)/(n-p)
+MC standard error of the mean = σ / √N
+sensitivity:  S = (Z/Q) ∂Q/∂Z
+central diff: g' ≈ (g+ - g-)/(2Δ)          g'' ≈ (g+ - 2g0 + g-)/Δ²
+RSA:          μ ≈ g(Z̄) + ½ Σ g''ᵢ σᵢ²      σ ≈ √Σ (g'ᵢ σᵢ)²</div></div>
+
+<div class="card"><h3>⚖️ المقارنة النهائية</h3><div class="scroll"><table>
+<tr><th>الطريقة</th><th>👍</th><th>👎</th></tr>
+<tr><td>MC أصلي</td><td>المرجع، التوزيع كامل، من غير تقريب للموديل</td><td>20,000 تقييم</td></tr>
+<tr><td>MC سطح</td><td>20 تقييم بس، وبيدّي التوزيع كامل</td><td>صالح جوّه الحدود، وما بيمثلش الـ kink</td></tr>
+<tr><td>RSA</td><td>7 تقييمات، متوسط ممتاز</td><td>μ وσ بس، ومفترض مدخلات مستقلة وتشتت صغير وموديل شبه خطي</td></tr></table></div>
+<p><b>التوصية:</b> الموديل هنا رخيص ⇐ MC المباشر أحسن. لو غالي ⇐ سطح أو RSA، والسطح أفضل لو الأطراف (tails) مهمة.</p></div>
+
+<div class="card green"><h3>🪤 فخاخ الدكتور</h3><ul>
+<li>R² العالي <b>مش</b> دليل على دقة برّه نقط التركيب.</li>
+<li>أعلى حساسية (T) <b>مش</b> أكبر مصدر للتباين (m_hot).</li>
+<li>Q عند متوسط المدخلات (71.6) <b>مش</b> متوسط Q (70.2) لأن الموديل مش خطي.</li>
+<li>فرق خطأ σ بين خطوات δ صغير (−5.83% لـ −5.43%)، فسبب الخطأ تقطيع تايلور مش الخطوة.</li>
+<li>السطح أسرع بحوالي 2–3 مرات بس هنا، لأن الموديل نفسه رخيص.</li>
+<li>الكود ما استخدمش <code>fitdist</code> ولا <code>lhsdesign</code> (مفيش Statistics Toolbox)، فترتيب أزواج LHS ممكن يختلف عن MATLAB.</li></ul></div>
+</main>
+</body>
+</html>

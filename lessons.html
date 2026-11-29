@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الدروس – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">📚</span><h1>الدروس الستة</h1><p>اقرأ الدرس، وبعدين جاوب أسئلة الفحص. لما تجاوبها <b>كلها صح</b> الدرس بيتعلّم ✅.</p></div>
+<div class="row" id="chips" style="justify-content:center"></div>
+<div id="lesson"></div>
+<div class="row" style="justify-content:space-between"><button class="btn" id="prev">→ السابق</button><button class="btn yellow" id="next">التالي ←</button></div>
+</main>
+<script>
+const L = [
+{ title: 'الجهاز والمشكلة', icon: '🔥', html: `
+<div class="card pink"><h3>تخيّل سخّان ماية</h3><p>ماسورتين جنب بعض: واحدة فيها تيار <b>سخن</b>، والتانية فيها ماية <b>ساقعة</b> داخلة على 25°C. الحرارة بتعدّي من السخن للبارد من غير ما يتخلطوا. ده <b>مبادل حراري</b>، و<b>counter-flow</b> يعني ماشيين عكس بعض.</p></div>
+<div class="card"><h3>الرقم اللي يهمنا: Q</h3><p><code>Q</code> = الحرارة اللي بتنتقل في الثانية [kW]. وبتتأثر بتلات مدخلات:</p>
+<div class="scroll"><table><tr><th>المدخل</th><th>معناه</th><th>عندنا عنه</th></tr>
+<tr><td><code>m_hot</code></td><td>تدفق السخن [kg/s]</td><td>365 قيمة مقاسة. متوسطها 0.787</td></tr>
+<tr><td><code>m_cold</code></td><td>تدفق البارد [kg/s]</td><td>طبيعي: 0.28 ± 0.03</td></tr>
+<tr><td><code>T_hot,in</code></td><td>حرارة دخول السخن [°C]</td><td>طبيعي: 138 ± 6</td></tr></table></div>
+<p>المساحة <code>A = 1.7 m²</code> ثابتة.</p></div>
+<div class="card teal"><h3>المشكلة</h3><p>المدخلات مش ثابتة ⇐ يبقى <code>Q</code> كمان بتتغير. فعايزين <b>المتوسط</b> و<b>الانحراف المعياري σ</b>. وده اسمه <b>Uncertainty Quantification</b>.</p></div>
+<div class="say">The inputs of the heat exchanger are uncertain, so the heat duty Q is also uncertain. We want to estimate its mean and standard deviation.</div>`,
+quiz: [
+ { q: 'إيه هي Q؟', o: ['الحرارة المنتقلة في الثانية [kW]', 'حرارة خروج الماية [°C]', 'تدفق السخن [kg/s]'], w: 'Q هي الناتج اللي بندرسه، ووحدتها kW.' },
+ { q: 'أنهي مدخل عليه داتا مقاسة؟', o: ['m_hot', 'm_cold', 'T_hot,in'], w: 'm_hot بس عليه 365 قيمة. الاتنين التانيين توزيعاتهم الطبيعية معطاة.' },
+ { q: 'ليه مش كفاية نحسب Q مرة واحدة عند المتوسط؟', o: ['لأن المدخلات بتتغير، فلازم نعرف Q بتتشتت قد إيه', 'لأن المعادلة غلط عند المتوسط', 'لأن المساحة A بتتغير'], w: 'قيمة واحدة ما بتقولش حاجة عن التشتت. وكمان لأن الموديل مش خطي، Q عند المتوسط (71.6) مش هي متوسط Q (70.2).' }
+]},
+{ title: 'الموديل: إزاي بنحسب Q', icon: '⚙️', html: `
+<div class="card"><h3>4 خطوات بس</h3>
+<p><b>1) السعة الحرارية لكل تيار</b> (التيار ده يقدر يشيل كام حرارة لكل درجة):</p><div class="eq">C_hot = 1.005 · m_hot        C_cold = 4.18 · m_cold      [kW/K]</div>
+<p><b>2) مين الأضعف؟</b></p><div class="eq">C_min = min(C_hot, C_cold)    C_r = C_min / C_max   (0..1)</div>
+<p><b>3) حجم المبادل بالنسبة للتيار الأضعف:</b></p><div class="eq">NTU = U · A / C_min = 1.2 · 1.7 / C_min</div>
+<p><b>4) الكفاءة ε وبعدين Q:</b></p><div class="eq">z = exp(-NTU · (1 - C_r))
+ε = (1 - z) / (1 - C_r · z)        (if C_r = 1:  ε = NTU/(1+NTU))
+Q = ε · C_min · (T_hot,in - 25)    [kW]</div></div>
+<div class="card yellow"><h3>معنى المعادلة الأخيرة</h3><p><code>C_min·(T−25)</code> = <b>أقصى</b> حرارة ممكن تنتقل. و<code>ε</code> = إحنا جبنا منها كام في المية.</p></div>
+<div class="card violet"><h3>مثال عند المتوسط</h3><div class="eq">C_hot = 1.005·0.787 = 0.791     C_cold = 4.18·0.28 = 1.170
+C_min = 0.791 (hot)             C_r = 0.676
+NTU   = 2.04/0.791 = 2.578      ε = 0.801
+Q     = 0.801 · 0.791 · 113 = 71.6 kW</div></div>
+<div class="warn">⚠️ <b>الـ kink:</b> لما <code>C_hot = C_cold</code> (عند m_cold = 0.28 ده يعني m_hot ≈ 1.165) التيار الأضعف بيتبدّل، والمنحنى بيتكسر. المعادلات الملساء ما بتقلّدوش بالظبط.</div>`,
+quiz: [
+ { q: 'عند نقطة المتوسط، مين C_min؟', o: ['التيار السخن (0.79)', 'التيار البارد (1.17)', 'متساويين'], w: 'C_hot = 0.791 أصغر من C_cold = 1.170.' },
+ { q: 'ε = 0.80 معناها إيه؟', o: ['انتقل 80% من أقصى حرارة ممكنة', 'Q = 80 kW', 'درجة الخروج 80°C'], w: 'ε = Q الفعلية ÷ Q القصوى.' },
+ { q: 'الـ kink بيحصل فين؟', o: ['لما C_r = 1', 'لما NTU = 0', 'لما T = 138'], w: 'هناك C_min بينتقل من تيار للتاني.' }
+]},
+{ title: 'Task 1: شكل البيانات', icon: '📊', html: `
+<div class="card"><h3>السؤال</h3><p>عندنا 365 قيمة لـ <code>m_hot</code>. أنهي توزيع احتمالي يوصفها؟ المطلوب لـ Dataset 3: <b>Normal وLognormal وGamma</b>.</p></div>
+<div class="card teal"><h3>MLE = أرجح تفسير</h3><p>لكل توزيع، بندوّر على المعاملات اللي بتخلّي الداتا اللي شفناها <b>أكتر احتمالاً</b>. الدرجة اسمها <b>log-likelihood</b>، و<b>الأكبر أحسن</b>. (MATLAB بيرجّع NLogL = سالبها.)</p></div>
+<div class="scroll"><table><tr><th>التوزيع</th><th>المعاملات</th><th>Log-likelihood</th></tr>
+<tr><td>Normal 🏆</td><td class="ltr">μ = 0.787, σ = 0.160</td><td>151.4</td></tr><tr><td>Gamma</td><td class="ltr">a = 22.86, b = 0.0344</td><td>145.9</td></tr><tr><td>Lognormal</td><td class="ltr">μ = −0.261, σ = 0.214</td><td>139.7</td></tr></table></div>
+<img class="fig" src="assets/img/fig01_task1_fit_mhot.png" alt="Histogram of m_hot with the three fitted PDFs">
+<div class="tip">الداتا شبه متماثلة. Gamma وLognormal ليهم ديل ناحية اليمين، فالـ Normal هو الأنسب بالعين وبالرقم.</div>
+<div class="say">We fitted three distributions by maximum likelihood. The Normal has the largest log-likelihood, 151.4, and it also matches the almost symmetric histogram, so we use it in Task 4.</div>`,
+quiz: [
+ { q: 'بنختار التوزيع صاحب الـ log-likelihood…', o: ['الأكبر', 'الأصغر', 'الأقرب للصفر دايماً'], w: 'الأكبر يعني الداتا أكثر احتمالاً تحت التوزيع ده.' },
+ { q: 'معاملات الـ Lognormal (μ = −0.261) دي متوسط إيه؟', o: ['متوسط ln(m_hot)', 'متوسط m_hot', 'وسيط m_hot'], w: 'μ وσ في الـ Lognormal بتخص اللوغاريتم، عشان كده μ سالبة.' },
+ { q: 'استخدمنا التوزيع المختار في إيه؟', o: ['توليد عينات m_hot في Task 4', 'بناء الـ DOE', 'حساب المساحة A'], w: 'الـ DOE بيستخدم الحدود، مش التوزيع.' }
+]},
+{ title: 'Tasks 2 و3: التجارب والمعادلة البديلة', icon: '🧩', html: `
+<div class="card pink"><h3>الفكرة</h3><p>تخيّل الموديل غالي (التشغيلة بساعة). نشغّله <b>20 مرة بس</b> في أماكن ذكية، ونركّب من النتايج معادلة سهلة تقلّده. دي <b>response surface</b> (أو surrogate).</p></div>
+<div class="card"><h3>Task 2: الـ DOE بطريقة LHS</h3><p>مدى كل مدخل بيتقسم 20 خانة متساوية، وناخد نقطة من <b>مركز</b> كل خانة، ونزاوج الخانات عشوائياً. ولا خانة بتتكرر.</p>
+<p><b>Coded variables:</b> بنحوّل كل مدخل لمقياس من −1 لـ +1:</p><div class="eq">x1 = (m_hot - 0.775)/0.425     x2 = (m_cold - 0.29)/0.13     x3 = (T - 138)/18</div>
+<p>الحدود: m_hot من 0.35 لـ 1.20، m_cold من 0.16 لـ 0.42، T من 120 لـ 156.</p></div>
+<img class="fig" src="assets/img/fig02_task2_doe.png" alt="The 20 Latin hypercube points">
+<div class="card teal"><h3>Task 3: تلات معادلات بالـ least squares</h3>
+<div class="scroll"><table><tr><th>السطح</th><th>فيه إيه</th><th>عدد المعاملات</th><th>R²</th></tr>
+<tr><td>Linear</td><td>ثابت + x1, x2, x3</td><td>4</td><td>0.9647</td></tr><tr><td>Bilinear</td><td>+ حواصل الضرب</td><td>7</td><td>0.9801</td></tr><tr><td>Quadratic 🏆</td><td>+ التربيعات</td><td>10</td><td>0.9980</td></tr></table></div>
+<p><b>R²</b> = السطح بيفسّر كام من تغيّر Q. وبما إنه <b>عمره ما بيقل</b> لما نزوّد حدود، بنختار الأبسط لو المكسب تافه. هنا المكسب 0.018 (أكبر من حد 0.005 اللي حطيناه)، والـ adjusted R² زاد كمان.</p></div>
+<div class="warn">⚠️ الـ R² محسوب على <b>نفس</b> نقط التركيب، فهو متفائل. الاختبار الحقيقي في Task 4.</div>
+<div class="say">With a 20-point Latin hypercube we fitted linear, bilinear and quadratic surfaces by least squares. We selected the quadratic one, with R-squared 0.998.</div>`,
+quiz: [
+ { q: 'في LHS بـ 20 نقطة، كل خانة من خانات m_hot فيها…', o: ['نقطة واحدة بالظبط', 'نقطتين', 'عدد عشوائي'], w: 'دي الميزة الأساسية: تغطية كاملة لمدى كل مدخل.' },
+ { q: 'ليه ما نختارش صاحب أكبر R² وخلاص؟', o: ['لأن R² عمره ما بيقل لما نزوّد حدود', 'لأن R² ممكن يطلع أكبر من 1', 'لأن R² بيقيس السرعة'], w: 'عشان كده بنبص كمان على حجم المكسب وعلى adjusted R².' },
+ { q: 'لو m_hot = 1.20، قيمة x1 كام؟', o: ['+1', '−1', '0'], w: '1.20 هو الحد الأعلى: (1.20 − 0.775)/0.425 = 1.' }
+]},
+{ title: 'Task 4: Monte Carlo', icon: '🎲', html: `
+<div class="card"><h3>أبسط فكرة وأقواها</h3><p>ولّد <b>20,000</b> مجموعة مدخلات من توزيعاتها ⇐ احسب Q لكل مجموعة ⇐ هات المتوسط والـ σ وارسم الهيستوجرام.</p>
+<p>عملنا ده مرتين على <b>نفس العينات بالظبط</b>: على الموديل الأصلي وعلى السطح. لو العينات مختلفة، جزء من الفرق هيبقى من الحظ.</p></div>
+<div class="scroll"><table><tr><th></th><th>الموديل</th><th>السطح</th></tr><tr><td>Mean [kW]</td><td>70.22</td><td>69.54</td></tr><tr><td>σ [kW]</td><td>9.04</td><td>8.74</td></tr><tr><td>CPU [ms] (بيتغير بالجهاز)</td><td>≈3.0</td><td>≈1.3</td></tr></table></div>
+<img class="fig" src="assets/img/fig04_task4_mc_histograms.png" alt="Monte Carlo histograms of Q">
+<div class="tip">🔍 correlation = 0.9975 و RMSE = 0.97 kW. حوالي <b>1.1%</b> من العينات برّه صندوق الـ DOE، وهناك السطح بيعمل <b>extrapolation</b> وخطؤه أكبر (RMSE 3.26 مقابل 0.92 جوّه).</div>
+<div class="tip">🔒 <code>rng(2026)</code> بيثبّت العشوائية، فأي حد يشغّل الكود يطلع نفس الأرقام.</div>
+<div class="say">Using the same 20,000 samples, the original model gives 70.2 plus or minus 9.0 kilowatts, and the quadratic surface gives 69.5 plus or minus 8.7.</div>`,
+quiz: [
+ { q: 'ليه لازم نفس العينات للطريقتين؟', o: ['عشان الفرق يبقى من السطح مش من العشوائية', 'عشان الكود يشتغل', 'عشان نقلل الـ σ'], w: 'مقارنة عادلة: المتغير الوحيد هو الطريقة.' },
+ { q: 'لو عايزين خطأ المتوسط في MC يقل للنص، نحتاج…', o: ['4 أضعاف العينات', 'ضعف العينات', '10 أضعاف'], w: 'الخطأ المعياري = σ/√N.' },
+ { q: 'السطح خطؤه أكبر فين؟', o: ['برّه حدود الـ DOE', 'عند المتوسط', 'خطؤه ثابت في كل مكان'], w: 'السطح ما شافش أي نقطة هناك.' }
+]},
+{ title: 'Tasks 5 و6: الحساسية والـ RSA', icon: '🎚️', html: `
+<div class="card pink"><h3>Task 5: مين المؤثر؟</h3><div class="eq">S_i = (Z_i / Q) · ∂Q/∂Z_i        ∂Q/∂Z_i ≈ [Q(Z+ΔZ) - Q(Z-ΔZ)] / (2ΔZ),  ΔZ = 0.01·Z</div>
+<p>معناها: المدخل زاد <b>1%</b> ⇐ Q بتتغير <b>S%</b>.</p>
+<div class="scroll"><table><tr><th>المدخل</th><th>S</th><th>نصيبه من Var(Q)</th></tr><tr><td>T_hot,in</td><td>+1.22</td><td>20%</td></tr><tr><td>m_hot</td><td>+0.51</td><td>77%</td></tr><tr><td>m_cold</td><td>+0.20</td><td>3%</td></tr></table></div>
+<p>🤯 <b>T</b> أعلى حساسية، بس <b>m_hot</b> صاحب أكبر نصيب في التباين، لأنه بيتغير أكتر بكتير (20% مقابل 4.4%).</p>
+<p>وليه T طلعت 1.22؟ لأن Q ∝ (T − 25)، فـ S = T/(T−25) = 138/113.</p></div>
+<div class="card violet"><h3>Task 6: RSA من غير ولا عينة</h3><div class="eq">mean ≈ g(Z) + 1/2 · Σ g''_i · σ_i²          (second order)
+σ    ≈ sqrt( Σ (g'_i · σ_i)² )               (first order)</div>
+<p>المشتقات بالفروق المحدودة بخطوة <code>ΔZ = δ·Z</code>. جرّبنا δ = 0.001 / 0.005 / 0.01 / 0.05 / 0.1 واخترنا <b>0.1</b> لأنها الأقرب للـ MC الأصلي (الفرق بين الخطوات صغير جداً).</p>
+<div class="scroll"><table><tr><th>الطريقة</th><th>Mean</th><th>σ</th><th>تقييمات الموديل</th></tr><tr><td>MC أصلي</td><td>70.22</td><td>9.04</td><td>20,000</td></tr><tr><td>MC سطح</td><td>69.54</td><td>8.74</td><td>20</td></tr><tr><td>RSA</td><td>70.21</td><td>8.55</td><td>7</td></tr></table></div>
+<p>ليه σ أقل بـ 5.4%؟ لأنه من <b>الدرجة الأولى</b> فبيهمل الانحناء والتفاعلات. وكمان بنفترض إن توزيع Q طبيعي، وهو في الحقيقة مايل (left-skewed).</p></div>
+<img class="fig" src="assets/img/fig06_task6_distributions.png" alt="The three distributions of Q">
+<div class="say">RSA needs only seven model evaluations. Its mean is excellent, but its standard deviation is about five percent low, because it is a first-order approximation.</div>`,
+quiz: [
+ { q: 'S = 0.51 لـ m_hot معناها…', o: ['زيادة 1% في m_hot تزوّد Q حوالي 0.51%', 'm_hot بيمثل 51% من التباين', 'Q = 0.51 · m_hot'], w: 'S نسبة تغيّر على نسبة تغيّر، عند نقطة المتوسط.' },
+ { q: 'مين بيفسّر أغلب تباين Q؟', o: ['m_hot', 'T_hot,in', 'm_cold'], w: 'حساسية متوسطة × تشتت كبير = أكبر نصيب (77%).' },
+ { q: 'الـ RSA هنا محتاج كام تقييم للموديل؟', o: ['7', '20', '20,000'], w: '1 عند المتوسط + (2 لكل مدخل × 3) = 7.' }
+]}
+];
+
+let cur = Math.min(Store.get('lessonAt', 0), L.length - 1);
+function draw() {
+  const done = Store.get('lessons', {});
+  const chips = document.getElementById('chips'); chips.innerHTML = '';
+  L.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn small' + (i === cur ? ' yellow' : '');
+    b.textContent = `${done[i] ? '✅' : l.icon} ${i + 1}`; b.title = l.title;
+    b.onclick = () => { cur = i; draw(); };
+    chips.appendChild(b);
+  });
+  const host = document.getElementById('lesson');
+  host.innerHTML = `<h2>${L[cur].icon} الدرس ${cur + 1}: ${L[cur].title}</h2>${L[cur].html}<div class="card yellow" id="check"><h3>🧠 فحص الفهم</h3></div>`;
+  let right = 0, answered = 0;
+  const check = document.getElementById('check');
+  const msg = document.createElement('p');
+  L[cur].quiz.forEach((q, n) => renderMCQ(check, q, ok => {
+    answered++; if (ok) right++;
+    if (answered === L[cur].quiz.length) {
+      if (right === answered) {
+        const d = Store.get('lessons', {}); d[cur] = 1; Store.set('lessons', d); confetti(80);
+        msg.innerHTML = '<b>🎉 عاش! الدرس خلص.</b>';
+      } else {
+        msg.innerHTML = `<b>جبت ${right} من ${answered}. اقرأ الشرح وجرّب تاني.</b> `;
+        const again = document.createElement('button'); again.className = 'btn small pink'; again.textContent = '🔁 أعيد'; again.onclick = draw;
+        msg.appendChild(again);
+      }
+    }
+  }, `${n + 1})`));
+  check.appendChild(msg);
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === L.length - 1;
+  Store.set('lessonAt', cur);
+}
+document.getElementById('prev').onclick = () => { if (cur > 0) { cur--; draw(); scrollTo(0, 0); } };
+document.getElementById('next').onclick = () => { if (cur < L.length - 1) { cur++; draw(); scrollTo(0, 0); } };
+draw();
+</script>
+</body>
+</html>
