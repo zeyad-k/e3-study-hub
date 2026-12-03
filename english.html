@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
 <script src="assets/english-data.js"></script>
+<script src="assets/a-topics.js"></script>
+<script src="assets/b-examples.js"></script>
 <style>
   .ltr{direction:ltr;text-align:left}
   table.terms td:first-child{direction:ltr;text-align:left;font-weight:700;white-space:normal}
@@ -35,6 +37,7 @@
 <li><b>قول إجابتك بصوت عالي</b> من غير ما تبص (الإجابة النموذجية متغبّشة)، وسجّلها بالموبايل لو تقدر.</li>
 <li><b>اكتبها</b> في الخانة واضغط «افحص»: هيقولك إنت جبت أنهي كلمات مفتاحية.</li>
 <li><b>اكشف الإجابة النموذجية</b> واسمعها (زرار 🔊) وقارن النطق والترتيب.</li>
+<li><b>اختار مثال</b> من «🌍 أمثلة» (صناعي أو باك إند) وضيفه في آخر إجابتك.</li>
 <li><b>حل الجمل الناقصة</b>، وبعدين جاوب أسئلة الشفوي الصغيرة وقارن.</li>
 </ol>
 <p class="tip">القاعدة بتاعت د. Sorce: <b>افهم اللي بتقوله، ما تحفظش.</b> الإجابات النموذجية هنا نموذج للترتيب والمفردات، قولها بكلامك إنت. ومفيش ملاحظات في الامتحان.</p></div>
@@ -97,6 +100,29 @@ function speak(text, btn) {
 
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
+/* Examples are reused from the topic pickers: [topic, index] picks one example of a Part A topic,
+   [topic] takes all of them, and 'B:key' takes all examples of a Part B topic. */
+const EGMAP = {
+  a1: [['uq', 1], ['uq', 3], ['rob', 1], ['rob', 4]], a2: [['uq', 0], ['uq', 2]], a3: [['mc']], a4: [['rsa']], a5: [['doe']],
+  a6: [['opt'], ['rob', 0]], a7: [['proj']],
+  b1: [['B:strat']], b2: [['B:fdd']], b3: [['B:dr']], b4: [['B:pca']], b5: [['B:ml']], b6: [['B:ctx']]
+};
+const EGLAB = { ind: ['🏭', 'صناعي / مشهور', 'pink'], be: ['💻', 'باك إند', 'teal'], own: ['🔥', 'من مشروعك', 'yellow'] };
+function examplesFor(id) {
+  const out = [];
+  (EGMAP[id] || []).forEach(([key, i]) => {
+    const list = key.startsWith('B:') ? (B_EG[key.slice(2)] || []) : ((ATOPICS.find(x => x.id === key) || {}).eg || []);
+    if (i === undefined) out.push(...list); else if (list[i]) out.push(list[i]);
+  });
+  return out;
+}
+function egBlock(id) {
+  return examplesFor(id).map(e => {
+    const l = EGLAB[e.k] || EGLAB.own;
+    return `<details class="qrow"><summary class="ltr"><span class="tag ${l[2]}">${l[0]} ${l[1]}</span> ${esc(e.t)}</summary><p>${e.ar}</p><div class="say">${esc(e.en)}</div><button class="btn small lis3" data-t="${esc(e.en).replace(/"/g, '&quot;')}">🔊 اسمعها</button></details>`;
+  }).join('');
+}
+
 function build() {
   const host = document.getElementById('topics');
   host.innerHTML = '';
@@ -116,6 +142,9 @@ function build() {
       <div class="row" style="margin-top:8px"><button class="btn teal small chk">✔️ افحص الكلمات المفتاحية</button><button class="btn yellow small rev">👁️ اكشف / اخفي الإجابة النموذجية</button><button class="btn small say-btn lis">🔊 اسمعها</button></div>
       <div class="kws ltr"></div>
       <div class="say hidden model">${esc(t.model)}</div>
+      <h4>🌍 أمثلة تقدر تحطها في إجابتك</h4>
+      <p class="tip">الدكتور بيحب لما تدّي مثال. اختار واحد وضيفه في آخر إجابتك بـ <b>«For example, ...»</b>، واتدرّب تقوله بصوت عالي. فيه أمثلة صناعية مشهورة، وأمثلة باك إند، وأمثلة من مشروعك.</p>
+      <div class="egs">${egBlock(t.id)}</div>
       <h4>🧩 كمّل الجملة</h4>
       <div class="cloze"></div>
       <h4>❓ أسئلة شفوي صغيرة (جاوب الأول وبعدين اكشف)</h4>
@@ -133,7 +162,7 @@ function build() {
     };
     d.querySelector('.rev').onclick = () => d.querySelector('.model').classList.toggle('hidden');
     d.querySelector('.lis').onclick = e => speak(t.model, e.currentTarget);
-    d.querySelectorAll('.lis2').forEach(b => b.onclick = e => speak(b.dataset.t, e.currentTarget));
+    d.querySelectorAll('.lis2, .lis3').forEach(b => b.onclick = e => speak(b.dataset.t, e.currentTarget));
     t.cloze.forEach((c, n) => {
       const wrap = document.createElement('div');
       renderMCQ(wrap, { q: esc(c.t), o: c.o, w: '<span class="ltr" style="display:block">' + esc(c.t.replace('___', c.a)) + '</span>' }, null, (n + 1) + '.');
