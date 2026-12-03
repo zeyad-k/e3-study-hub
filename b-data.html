@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
 <script src="assets/b-data.js"></script>
+<script src="assets/lesson-examples.js"></script>
+<script src="assets/course-examples.js"></script>
 <style>td.num,th.num{text-align:center;font-family:"JetBrains Mono",monospace;direction:ltr}</style>
 </head>
 <body>
@@ -46,6 +48,8 @@
 <li>RMSE ≈ 4.3–4.6 MW من مدى ≈ <span id="ccRange"></span> MW (≈ 1%): كويس، لكن هل ده كفاية لكشف تدهور 1%؟</li></ul></div>
 </div>
 
+<div data-eg="0"></div>
+
 <h2>✈️ الداتاسيت 2: NASA C-MAPSS (محركات Turbofan)</h2>
 <div class="card teal">
 <p><b>إيه هي؟</b> محاكاة تدهور محركات طيارة (أسطول). 4 داتاسيتس:</p><div class="scroll"><table style="margin:6px 0"><tr><th>الاسم</th><th>train</th><th>test</th><th>ظروف تشغيل</th><th>أعطال</th></tr><tr><td>FD001</td><td class="num">100</td><td class="num">100</td><td class="num">1</td><td>HPC</td></tr><tr><td>FD002</td><td class="num">260</td><td class="num">259</td><td class="num">6</td><td>HPC</td></tr><tr><td>FD003</td><td class="num">100</td><td class="num">100</td><td class="num">1</td><td>HPC + Fan</td></tr><tr><td>FD004</td><td class="num">248</td><td class="num">249</td><td class="num">6</td><td>HPC + Fan</td></tr></table></div>
@@ -75,6 +79,8 @@
 <li>ده كشف حالة مش <b>RUL</b> (هدف المسابقة الأصلي).</li></ul></div>
 </div>
 
+<div data-eg="1"></div>
+
 <h2>🧑‍🏫 3 وصفات تمرين جاهزة</h2>
 <div class="card violet">
 <details open><summary>1) تمرين DR (الأضمن لأنه من نص المنهج)</summary>
@@ -94,6 +100,7 @@
 </div>
 
 <footer>الأرقام هنا محسوبة من ملفات الداتا اللي إنت ضفتها (Python/numpy) وبتطابق جداول سلايدات الدكتور (مثلاً loadings وتباين PC1+PC2 = 79%). الداتا الخام نفسها مش على الموقع.</footer>
+<div data-eg="2"></div>
 </main>
 <script>
 const c = BDATA.ccgt, nm = ['AT', 'V', 'AP', 'RH', 'PE'];
@@ -111,5 +118,6 @@ $('cmStats').innerHTML = `<div class="stat"><b>${(m.expl[0] * 100).toFixed(1)}%<
 const lab = ['urgent', 'short', 'medium', 'long'];
 $('cmRates').innerHTML = '<tr><th>مستوى outlier</th>' + lab.map((l, i) => `<th class="num">${l} (${m.counts[i]})</th>`).join('') + '</tr>' + Object.keys(m.rates).map(p => `<tr><td>${p * 100}% (χ² = ${(-2 * Math.log(p)).toFixed(2)})</td>` + m.rates[p].map(v => `<td class="num">${(v * 100).toFixed(1)}%</td>`).join('') + '</tr>').join('');
 </script>
+<script>document.querySelectorAll("[data-eg]").forEach(x=>{x.innerHTML=lessonEgHTML(BDATA_EG[+x.dataset.eg],"💡 أمثلة على الداتا");});lessonEgBind(document);</script>
 </body>
 </html>

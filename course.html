@@ -68,6 +68,11 @@ button.btn.alt{background:var(--accent2)}
 table.t{border-collapse:collapse;margin:10px 0;direction:ltr;font-size:15px}
 table.t td,table.t th{border:1px solid var(--line);padding:4px 10px;text-align:center}
 .warn{border-right:5px solid var(--accent2);background:var(--story);padding:8px 14px;border-radius:8px;margin:12px 0}
+.egs{display:grid;gap:10px}
+.eg{border:1px solid var(--line);border-right:5px solid var(--accent2);border-radius:12px;padding:8px 14px;background:var(--card)}
+.eg p{margin:6px 0}
+.egtag{display:inline-block;background:var(--term);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;color:var(--accent)}
+.egen{direction:ltr;text-align:left;background:var(--code);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15.5px;line-height:1.7}
 @media (max-width:900px){nav.side{display:none}.layout{padding:10px}section.ch{padding:14px 14px}body{font-size:16px}}
 </style>
 </head>
@@ -82,6 +87,7 @@ table.t td,table.t th{border:1px solid var(--line);padding:4px 10px;text-align:c
   <main id="main"></main>
 </div>
 
+<script src="assets/course-examples.js"></script>
 <script>
 const CHAPTERS=[];
 CHAPTERS.push({
@@ -840,9 +846,10 @@ CHAPTERS.forEach(ch=>{
   let h='<div class="chhead"><div class="em">'+ch.em+'</div><div><h2>'+ch.num+'. '+ch.title+'</h2><div class="lec">'+ch.lec+'</div></div></div>';
   h+='<h3>📖 الحكاية</h3><div class="story">'+ch.story.map(p=>'<p>'+p+'</p>').join("")+'</div>';
   if(ch.lesson)h+='<div class="lesson"><b>🎯 خلاصة الدرس:</b> '+ch.lesson+'</div>';
+  h+=plainEgHTML(COURSE_EG[ch.id],'💡 أمثلة على الفصل');
   h+='<h3>📚 مصطلحات الفصل (اتعلمها بالإنجليزي – الشفوي بالإنجليزي)</h3><div class="terms">'+ch.terms.map(t=>'<div class="term"><span class="en">'+t[0]+'</span>'+t[1]+'</div>').join("")+'</div>';
   h+='<h3>✍️ اختبر نفسك</h3><div class="quiz" id="quiz-'+ch.id+'"></div>';
-  s.innerHTML=h;main.appendChild(s);
+  s.innerHTML=h;plainEgBind(s);main.appendChild(s);
   buildQuiz(s.querySelector(".quiz"),ch.mcq,STATE,()=>{save();refreshProgress();},"");
 });
 
