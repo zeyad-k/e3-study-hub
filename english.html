@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تدريب الإنجليزي للشفوي – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/english-data.js"></script>
+<style>
+  .ltr{direction:ltr;text-align:left}
+  table.terms td:first-child{direction:ltr;text-align:left;font-weight:700;white-space:normal}
+  textarea.mine{width:100%;min-height:130px;direction:ltr;text-align:left;font:600 16px/1.6 Cairo,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:10px 14px}
+  .kw{display:inline-block;direction:ltr;border:2px solid var(--ink);border-radius:999px;padding:0 10px;margin:3px;font-weight:700;font-size:14px;background:var(--card)}
+  .kw.ok{background:var(--soft-green);border-color:var(--green)}
+  .kw.no{background:var(--soft-red);border-color:var(--red)}
+  .filters button.on{background:var(--yellow);color:var(--on-accent)}
+  .qa .q{direction:ltr;text-align:left;font-weight:700;margin:8px 0}
+  .done-mark{float:inline-start}
+  .say-btn{margin-inline-end:6px}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🇬🇧🎤</span><h1>تدريب <span class="mark">الإنجليزي</span> للشفوي</h1>
+<p>كل موضوع في المنهج: شرح بالعربي ← مصطلحات ← إجابة نموذجية بالإنجليزي ← إنت تتكلم ← تقارن. الامتحان بالإنجليزي، ومفيش ورق قدامك.</p></div>
+
+<div class="card yellow"><h3>🧭 إزاي تتمرّن (5 دقايق للموضوع)</h3>
+<ol>
+<li><b>اقرا الملخص العربي</b> وافهم الفكرة. لو مش فاهم، ارجع للدرس نفسه.</li>
+<li><b>اتعلّم المصطلحات</b> (الجدول). دي الكلمات اللي هتتحاسب عليها.</li>
+<li><b>قول إجابتك بصوت عالي</b> من غير ما تبص (الإجابة النموذجية متغبّشة)، وسجّلها بالموبايل لو تقدر.</li>
+<li><b>اكتبها</b> في الخانة واضغط «افحص»: هيقولك إنت جبت أنهي كلمات مفتاحية.</li>
+<li><b>اكشف الإجابة النموذجية</b> واسمعها (زرار 🔊) وقارن النطق والترتيب.</li>
+<li><b>حل الجمل الناقصة</b>، وبعدين جاوب أسئلة الشفوي الصغيرة وقارن.</li>
+</ol>
+<p class="tip">القاعدة بتاعت د. Sorce: <b>افهم اللي بتقوله، ما تحفظش.</b> الإجابات النموذجية هنا نموذج للترتيب والمفردات، قولها بكلامك إنت. ومفيش ملاحظات في الامتحان.</p></div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between"><h3>🚀 تقدّمك</h3><b id="pct">0%</b></div>
+  <div class="bar"><i id="overall"></i></div>
+  <div class="row filters" style="margin-top:14px;justify-content:center">
+    <button class="btn small on" data-f="all">الكل</button>
+    <button class="btn small" data-f="A">الجزء A</button>
+    <button class="btn small" data-f="B">الجزء B (الشفوي)</button>
+    <button class="btn small" data-f="todo">اللي لسه</button>
+  </div>
+</div>
+
+<div id="topics"></div>
+
+<h2>🗣️ جمل جاهزة تنقذك في الشفوي</h2>
+<div class="card teal">
+<div class="scroll"><table class="terms">
+<tr><th>عايز تعمل إيه</th><th>قول</th></tr>
+<tr><td>تبدأ العرض</td><td>Today I would like to present... First I will explain the problem, then the method, and finally the results and limits.</td></tr>
+<tr><td>تاخد وقت تفكير</td><td>That is a good question. Let me think for a moment. / Let me start from the basic idea.</td></tr>
+<tr><td>ما سمعتش السؤال</td><td>Sorry, could you repeat the question, please? / Do you mean... or...?</td></tr>
+<tr><td>تشرح ليه (الأهم!)</td><td>This is because... / The reason is that... / In this way we avoid... / Otherwise...</td></tr>
+<tr><td>تقارن</td><td>On the one hand... on the other hand... / The main difference is... / The advantage is..., but the drawback is...</td></tr>
+<tr><td>تحدد حدود الطريقة</td><td>This holds only if... / The main assumption is... / A limitation is that...</td></tr>
+<tr><td>مش متأكد</td><td>I am not completely sure, but I think... / As far as I understand... / I did not study this part in detail, but I can say that...</td></tr>
+<tr><td>تربط بالمونيتورنج</td><td>In monitoring, this is useful because... / We could apply it by computing the residual and comparing it with a threshold.</td></tr>
+<tr><td>تستخدم مثال</td><td>For example, in the heat exchanger of my project... / In the turbofan data set...</td></tr>
+<tr><td>تختم</td><td>To summarize, the main idea is... / So, in conclusion...</td></tr>
+</table></div>
+<p class="warn">بلاش «I think maybe perhaps» كتير. جملة واضحة قصيرة وبعدها «because» أحسن من فقرة طويلة مش مفهومة.</p>
+</div>
+
+<h2>🔊 نطق الكلمات الصعبة</h2>
+<div class="card">
+<p>اضغط 🔊 واسمع. ده نطق إنجليزي أمريكي من المتصفح، والتهجئة العربية تقريبية.</p>
+<div class="scroll"><table class="terms" id="pron"></table></div>
+</div>
+
+<footer>التدريب مبني على نفس موضوعات المحاضرات، والإجابات النموذجية صياغتي أنا للمراجعة، مش نص الدكتور.</footer>
+</main>
+
+<script>
+const done = Store.get('engDone', {});
+let filter = 'all';
+const synth = window.speechSynthesis;
+
+function speak(text, btn) {
+  if (!synth) { alert('المتصفح ده ما بيدعمش النطق.'); return; }
+  if (synth.speaking) { synth.cancel(); if (btn && btn.dataset.on) { delete btn.dataset.on; btn.textContent = btn.dataset.label; return; } }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = 0.9;
+  const v = synth.getVoices().find(x => /^en(-|_)US/i.test(x.lang)) || synth.getVoices().find(x => /^en/i.test(x.lang));
+  if (v) u.voice = v;
+  if (btn) { btn.dataset.on = 1; btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = '⏹️ وقّف'; u.onend = u.onerror = () => { delete btn.dataset.on; btn.textContent = btn.dataset.label; }; }
+  synth.speak(u);
+}
+
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+function build() {
+  const host = document.getElementById('topics');
+  host.innerHTML = '';
+  ENG.forEach((t, i) => {
+    const isDone = !!done[t.id];
+    const show = filter === 'all' || filter === t.part || (filter === 'todo' && !isDone);
+    if (!show) return;
+    const d = document.createElement('details');
+    d.id = t.id;
+    d.className = 'card';
+    d.innerHTML = `<summary><b>${t.icon} ${esc(t.title)}</b> <span class="tag ${t.part === 'A' ? 'pink' : 'teal'}">${t.part}</span> ${isDone ? '<span class="tag green">✅ خلصت</span>' : ''}</summary>
+      <p>${t.ar}</p>
+      <div class="scroll"><table class="terms"><tr><th>English term</th><th>بالعربي</th></tr>${t.terms.map(x => `<tr><td>${esc(x[0])}</td><td>${x[1]}</td></tr>`).join('')}</table></div>
+      <h4>🎤 دورك: قول الإجابة بصوت عالي، وبعدها اكتبها</h4>
+      <p class="tip">السؤال: اشرح الموضوع ده في 5 جمل بالإنجليزي، زي ما هتعمل في العرض.</p>
+      <textarea class="mine" placeholder="Write your answer here..." spellcheck="false"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn teal small chk">✔️ افحص الكلمات المفتاحية</button><button class="btn yellow small rev">👁️ اكشف / اخفي الإجابة النموذجية</button><button class="btn small say-btn lis">🔊 اسمعها</button></div>
+      <div class="kws ltr"></div>
+      <div class="say hidden model">${esc(t.model)}</div>
+      <h4>🧩 كمّل الجملة</h4>
+      <div class="cloze"></div>
+      <h4>❓ أسئلة شفوي صغيرة (جاوب الأول وبعدين اكشف)</h4>
+      <div class="qa">${t.qs.map(q => `<details><summary class="ltr"><b>${esc(q[0])}</b></summary><div class="say">${esc(q[1])}</div><button class="btn small lis2" data-t="${esc(q[1]).replace(/"/g, '&quot;')}">🔊 اسمعها</button></details>`).join('')}</div>
+      <p style="margin-top:12px"><button class="btn green small fin">${isDone ? '↩️ رجّعه لسه' : '✅ خلصت الموضوع ده'}</button></p>`;
+    host.appendChild(d);
+
+    const ta = d.querySelector('textarea');
+    d.querySelector('.chk').onclick = () => {
+      const txt = ta.value.toLowerCase();
+      const got = t.kw.filter(k => txt.includes(k.toLowerCase()));
+      d.querySelector('.kws').innerHTML = `<p dir="rtl">جبت <b>${got.length}</b> من <b>${t.kw.length}</b> كلمة مفتاحية${got.length === t.kw.length ? ' 🎉' : ''}</p>` +
+        t.kw.map(k => `<span class="kw ${got.includes(k) ? 'ok' : 'no'}">${got.includes(k) ? '✅' : '❌'} ${esc(k)}</span>`).join('');
+      if (got.length === t.kw.length) confetti(25);
+    };
+    d.querySelector('.rev').onclick = () => d.querySelector('.model').classList.toggle('hidden');
+    d.querySelector('.lis').onclick = e => speak(t.model, e.currentTarget);
+    d.querySelectorAll('.lis2').forEach(b => b.onclick = e => speak(b.dataset.t, e.currentTarget));
+    t.cloze.forEach((c, n) => {
+      const wrap = document.createElement('div');
+      renderMCQ(wrap, { q: esc(c.t), o: c.o, w: '<span class="ltr" style="display:block">' + esc(c.t.replace('___', c.a)) + '</span>' }, null, (n + 1) + '.');
+      const p = wrap.querySelector('p'); p.style.direction = 'ltr'; p.style.textAlign = 'left';
+      wrap.querySelectorAll('.opt').forEach(b => { b.style.direction = 'ltr'; b.style.textAlign = 'left'; });
+      d.querySelector('.cloze').appendChild(wrap);
+    });
+    d.querySelector('.fin').onclick = () => {
+      if (done[t.id]) delete done[t.id]; else { done[t.id] = 1; confetti(30); }
+      Store.set('engDone', done); build(); progress();
+      const el = document.getElementById(t.id); if (el) el.open = false;
+    };
+  });
+  if (!host.children.length) host.innerHTML = '<div class="card green"><h3>🎉 مفيش حاجة لسه!</h3><p>كل المواضيع خلصت. راجعها قبل الامتحان بيوم.</p></div>';
+}
+
+function progress() {
+  const n = Object.keys(done).length, pct = Math.round(100 * n / ENG.length);
+  document.getElementById('pct').textContent = n + '/' + ENG.length + ' (' + pct + '%)';
+  document.getElementById('overall').style.width = pct + '%';
+}
+
+document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); filter = b.dataset.f; build();
+});
+
+document.getElementById('pron').innerHTML = '<tr><th>Word</th><th>IPA</th><th>Easy respelling</th><th>عربي</th><th></th></tr>' +
+  PRON.map(p => `<tr><td>${esc(p[0])}</td><td class="ltr">${esc(p[1])}</td><td class="ltr">${esc(p[2])}</td><td>${p[3]}</td><td><button class="btn small" data-w="${esc(p[0])}">🔊</button></td></tr>`).join('');
+document.querySelectorAll('#pron button').forEach(b => b.onclick = e => speak(b.dataset.w, null));
+
+if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => {};
+build(); progress();
+if (location.hash) { const el = document.querySelector(location.hash); if (el && el.tagName === 'DETAILS') el.open = true; }
+</script>
+</body>
+</html>

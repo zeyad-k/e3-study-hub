@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>المشروع وشفوي A – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<style>
+  .ltr{direction:ltr;text-align:left}
+  .chk li{list-style:none;margin:7px 0}
+  .chk input{width:20px;height:20px;accent-color:var(--teal);margin-inline-end:8px;vertical-align:middle}
+  .qa .q{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🔥📝</span><h1>المشروع و<span class="mark">شفوي A</span></h1>
+<p>Assignment E (مبادل حراري): إيه اللي اتطلب، إيه اللي تسلّمه، وإيه اللي هيتسأل عليه في الشفوي.</p></div>
+
+<div class="card yellow"><h3>🎯 المطلوب منك في سطرين</h3>
+<p>نوع الـ assignment ده (D/E/F) هدفه: <b>تقارن طرق خفيفة لحساب عدم التأكد بالمرجع (Monte Carlo)</b>، وتقول أنهي طريقة تقدر تبقى بديل موثوق. الدكتور صرّح إن الهدف إنك <b>تفهم الأدوات وتنقد النتائج</b>، مش إنك تبرمج من الصفر.</p>
+<div class="say">We fit the input data, generate a design of experiments, build a response surface, run a Monte Carlo reference, compare it with an approximated sensitivity analysis, and discuss accuracy against cost.</div></div>
+
+<h2>📋 الـ 6 Tasks وأرقامك</h2>
+<div class="card pink"><div class="scroll"><table>
+<tr><th>#</th><th>المطلوب</th><th>النتيجة عندك</th><th>اتأكد إنك تشرح</th></tr>
+<tr><td>1</td><td>Fitting (MLE)</td><td>Normal 151.4 &gt; Gamma 145.9 &gt; Lognormal 139.7 (log-likelihood)</td><td>ليه Normal؟ وإيه حدود سنة واحدة داتا؟</td></tr>
+<tr><td>2</td><td>DOE</td><td>Latin hypercube، 20 نقطة، Q من 39.9 لـ 99.9 kW</td><td>ليه LHS ضد CCD وfull factorial؟</td></tr>
+<tr><td>3</td><td>Response surfaces</td><td>R²: خطي 0.9647، bilinear 0.9801، تربيعي 0.9980</td><td>ليه R² لوحدها مش كفاية؟</td></tr>
+<tr><td>4</td><td>Monte Carlo (20,000)</td><td>موديل 70.22 ± 9.04، سطح 69.54 ± 8.74 kW</td><td>ليه 20,000؟ SE = 9.04/√20000 ≈ 0.06</td></tr>
+<tr><td>5</td><td>Sensitivities</td><td>T: 1.22، m_hot: 0.51، m_cold: 0.20</td><td>أعلى حساسية ≠ أكبر مساهمة في التباين</td></tr>
+<tr><td>6</td><td>RSA (δ = 0.1)</td><td>70.21 ± 8.55 kW، 7 تقييمات</td><td>ليه σ أقل من المرجع بحوالي 5%؟</td></tr>
+</table></div>
+<p><a class="btn small pink" href="summary.html">الملخص بالتفصيل</a> <a class="btn small" href="practice.html">مسائل</a> <a class="btn small yellow" href="slides.html">تدريب العرض</a></p></div>
+
+<h2>📦 قبل ما تسلّم (قواعد الدكتور)</h2>
+<div class="card teal"><ul class="chk">
+<li><label><input type="checkbox"> السلّم <b>قبل موعد الشفوي بـ 5 أيام عمل على الأقل</b>، وإلا هتروح للموعد اللي بعده.</label></li>
+<li><label><input type="checkbox"> سلّم <b>العرض + كل الأكواد</b> (عشان يشوف النتايج جت منين).</label></li>
+<li><label><input type="checkbox"> ثبّت الـ <b>random seed</b> في الكود واذكره في العرض.</label></li>
+<li><label><input type="checkbox"> كل سلايد فيه <b>تحليل نقدي</b> (ليه النتيجة كده؟ إيه معناها فيزيائياً؟) مش أرقام بس.</label></li>
+<li><label><input type="checkbox"> كل أعضاء المجموعة فاهمين <b>كل</b> المسلَّم (الكل مسؤول عن الكل).</label></li>
+<li><label><input type="checkbox"> لو استخدمت AI في الكود: فاهم ليه الكود ده بيشتغل وليه النتايج منطقية.</label></li>
+</ul>
+<p class="tip">الشفوي فردي: ممكن يختار حتة من شغلك ويسألك عليها، وممكن يسألك أسئلة نظرية من المادة (حتى خوارزميات تحسين ما استخدمتهاش). جهّز الاتنين.</p></div>
+
+<h2>❓ أسئلة متوقعة (جاوب بالإنجليزي الأول)</h2>
+<div class="card violet qa" id="qa"></div>
+
+<h2>🪤 أخطاء بتتكرر</h2>
+<div class="card green"><ul>
+<li>تقول «R² = 0.998 يعني السطح دقيق في كل مكان»: لا، ده جوّه نقط التركيب بس.</li>
+<li>تقول «m_cold حساسيتها أقل فمش مهمة»: ما تخلطش الحساسية بالمساهمة في التباين (S × σ).</li>
+<li>تقول «MC بـ 20,000 صح 100%»: هو مرجع عندنا، بخطأ معياري صغير، مش حقيقة مطلقة.</li>
+<li>تنسى تقول <b>الافتراضات</b>: استقلال المدخلات، قيمة U ومساحة A ثابتة، وتوزيعات طبيعية.</li>
+<li>تنسى <b>التوصية الأخيرة</b>: الموديل رخيص، فنختار MC المباشر. لو غالي نختار سطح أو RSA.</li>
+</ul></div>
+
+<div class="card yellow"><h3>🇬🇧 تدرّب بالإنجليزي</h3>
+<p>صفحة <a href="english.html#a7"><b>تدريب الإنجليزي</b></a> فيها إجابة نموذجية للمشروع، وجمل ناقصة، وأسئلة شفوي صغيرة، مع تسجيل صوتك والمقارنة.</p></div>
+
+<footer>الأرقام من نموذج المشروع في الملخص. راجعها مع ملفاتك قبل التسليم.</footer>
+</main>
+<script src="assets/english-data.js"></script>
+<script>
+const a7 = ENG.find(t => t.id === 'a7');
+const extra = [
+  ['Why is the standard deviation of the RSA lower than the Monte Carlo one?', 'The first-order variance formula neglects curvature and interactions, so it slightly underestimates the spread. Here it is about five percent lower.'],
+  ['Why does Q at the mean inputs differ from the mean of Q?', 'Because the model is nonlinear. At the mean inputs the heat duty is seventy-one point six kilowatts, but the mean over the distribution is about seventy point two.'],
+  ['Which input contributes most to the variance, and why?', 'The hot flow rate. The temperature has the highest non-dimensional sensitivity, but the hot flow rate has the largest product of sensitivity and uncertainty.']
+];
+const all = a7.qs.concat(extra);
+const host = document.getElementById('qa');
+all.forEach((q, i) => {
+  const d = document.createElement('details');
+  const s = document.createElement('summary'); s.className = 'ltr'; s.innerHTML = '<b>' + (i + 1) + '. ' + q[0] + '</b>';
+  const a = document.createElement('div'); a.className = 'say'; a.textContent = q[1];
+  d.appendChild(s); d.appendChild(a); host.appendChild(d);
+});
+</script>
+</body>
+</html>

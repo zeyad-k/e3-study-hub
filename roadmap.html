@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>خريطة المادة – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<style>
+  .tl{display:flex;gap:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);margin:14px 0}
+  .tl div{padding:10px 12px;text-align:center;border-inline-end:3px solid var(--ink);font-weight:700;color:var(--on-accent)}
+  .tl div:last-child{border:0}
+  .tl small{display:block;font-weight:600;opacity:.85}
+  @media(max-width:640px){.tl{flex-direction:column}.tl div{border-inline-end:0;border-bottom:3px solid var(--ink)!important;flex:none!important}}
+  td.d{white-space:nowrap;font-weight:700;direction:ltr;text-align:center}
+  .core li{margin:7px 0}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🧭</span><h1>خريطة <span class="mark">المادة</span></h1>
+<p>ترتيب المحاضرات الـ 19 زي ما اتدرّست فعلاً، وأهم العناصر في كل جزء، وإزاي تتحول لامتحان ومشروع.</p></div>
+
+<div class="card yellow"><h3>🧩 المادة في 4 سطور</h3>
+<ul>
+<li>المادة نصّين: <b>الجزء A (د. Mantelli)</b>: تصميم متين لما المدخلات مش مؤكدة. و<b>الجزء B (د. Sorce)</b>: المونيتورنج والتشخيص بالداتا والموديلات.</li>
+<li>الجزء A تقييمه: <b>مشروع جماعي (≤ 3 طلاب) بعرض + أكواد</b>، وبعده <b>شفوي فردي</b> بيناقشك في شغلك وفي نظرية المادة.</li>
+<li>الجزء B تقييمه: <b>شفوي حوالي 30 دقيقة</b> (تفاصيله تحت).</li>
+<li>الدرجة النهائية = <b>متوسط الجزأين</b>، بشرط <b>تنجح في الاتنين</b>. وتقدر تعيد الامتحان لو مش راضي عن الدرجة.</li>
+</ul>
+<p class="tip">الفكرة اللي ماشية في المادة كلها: <b>مفيش قياس ولا موديل بالظبط. الشغل الحقيقي إنك تعرف حجم عدم التأكد وتتصرف معاه.</b> في A بتحسبه وتصمم عليه، وفي B بتراقب وتشخّص بيه.</p></div>
+
+<h2>🗓️ الترتيب الزمني (19 محاضرة)</h2>
+
+<div class="card pink"><h3>🅰️ الجزء A: تصميم متين تحت عدم التأكد (21/9 → 26/10)</h3>
+<div class="scroll"><table>
+<tr><th>التاريخ</th><th>إيه اللي اتشرح</th><th>العنصر المهم</th><th>اتذاكر فين</th></tr>
+<tr><td class="d">21/9</td><td>مقدمة المادة، MATLAB، الاحتمالات الأساسية، PDF وCDF</td><td>احتمال قيمة بعينها = 0 في المتصل، المهم احتمال مدى</td><td><a href="lessons.html">الدروس</a></td></tr>
+<tr><td class="d">23/9</td><td>توزيعات: Uniform / Gaussian / Weibull، عدم تأكد عشوائي مقابل معرفي، التباين والـ covariance</td><td>اختيار التوزيع المناسب وتفسير المتوسط والتشتت</td><td><a href="lessons.html">الدروس</a></td></tr>
+<tr><td class="d">28/9</td><td>تمرين الـ covariance، ANOVA، أول مثال Monte Carlo (زهر النرد)</td><td>Monte Carlo = عينات عشوائية ← موديل ← إحصاءات</td><td><a href="lessons.html">الدروس</a></td></tr>
+<tr><td class="d">30/9</td><td>Monte Carlo على كابولي (cantilever) + تحليل MSPE</td><td>عدد العينات: ثبات النتيجة مقابل وقت الحساب</td><td><a href="lab.html">المعمل</a></td></tr>
+<tr><td class="d">5/10</td><td>ختام MSPE (آلاف قليلة من العينات تكفي)، بداية الحساسية التقريبية (RSA)</td><td>Finite difference وTaylor: متوسط من الدرجة 2 وتباين من الدرجة 1</td><td><a href="lab.html">المعمل</a></td></tr>
+<tr><td class="d">7/10</td><td>RSA بالكود ومشاكل خطوة الإزاحة، بداية DOE</td><td>Full factorial وCCD وLatin hypercube</td><td><a href="lessons.html">الدروس</a></td></tr>
+<tr><td class="d">12/10</td><td>DOE + Response Surface (MATLAB)، تكوين مجموعات المشروع</td><td>سطح الاستجابة بدل الموديل الغالي، ومعيار R²</td><td><a href="lab.html">المعمل</a></td></tr>
+<tr><td class="d">19/10</td><td>التحسين: line search، trust region، penalty، الخوارزميات العشوائية (GA، PSO)</td><td>Deterministic سريع لكن بيعلق، Stochastic بيستكشف وأغلى</td><td><a href="lessons.html">الدروس</a></td></tr>
+<tr><td class="d">21/10</td><td>تحسين متعدد الأهداف (Pareto) والتصميم المتين، تمرين PSO</td><td>تحسين المتوسط والتباين مع بعض</td><td><a href="lessons.html">الدروس</a></td></tr>
+<tr><td class="d">26/10</td><td>عرض المشاريع A–F وقواعد التسليم والتقييم</td><td>إنك تفهم الأدوات مش إنك تبرمج من الصفر</td><td><a href="practice.html">المسائل</a> · <a href="project.html">مشروعك</a></td></tr>
+</table></div></div>
+
+<div class="card teal"><h3>🅱️ الجزء B: المونيتورنج والتشخيص (28/10 → 2/12)</h3>
+<div class="scroll"><table>
+<tr><th>التاريخ</th><th>إيه اللي اتشرح</th><th>العنصر المهم</th><th>اتذاكر فين</th></tr>
+<tr><td class="d">28/10</td><td>B1: مقدمة المونيتورنج، استراتيجيات الصيانة، KPI</td><td>مقارنة بالمتوقع، وظروف مرجعية، والكنترول ممكن يخبّي التدهور</td><td><a href="b-lessons.html">دروس B</a></td></tr>
+<tr><td class="d">2/11</td><td>B1+B2: طرق صناعية، ISO 13372، مراحل FDD</td><td>fault ≠ failure، وdetection / identification / diagnosis</td><td><a href="b-lessons.html">دروس B</a></td></tr>
+<tr><td class="d">4/11</td><td>B2+B3: خصائص نظام التشخيص، المصنّفات، الإنذارات الكاذبة، مدخل DR</td><td>سرعة الكشف مقابل الإنذارات الكاذبة (تعارض دايماً)</td><td><a href="b-lessons.html">دروس B</a></td></tr>
+<tr><td class="d">9/11</td><td>B3: Data Reconciliation وGross Error Detection</td><td>تصحيح القياسات بالموازين، اختبار χ²، والـ smearing</td><td><a href="b-lab.html">معمل B</a> · <a href="b-lessons.html">دروس B</a></td></tr>
+<tr><td class="d">18/11</td><td>B4: محاكاة الأعطال، الموديلات الإحصائية، نظرية PCA</td><td>Standardize ← covariance ← eigen ← اختيار عدد الـ PCs</td><td><a href="b-lessons.html">دروس B</a></td></tr>
+<tr><td class="d">23/11</td><td>تمرين PCA على داتا محرك توربيني بيتدهور (C-MAPSS)</td><td>تحليل الارتباط، وHotelling T² للكشف</td><td><a href="b-lab.html">معمل B</a> · <a href="b-data.html">داتا التمرين</a></td></tr>
+<tr><td class="d">25/11</td><td>B5: Machine learning: classification / regression / clustering</td><td>Over/underfitting، والمقاييس، والتقسيم train/validation/test</td><td><a href="b-lessons.html">دروس B</a> · <a href="b-quiz.html">كويز B</a></td></tr>
+<tr><td class="d">30/11</td><td>تمرين ML (محاضر تاني): انحدار وفحص الـ overfitting</td><td>اختيار الموديل بالـ validation مش بالتدريب</td><td><a href="b-lab.html">معمل B</a></td></tr>
+<tr><td class="d">2/12</td><td>المحاضرة الأخيرة وأسئلة وأجوبة وشكل الامتحان</td><td>معرفة + خبرة + داتا، وكل المشاريع بتبدأ من أسئلة «ليه؟»</td><td><a href="b-exam.html">الامتحان</a></td></tr>
+</table></div>
+<p class="tip">محاضرة <b>إدارة المخاطر الفورية (Industry 4.0)</b> اتشالت من المنهج رسمياً، فمش مطلوبة. الدكتور شالها عشان اتفهمت غلط في امتحانات سابقة.</p></div>
+
+<h2>⭐ أهم العناصر الرئيسية (لو معاك ساعة بس)</h2>
+<div class="grid">
+<div class="card pink core"><h3>🅰️ الجزء A: 8 أفكار</h3>
+<ol>
+<li><b>Uncertainty</b> ≠ error: المدخلات بتتغير حقيقةً.</li>
+<li><b>Distributions</b>: Uniform / Normal / Weibull وإزاي تطابقهم على داتا.</li>
+<li><b>Monte Carlo</b> هو المرجع (الأدق، الأغلى).</li>
+<li><b>MSPE</b>: كام عينة تكفي؟</li>
+<li><b>RSA</b>: رخيص جداً لكنه بيهمل الانحناء.</li>
+<li><b>DOE + Response surface</b>: بديل رخيص بسطح، وتتأكد منه بـ R² وبداتا جديدة.</li>
+<li><b>Optimization</b>: deterministic ضد stochastic، وconstraints بـ penalty.</li>
+<li><b>Pareto + robust</b>: مفيش حل واحد، والأمثل لازم يكون متين.</li>
+</ol><p><a class="btn small pink" href="summary.html">ملخص A</a> <a class="btn small" href="english.html#a1">إنجليزي A</a></p></div>
+
+<div class="card teal core"><h3>🅱️ الجزء B: 8 أفكار</h3>
+<ol>
+<li><b>Monitoring</b> = قياس + مقارنة بالمتوقع + قرار.</li>
+<li><b>KPI قابلة للمقارنة</b> (ظروف مرجعية) وانتبه للكنترول.</li>
+<li><b>FDD</b>: كشف ← تحديد ← تشخيص، بـ residual وthreshold.</li>
+<li><b>الإنذارات الكاذبة</b>: أكبر مشكلة تشغيلية.</li>
+<li><b>Data reconciliation</b>: بيقلل عدم التأكد بالموازين، وχ² يكشف الخطأ الجسيم.</li>
+<li><b>PCA</b>: تقليل أبعاد وكشف شذوذ بـ Mahalanobis.</li>
+<li><b>Data-driven models</b>: validation، over/underfitting، وخطر الـ extrapolation.</li>
+<li><b>معرفة + خبرة + داتا</b>، والـ AI أداة لازم تنقدها.</li>
+</ol><p><a class="btn small teal" href="b-summary.html">ملخص B</a> <a class="btn small" href="english.html#b1">إنجليزي B</a></p></div>
+</div>
+
+<h2>🎓 الامتحان والمشروع (اللي اتأكد في المحاضرات)</h2>
+
+<div class="card pink"><h3>🅰️ الجزء A: المشروع + الشفوي</h3>
+<ul>
+<li><b>مشروعك:</b> Assignment E (مبادل حراري)، من نوع D/E/F: بتعمل fitting للداتا، ثم DOE، ثم Monte Carlo كمرجع، وبعدين بتقارن إيه الطريقة الأخف (RSA أو response surface) اللي ممكن تبقى بديل موثوق. التفاصيل في <a href="project.html"><b>صفحة المشروع</b></a>.</li>
+<li><b>التسليم:</b> عرض جماعي + <b>كل الأكواد</b>، قبل الشفوي بـ <b>5 أيام عمل على الأقل</b> (غير كده هتروح لموعد بعده).</li>
+<li><b>شرط التكرار:</b> ثبّت الـ random seed واكتبه في الكود أو العرض.</li>
+<li><b>الشفوي:</b> فردي، وهيسألوك على شغلك <b>وعلى نظرية المادة</b> (حتى خوارزميات التحسين اللي ما استخدمتهاش).</li>
+<li><b>روح التقييم:</b> تحليل نقدي للنتائج مش مجرد عرضها، وتفسير «ليه النتيجة كده؟» بالفيزياء.</li>
+<li>كل أعضاء المجموعة مسؤولين عن كل اللي اتسلّم. و AI مسموح كأداة، بس لازم تفهم وتبرّر.</li>
+</ul></div>
+
+<div class="card teal"><h3>🅱️ الجزء B: الشفوي (الشكل اللي اتأكد في 2/12)</h3>
+<div class="tl">
+  <div style="background:var(--pink);flex:5"><small>اختياري</small>موضوع من المحاضرات (≤ 5 سلايد)</div>
+  <div style="background:var(--yellow);flex:10"><small>أسئلة</small>الدكتور بيسأل في عمق على موضوعك</div>
+  <div style="background:var(--teal);flex:15"><small>إمّا</small>تمرين من اختيارك (تناقشه)<br>أو موضوع تاني من الدكتور</div>
+</div>
+<ul>
+<li>الامتحان حوالي <b>30 دقيقة</b>، والحجز من بورتال الجامعة (قبل الإجازة حسب كلامه).</li>
+<li><b>مفيش ورق ملاحظات.</b> لازم تفهم وتشرح، مش تحفظ وتقرا.</li>
+<li><b>التمرين حر</b> (مثلاً reconciliation أو PCA أو regression)، بشرط يكون مرتبط بموضوعات الجزء B، والأحسن يكون قريب من خبرتك. داتا حقيقية (زي NASA) أحسن من داتا مصطنعة بالكامل.</li>
+<li>ممكن تقلّل الـ samples أو الـ descriptors بأي تقنية اتشرحت (PCA، clustering...).</li>
+<li>إياك تعرض حاجة <b>مش فاهمها</b> أو <b>مش في المنهج</b>. وكل المواضيع الجديدة اللي برّه القايمة بتتحسب ضدك.</li>
+</ul>
+<p class="warn">شكل الامتحان نفسه اتأكد من كلام الدكتور في آخر محاضرة (2/12). التواريخ ونظام الحجز راجعها من البورتال.</p></div>
+
+<h2>🧠 اللي الدكتور ركّز عليه برّه السلايدات</h2>
+<div class="card yellow">
+<ul>
+<li><b>معرفة + خبرة + داتا:</b> من غير داتا ما تقدرش تتحقق، ومن غير خبرة ما تقدرش تفسّر. «موديل رائع ملوش معنى» ممكن يتعمل بسهولة.</li>
+<li><b>اختيار ظروف التشغيل:</b> إيه الحالات اللي نشتغل عليها؟ ومنها نبني الـ train والـ test. مثال: مضختين شغالين على التوازي بيغيّروا سلوك النظام.</li>
+<li><b>فترة التدريب (training period):</b> قصيرة = دقيقة لكن ممكن تتسبب في إنذارات كاذبة بالـ extrapolation. طويلة = أقوى لكن بتخبّي آثار الصيانة (زي تنضيف المكثف).</li>
+<li><b>التعقيد مش قيمة في حد ذاته:</b> موديل أبسط ممكن تثق فيه أكتر، وأحياناً الهاردوير القديم بيفرض البساطة.</li>
+<li><b>الـ AI:</b> أداة بتتدار. لو كلّ حاجة بيعملها أحسن منك، سبب توظيفك إنك تفهم وتنقد وتبتكر إجراءات جديدة.</li>
+<li><b>تحدّي المهندس:</b> مطلوب منك تعمل تمرين مفتوح من غير تعليمات خطوة بخطوة. وده أصعب من الحل المحدد.</li>
+</ul></div>
+
+<div class="card green"><h3>🔁 ترتيب المذاكرة المقترح (من دلوقتي)</h3>
+<ol>
+<li><b>المشروع:</b> <a href="project.html">صفحة المشروع</a> ← اتأكد إنك تقدر تشرح كل رسمة. <a href="slides.html">تدريب العرض</a>.</li>
+<li><b>نظرية A:</b> <a href="summary.html">الملخص</a> ← <a href="quiz.html">الكويز</a> ← <a href="cards.html">كروت الشفوي</a>.</li>
+<li><b>الجزء B:</b> <a href="b-lessons.html">الدروس</a> ← <a href="b-lab.html">المعمل</a> ← اختار موضوع الـ5 سلايد وتمرينك من <a href="b-exam.html">صفحة الامتحان</a>.</li>
+<li><b>الإنجليزي:</b> <a href="english.html">التدريب</a> يوم بعد يوم: موضوعين في اليوم، وبصوت عالي.</li>
+<li><b>آخر يومين:</b> الملخصات + <a href="b-cards.html">كروت B</a> + مراجعة الإجابات الصوتية.</li>
+</ol></div>
+
+<footer>الخريطة مبنية على ترتيب المحاضرات ومحتواها. التواريخ شكلية للمراجعة، والرسمي دايماً على بورتال الجامعة.</footer>
+</main>
+</body>
+</html>
