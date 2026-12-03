@@ -73,7 +73,9 @@ function renderMCQ(host, q, onAnswer, label) {
       buttons.forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('right'); });
       if (!o.ok) b.classList.add('wrong'); else confetti(18);
       why.innerHTML = (o.ok ? '✅ صح! ' : '❌ مش دي. ') + q.w;
+      if (q.eg && window.cardEgHTML) why.insertAdjacentHTML('beforeend', cardEgHTML(q.eg));
       why.classList.add('show');
+      if (q.eg && window.cardEgBind) cardEgBind();
       if (onAnswer) onAnswer(o.ok);
     };
     return b;

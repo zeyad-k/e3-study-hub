@@ -8,6 +8,10 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
 <script src="assets/questions.js"></script>
+<script src="assets/a-topics.js"></script>
+<script src="assets/b-examples.js"></script>
+<script src="assets/card-examples.js"></script>
+<script src="assets/quiz-examples.js"></script>
 </head>
 <body>
 <nav class="top"></nav>
@@ -23,6 +27,7 @@
 <div id="result"></div>
 </main>
 <script>
+attachQuizExamples(BANK, QUIZ_EG_A);
 document.getElementById('intro').textContent = `${BANK.length} سؤال. كل إجابة ومعاها الشرح. فوق 80% يبقى إنت في الأمان.`;
 let list = [], i = 0, score = 0, streak = 0, wrong = [], full = false;
 const $ = id => document.getElementById(id);
