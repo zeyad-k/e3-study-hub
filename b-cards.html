@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>أسئلة الشفوي B – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<style>
+  .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+  .flash .en{font-size:21px;font-weight:700;display:block}
+  .ans{border-top:3px dashed var(--ink);margin-top:16px;padding-top:12px}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🃏</span><h1>كروت الشفوي (الجزء B)</h1><p><b>جاوب بصوت عالي بالإنجليزي الأول</b>، وبعدين اقلب الكارت وقارن. كن صريح مع نفسك 😄</p></div>
+<div class="row" style="justify-content:center">
+  <button class="btn teal" id="all">كل الكروت</button><button class="btn pink" id="todo">اللي لسه بس</button><button class="btn" id="mix">🔀 لخبط</button><button class="btn small" id="wipe">امسح التقييم</button>
+</div>
+<p style="text-align:center"><b id="info"></b></p><div class="bar"><i id="prog"></i></div>
+<div class="card yellow flash" id="card" tabindex="0"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="no">😅 لسه</button><button class="btn yellow" id="flip">🔄 اقلب</button><button class="btn green" id="yes">😎 عرفتها</button></div>
+</main>
+<script>
+/* [English question, Arabic answer, English answer to say] */
+const C = [
+/* monitoring */
+['What is monitoring, and what is its goal?','قياس + مقارنة بالمتوقع + قرار. الهدف نكشف الـ fault قبل ما يبقى failure.','Measuring, comparing with the expected behaviour and deciding; the goal is to detect a fault before it becomes a failure.'],
+['Compare breakdown, preventive and condition-based maintenance.','breakdown: بعد العطل. preventive: بالوقت بغض النظر عن الحالة. condition-based: حسب الحالة المقاسة، وبيحتاج نظام مونيتورنج.','Breakdown repairs after the failure, preventive is time-based, condition-based acts on the measured state.'],
+['What is the P-F interval?','المدة بين أول ما العطل يبقى قابل للكشف (P) وبين الفشل (F). لازم نقيس أسرع منها.','The time between when a fault becomes detectable and the failure; we must monitor more often than that.'],
+['Why must KPIs be made comparable?','عشان تأثير الظروف (حرارة، حمل) ما يتلخبطش مع تأثير العطل. نصحّح لظروف مرجعية.','So that operating conditions are not confused with degradation; we correct them to reference conditions.'],
+['How can a control system mask degradation?','الكنترولر بيعوّض (يفتح الفلبة أكتر…) فالمتغير المتحكَّم فيه بيفضل سليم. لازم نراقب كمان المتغيرات المعدّلة.','The controller compensates, so the controlled variable looks healthy; we also monitor the manipulated variables.'],
+['Process monitoring versus design of experiments?','في DOE إنت بتتحكم في المتغيرات وتكرّر وتعشوّن. في المونيتورنج بتراقب بس، فلازم تتأكد إن الداتا بتغطي الحالات.','In DOE we choose the operating points; in monitoring we only observe, so we must check data coverage.'],
+['Knowledge-based versus data-driven models for monitoring?','فيزيائي: يعمّم برّه البيانات ويفسّر لكن محتاج معرفة. data-driven: سريع ومحتاج داتا، ويعمّم جوّه النطاق فقط.','Knowledge-based models extrapolate and explain but need knowledge; data-driven models need data and interpolate only.'],
+/* FDD */
+['Fault versus failure (ISO 13372)?','fault = حالة تدهور، failure = حدث إنهاء القدرة على الأداء.','A fault is a state of degradation; a failure is the event that ends the ability to perform a function.'],
+['What are the three phases of fault detection and diagnosis?','Detection: فيه fault؟ Identification: أنهي fault؟ Diagnosis: إيه السبب؟','Detection: is there a fault; identification: which fault; diagnosis: what is the cause.'],
+['What is the basis of all FDD?','الـ redundancy: الارتباط بين المتغيرات بيدّي معلومة زيادة، وبنعوّض hardware redundancy بـ software redundancy.','Redundancy between process variables; software redundancy replaces hardware redundancy.'],
+['Name some desirable characteristics of a diagnostic system.','سرعة الكشف، isolability، robustness، novelty identifiability، explanation، modelling requirements قليلة… وفيه تعارض بين السرعة والروبستنس.','Quick detection, isolability, robustness, novelty identifiability, explanation facility; some of them are in trade-off.'],
+['What are the three classes of failures?','gross parameter changes، structural changes، sensor/actuator malfunction.','Gross parameter changes, structural changes and sensor or actuator malfunctions.'],
+['How do you choose a detection strategy?','حسب المتاح: موديل+معرفة ⇒ تتبع الآلية/residuals. داتا بـ labels ⇒ supervised. داتا من غير labels ⇒ unsupervised.','It depends on what we have: a model, a labelled database, or an unlabelled one.'],
+['Why simulate faults?','داتا الأعطال نادرة وغالية، فنبني synthetic database بـ labels من موديل grey-box متحقَّق منه.','Run-to-failure data are rare, so a validated grey-box model generates a labelled synthetic database.'],
+['What is a normalised residual (NDR)?','NDR = residual ÷ threshold. لو |NDR| > 1 ⇒ detection، ونمط الـ NDR بيحدد العطل.','The residual divided by its threshold; above one in absolute value means detection.'],
+['Why are univariate control charts not enough?','بتراقب متغير واحد، مش بتفهم الارتباط، وصعبة مع متغيرات كتير وظروف مختلفة.','They monitor one variable at a time and ignore correlation between variables.'],
+/* DR */
+['What problem does data reconciliation solve?','القياسات فيها أخطاء فمش بتحقق الموازين. DR بيصلّحها بأقل تعديل ممكن عشان تتحقق.','Measurements contain errors and violate the balances; DR adjusts them minimally so that they satisfy the constraints.'],
+['Write the DR optimisation problem and explain the weights.','min (y−x)ᵀΣ⁻¹(y−x) بشرط f(x,u)=0. الوزن 1/σ² عشان الحساس الدقيق يتعدّل أقل.','Minimise the weighted squared adjustments subject to the balances; accurate sensors get larger weights.'],
+['Why does DR reduce the uncertainty?','لأن الموازين معلومة زيادة. S̄ = Σ − ΣFᵀ(FΣFᵀ)⁻¹FΣ، وبالتالي S̄ ≤ Σ.','Because the balances add redundant information, so the reconciled covariance is never larger.'],
+['What is the linear solution of DR?','x̂ = y − ΣFᵀ(FΣFᵀ)⁻¹Fy (Lagrange multipliers).','x-hat equals y minus Sigma F transpose times the inverse of F Sigma F transpose times F y.'],
+['Explain the global chi-square test.','γ = rᵀV⁻¹r بـ r = Fy وV = FΣFᵀ، توزيعه χ² بدرجات حرية rank(F). لو أكبر من الحد ⇒ خطأ جسيم محتمل.','The statistic r transpose V inverse r follows a chi-square distribution with rank F degrees of freedom.'],
+['Why are the degrees of freedom equal to the rank of F?','لأنها عدد القيود المستقلة اللي ممكن تنكسر (residuals مستقلة).','It is the number of independent constraints that can be violated.'],
+['What does a passed global test tell you?','مفيش دليل إحصائي على خطأ جسيم، لكن مش ضمان؛ أخطاء صغيرة أو smeared ممكن تعدّي.','There is no statistical evidence of a gross error, but small errors may go undetected.'],
+['What is the smearing effect?','بعد DR الخطأ الجسيم في حساس بيتوزع على الحساسات المرتبطة بالموازين، فبيصعب نحدد المصدر.','After reconciliation a gross error in one sensor spreads to the others linked by the balances.'],
+['How can you locate a gross error?','serial elimination: نشيل قياس قياس ونشوف مين بيخفض γ أكتر، أو اختبار لكل قياس.','By serial elimination or by testing each measurement adjustment.'],
+['Classify the variables in a DR problem.','measured redundant، measured non-redundant (just determined)، unmeasured observable، unmeasured unobservable.','Measured redundant, just determined, observable unmeasured and unobservable.'],
+['How do you remove the unmeasured variables?','نقسّم A=[A_m A_u]، QR لـ A_u، projection matrix P بحيث P·A_u = 0، ونحل المسألة بالمقاسة بس.','With a QR factorisation we build a projection matrix that annihilates the unmeasured columns.'],
+['How do you handle nonlinear balances?','بنخطّ في كل تكرار ونحل QP (SQP، quadprog بـ H=2Σ⁻¹)، أو least squares بـ Levenberg–Marquardt.','Sequential quadratic programming, or a least-squares formulation solved with Levenberg–Marquardt.'],
+['In VDI 2048, how do you get σ and the chi-square limit?','σ = CI/1.96. 11 قياس و4 موازين ⇒ 4 درجات حرية، والحد 9.49 عند 95%.','Sigma is the confidence interval over 1.96; four balances give four degrees of freedom.'],
+['When is DR useful for monitoring?','عشان KPI (كفاءة، قدرة) تتحسب من قياسات متسقة، ولتوازن بين حساسات غالية وأرخص + DR.','KPIs are computed from consistent data, and cheaper sensors plus DR can match expensive ones.'],
+['What are the limits of DR?','محتاج redundancy، وفرض steady state وأخطاء طبيعية، والأخطاء الجسيمة بتلخبط النتيجة.','It needs redundancy, assumes steady state and Gaussian errors, and gross errors contaminate the result.'],
+/* PCA */
+['What is PCA and why use it?','بيحوّل متغيرات مرتبطة لمحاور متعامدة مرتبة بالتباين، فنقلل الأبعاد ونتجاهل الضوضاء.','It rotates correlated variables into orthogonal components ordered by variance, reducing dimensions and noise.'],
+['Describe the PCA steps.','center/standardize ← covariance ← eigenvalues/eigenvectors ← اختيار أكبر k ← scores = BV.','Centre and scale, compute the covariance, take the eigen-decomposition, keep the largest components and project.'],
+['Why do we standardize before PCA?','لأن PCA حساس للـ scale: المتغير بوحدة كبيرة هيسيطر على PC1 من غير سبب.','Because PCA depends on variance, so variables with large units would dominate.'],
+['Why are principal components orthogonal?','لأنها eigenvectors لمصفوفة covariance متماثلة، فالـ scores مش مرتبطة.','They are eigenvectors of a symmetric covariance matrix, so the scores are uncorrelated.'],
+['What do the eigenvalues mean?','تباين كل PC. نسبة التباين المفسَّر = مجموع أول k ÷ المجموع الكلي.','The variance of each component; explained variance is the cumulative ratio.'],
+['How many components do you keep?','لحد 90–95% من التباين أو من scree plot، حسب الهدف.','Enough to explain about ninety to ninety-five percent of the variance, or according to the scree plot.'],
+['What are loadings and scores?','loadings: معاملات كل PC على المتغيرات. scores: إحداثيات العينات في الفضاء الجديد.','Loadings are the coefficients of the components; scores are the projected observations.'],
+['When does PCA fail?','لو المتغيرات مش مرتبطة، أو العلاقات غير خطية، والـ PCs ملهاش معنى فيزيائي.','With uncorrelated variables or nonlinear relations; components have no physical meaning.'],
+['How is PCA used for sensor validation?','نموذج الارتباط بين القياسات. لو حساس drift، SPE بيزيد (التباين الغير مفسَّر).','It models the correlation; a drifting sensor increases the squared prediction error.'],
+['What is PCR?','PCA + انحدار على الـ PCs. بيعالج multicollinearity بإزالة الـ PCs الضعيفة.','Regression on the principal components; it overcomes multicollinearity.'],
+['Why Mahalanobis instead of Euclidean distance?','لأنها بتاخد التباين والارتباط في الحساب وبتقيس بوحدات σ.','It accounts for variance and correlation and measures distance in standard deviations.'],
+['Explain Hotelling thresholds in the C-MAPSS exercise.','فئة long = طبيعي، d² ~ χ² بـ 2 dof في فضاء PCين، thresholds = chi2inv(1−p,2) = 5.99/9.21/13.82.','The long-life data are assumed normal; the squared Mahalanobis distance follows chi-square with two degrees of freedom.'],
+['When do you need a Gaussian mixture or one-class SVM instead?','لما الطبيعي multimodal (GMM) أو التوزيع مجهول أو أبعاده كتير (OCSVM non-parametric).','When the normal data are multimodal or the distribution is unknown.'],
+/* ML */
+['Classification, regression and clustering?','classification: خرج فئة. regression: خرج رقم. clustering: تجميع من غير labels.','Classification gives a category, regression a number, clustering groups unlabelled data.'],
+['Define TPR, FPR, precision and F1.','TPR=TP/(TP+FN). FPR=FP/(FP+TN). precision=TP/(TP+FP). F1 = متوسط توافقي لـ precision وrecall.','TPR is TP over positives, FPR is FP over negatives, F1 is the harmonic mean of precision and recall.'],
+['How do you choose the classifier threshold?','حسب تكلفة FN وFP. لو FN غالي: نخفض الـ threshold. ROC بتوضح الـ trade-off.','According to the cost of false negatives and false positives, using the ROC curve.'],
+['What are R², adjusted R² and RMSE?','R² = 1−SSE/SST. adjusted بيعاقب المعاملات الزيادة. RMSE بنفس وحدة المتغير.','R squared is the explained fraction of variance, adjusted R squared penalises extra coefficients, RMSE has the units of the variable.'],
+['Why is R² not enough?','عمره ما بيقل لما نزوّد معاملات، حتى لو overfitting. لازم validation/test.','It never decreases when adding coefficients, even when overfitting.'],
+['Explain underfitting and overfitting.','under: بسيط، bias عالي، خطأ تدريب واختبار عاليين. over: معقد، variance عالي، تدريب واطي واختبار عالي.','Underfitting has high bias; overfitting memorises noise, giving low training error and high test error.'],
+['How can you avoid overfitting?','داتا أكتر، features أقل، موديل أبسط، وvalidation (cross-validation).','More data, fewer features, a simpler model and validation.'],
+['Training, validation and test sets?','training: يظبط الأوزان. validation: يظبط hyperparameters. test: تقييم نهائي مرة واحدة.','Training fits the model, validation tunes hyperparameters, the test set gives the final unbiased estimate.'],
+['What is cross-validation?','نقسّم الداتا k جزء، ندرّب على k−1 ونختبر على الباقي ونكرر ونحسب متوسط الخطأ.','We repeatedly train on k minus one folds and test on the remaining one, and average the error.'],
+['Why start with the simplest model?','لأنه أسهل في التفسير، وبيقل خطر الـ overfitting، ولو شغال مفيش داعي للأعقد.','It is interpretable, less prone to overfitting, and sufficient if it works.'],
+['Semi-empirical or data-driven model for the air-cooled condenser?','بمتغيرين: semi-empirical (≈7%) لأنه بيحمل معرفة فيزيائية. بكل المتغيرات: data-driven (<3%).','With two variables the semi-empirical model wins; with all variables the data-driven one is better.'],
+['What is wrong with predicting sales for 200 dollars when the data stop at 150?','extrapolation برّه نطاق التدريب: الموديل مش مضمون هناك.','That is extrapolation outside the training range.'],
+['Why PCA on random data is meaningless?','مفيش ارتباط ⇒ كل PC تقريباً بنفس التباين، فمفيش تلخيص.','There is no correlation, so every component has similar variance and nothing can be summarised.'],
+['If AI can do it better, why should I hire you?','الوعي والشفافية (فاهم اللي بعمله)، تصميم إجراءات جديدة، استخدام الأدوات بشكل سليم، والتعامل مع عدم التأكد، وأقدر أكتشف أخطاء الأداة.','Because I understand what I do, can design new procedures, manage uncertainty and recognise the errors of the tools.']
+];
+let order = C.map((_, i) => i), pos = 0, flipped = false;
+const $ = id => document.getElementById(id);
+const known = () => Store.get('bCards', {});
+function draw() {
+  const k = known(), n = C.filter((_, i) => k[i]).length;
+  $('prog').style.width = n / C.length * 100 + '%';
+  if (!order.length) { $('card').innerHTML = '<h2>🎉 مفيش كروت فاضلة!</h2><p>دوس «كل الكروت» للمراجعة.</p>'; $('info').textContent = `عرفت ${n} من ${C.length}`; return; }
+  pos = (pos + order.length) % order.length;
+  const i = order[pos], c = C[i];
+  $('info').textContent = `كارت ${pos + 1} / ${order.length} · عرفت ${n} من ${C.length}`;
+  $('card').innerHTML = `<div>${k[i] ? '<span class="tag green">عرفتها</span>' : '<span class="tag pink">لسه</span>'}</div>
+    <span class="en ltr">${c[0]}</span>` + (flipped ? `<div class="ans"><p>${c[1]}</p><div class="say">${c[2]}</div></div>` : '<p style="color:var(--muted)">دوس على الكارت عشان تشوف الإجابة</p>');
+}
+function flip() { flipped = !flipped; draw(); }
+function rate(v) {
+  if (!order.length) return;
+  const k = known(); k[order[pos]] = v; Store.set('bCards', k);
+  if (v) confetti(14);
+  pos++; flipped = false; draw();
+}
+$('card').onclick = flip; $('flip').onclick = flip;
+$('card').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+$('yes').onclick = () => rate(true); $('no').onclick = () => rate(false);
+$('all').onclick = () => { order = C.map((_, i) => i); pos = 0; flipped = false; draw(); };
+$('todo').onclick = () => { const k = known(); order = C.map((_, i) => i).filter(i => !k[i]); pos = 0; flipped = false; draw(); };
+$('mix').onclick = () => { order = shuffle(order); pos = 0; flipped = false; draw(); };
+$('wipe').onclick = () => { if (confirm('أمسح تقييم كل الكروت؟')) { Store.set('bCards', {}); draw(); } };
+draw();
+</script>
+</body>
+</html>

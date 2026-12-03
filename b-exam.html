@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>شكل الامتحان الشفوي B – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<style>
+  .tl{display:flex;gap:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);margin:14px 0}
+  .tl div{padding:10px 12px;text-align:center;border-inline-end:3px solid var(--ink);font-weight:700;color:var(--on-accent)}
+  .tl div:last-child{border:0}
+  .tl small{display:block;font-weight:600;opacity:.85}
+  @media(max-width:640px){.tl{flex-direction:column}.tl div{border-inline-end:0;border-bottom:3px solid var(--ink)!important;flex:none!important}}
+  ol.sl li{margin:6px 0}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🎓</span><h1>الامتحان الشفوي <span class="mark">B</span></h1><p>مأخوذ من ملف <b>Lecture 6 QA</b> للدكتور Sorce. اقرأ الشكل، وبعدين اختار موضوعك وجهّز 5 سلايدز.</p></div>
+
+<div class="card yellow"><h3>⏱️ الشكل (حوالي 30 دقيقة)</h3>
+<div class="tl">
+  <div style="background:var(--pink);flex:5"><small>5 دقايق</small>عرض موضوع من المحاضرات (إنت تختار، ≤ 5 سلايد)</div>
+  <div style="background:var(--yellow);flex:10"><small>10 دقايق</small>أسئلة على نفس الموضوع</div>
+  <div style="background:var(--teal);flex:15"><small>إمّا</small>10 د عرض تمرين + 5 د نقاش<br>أو 15 د أسئلة في موضوع تاني (الدكتور بيختاره)</div>
+</div>
+<div class="warn"><b>تنبيه مهم:</b> الملف بتاع الدكتور فيه تواريخ قديمة (تقييم المادة 2021–22) وسلايدات B1 مكتوب عليها 2022–23. يعني <b>أكّد معاه الشكل الحالي لسنة 2026/27</b> (هل لسه 5+10+15؟ ولغة العرض؟ إنت لوحدك ولا مع زميلك؟) قبل ما تبني عليه. أنا ما قدرتش أتحقق منه.</div></div>
+
+<div class="card pink"><h3>🧠 الدكتور عايز إيه بالظبط؟</h3>
+<ul>
+<li><b>الجزء الأول:</b> «كام فرق صغير عن اللي اتعمل في الكلاس كفاية، لكن <b>معرفة كاملة</b> متوقعة».</li>
+<li><b>«What is important to know? Nothing! Everything, regarding the main topics.»</b> الأمثلة مجرد وسيلة للفهم.</li>
+<li><b>جاوب على «ليه؟» لكل جملة بتقولها.</b></li>
+<li><b>متوقع سؤال:</b> إزاي تطبّق موضوعك على المونيتورنج؟</li>
+<li>المعرفة سهلة الوصول النهارده؛ الأهم <b>تعرف تختار المعلومة الصح وتعرف مصدرها</b>.</li>
+<li><b>«If AI can do it better, why should I hire you?»</b> الإجابة: <b>الوعي والشفافية</b> (فهمت اللي درسته؟)، <b>تصميم/تطوير إجراءات جديدة</b>، استخدام الأدوات المتقدمة، التعامل مع «التعقيد المناسب» وعدم اليقين، وتعرف تكتشف أخطاء الأداة.</li>
+<li><b>Machine learning / regression:</b> ما يهمّوش قائمة الموديلات، بل <b>طريقة استخدامها</b> وتقييمك النقدي للداتا (مثال: داتا عشوائية مفيهاش ارتباط ⇒ PCA مفيدة؟ لأ).</li>
+<li><b>Extrapolation:</b> مثال الإعلانات/المبيعات: بنسأل عن 200$ وكل الداتا بين 90 و150$.</li>
+</ul></div>
+
+<h2>🎯 اختار موضوع الـ 5 دقايق</h2>
+<p>5 سلايدات بس، فلازم موضوع <b>تقدر تتسأل فيه 10 دقايق</b>. دي 4 اقتراحات مع مخطط السلايدات وأسئلة «ليه؟».</p>
+
+<div class="card teal">
+<details open><summary>⚖️ الخيار 1: Data Reconciliation &amp; Gross Error Detection (الأقوى لأنه رياضي ومعاك كود)</summary>
+<ol class="sl"><li><b>المشكلة:</b> y = x + ε، القياسات مش بتحقق الموازين.</li>
+<li><b>الصياغة:</b> min (y−x)ᵀΣ⁻¹(y−x) s.t. f(x,u)=0، والحل بـ Lagrange، وS̄ ≤ Σ.</li>
+<li><b>GED:</b> γ = rᵀV⁻¹r ~ χ²(rank)، وserial elimination، والـ smearing.</li>
+<li><b>تصنيف المتغيرات</b> وغير الخطي (SQP / least squares).</li>
+<li><b>مثال + المونيتورنج:</b> VDI 2048، تقليل CI، حساسات رخيصة + DR، حدود الطريقة.</li></ol>
+<p><b>ليه؟ اللي لازم تعرفه:</b> ليه Σ⁻¹؟ ليه التباين بعد DR أقل؟ ليه درجات الحرية = rank؟ ليه الـ smearing بيحصل؟ إيه لو القياس just-determined؟ ليه نحتاج steady-state؟ إزاي أستخدمه في المونيتورنج (KPI/حسابات الكفاءة بقياسات متسقة)؟</p></details>
+
+<details><summary>🔬 الخيار 2: PCA وتطبيقه في المونيتورنج</summary>
+<ol class="sl"><li><b>ليه PCA:</b> متغيرات كتير مرتبطة، تقليل أبعاد.</li>
+<li><b>الخطوات:</b> center/standardize ← covariance ← eigen ← scores. λ وexplained variance.</li>
+<li><b>الاختيار والتفسير:</b> عدد الـ PCs، loadings، حساسية للـ scale.</li>
+<li><b>مونيتورنج:</b> SPE/T²، sensor validation، C-MAPSS مع Hotelling (χ²).</li>
+<li><b>حدود:</b> خطي، بلا معنى فيزيائي، يحتاج ارتباط، baseline طبيعي.</li></ol>
+<p><b>ليه؟</b> ليه standardize؟ ليه eigenvectors للـ covariance؟ ليه متعامدة؟ كام PC تاخد؟ ليه ممكن PCA يفشل؟ إيه الفرق بين PCA وPCR؟</p></details>
+
+<details><summary>🤖 الخيار 3: Data-driven models واختيار الموديل (over/underfitting)</summary>
+<ol class="sl"><li><b>الأنواع:</b> classification / regression / clustering.</li>
+<li><b>المقاييس:</b> R²، adjusted R²، RMSE، confusion matrix، ROC.</li>
+<li><b>Under/Overfitting:</b> bias-variance.</li>
+<li><b>Training/validation/test وCV</b> وسحب العينات.</li>
+<li><b>مثال ACC أو CCGT</b> + استخدام الـ residual في المونيتورنج + خطر الـ extrapolation.</li></ol>
+<p><b>ليه؟</b> ليه R² مش كفاية؟ ليه نستخدم test مرة واحدة؟ ليه نبدأ بأبسط موديل؟ إمتى الموديل الفيزيائي أحسن من الـ data-driven؟</p></details>
+
+<details><summary>🧭 الخيار 4: استراتيجية المونيتورنج وFDD (B1–B2 + B4)</summary>
+<ol class="sl"><li><b>ليه نراقب:</b> استراتيجيات الصيانة وP-F.</li>
+<li><b>KPI قابلة للمقارنة</b> وتأثير الكنترول.</li>
+<li><b>موديل Observer + Residual</b> ومراحل FDD.</li>
+<li><b>اختيار طريقة الكشف:</b> a–d حسب المعرفة والـ labels.</li>
+<li><b>Fault simulation</b> (SOFC) والخصائص العشرة وتعارضاتها.</li></ol>
+<p><b>ليه؟</b> ليه نصحّح الـ KPI؟ ليه نراقب المتغير المعدّل؟ إمتى نستخدم supervised ضد unsupervised؟ ليه نحتاج simulation؟</p></details>
+</div>
+
+<div class="card violet"><h3>🛠️ تمرين الـ 10 دقايق (لو اخترته)</h3>
+<p>راجع صفحة <a href="b-data.html"><b>داتا التمرين</b></a>: فيها داتا CCGT وC-MAPSS ووصفات DR/PCA/Regression مع الأرقام الجاهزة. <b>الأهم:</b> ما تعرضش حاجة ما تقدرش تدافع عنها بـ «ليه؟».</p>
+<p>ولو الدكتور اختار الـ 15 دقيقة أسئلة: هيسألك في موضوع غير موضوعك من المنهج، وبكده كل دروس B لازم تكون مفهومة (ابدأ بكروت الشفوي).</p></div>
+
+<div class="card green"><h3>⚠️ حاجة ناقصة عندي</h3>
+<p>خطة المادة (Lecture 6 QA) فيها <b>Lecture 8: Real-Time Risk Management enabled by Industry 4.0</b> (IIoT، digital twin، risk assessment) لكن <b>مفيش ملف سلايدات ليها</b> في الفولدرات اللي ضفتها. فمفيش درس عنها هنا. لو فعلاً جزء من الامتحان، ابعتلي السلايدات وأضيفها.</p></div>
+
+<div class="card"><h3>✅ Checklist قبل الامتحان</h3>
+<ul>
+<li>أكدت شكل الامتحان وميعاده ولغته مع الدكتور.</li>
+<li>اخترت موضوع الـ 5 دقايق وجهّزت 5 سلايد، وجرّبت أقولهم في 5 دقايق بالظبط.</li>
+<li>أقدر أجاوب «ليه؟» على كل جملة فيهم (جرّب مع <a href="b-cards.html">كروت الشفوي</a>).</li>
+<li>جهّزت جملة «إزاي أطبّق ده في المونيتورنج؟».</li>
+<li>لو هعرض تمرين: عارف حدود الداتا (الأسئلة النقدية في صفحة الداتا).</li>
+<li>كويز B فوق 80%، وكل الدروس معلّمة ✅.</li>
+</ul></div>
+<footer>الصفحة دي ملخصي لما هو مكتوب في Lecture 6 QA، مش بديل عن كلام الدكتور.</footer>
+</main>
+</body>
+</html>

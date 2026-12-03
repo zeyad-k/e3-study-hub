@@ -13,15 +13,22 @@ const Store = {
 const PAGES = [
   ['index.html', '🏠 الرئيسية'], ['lessons.html', '📚 الدروس'], ['lab.html', '🧪 المعمل'],
   ['slides.html', '🎤 تدريب العرض'], ['quiz.html', '🎯 الكويز'], ['cards.html', '🃏 أسئلة الشفوي'],
-  ['practice.html', '🧮 مسائل'], ['summary.html', '⚡ الملخص'], ['guide.html', '📖 الشرح المفصل'], ['course.html', '🗺️ حكاية المادة']
+  ['practice.html', '🧮 مسائل'], ['summary.html', '⚡ الملخص'], ['guide.html', '📖 الشرح المفصل'], ['course.html', '🗺️ حكاية المادة'],
+  ['b-index.html', '🅱️ الجزء B (الشفوي)']
+];
+const PAGES_B = [
+  ['b-index.html', '🅱️ الرئيسية B'], ['b-exam.html', '🎓 الامتحان'], ['b-lessons.html', '📚 دروس B'], ['b-lab.html', '🧪 معمل B'],
+  ['b-data.html', '📊 داتا التمرين'], ['b-quiz.html', '🎯 كويز B'], ['b-cards.html', '🃏 أسئلة B'], ['b-summary.html', '⚡ ملخص B'],
+  ['index.html', '← الجزء A']
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('nav.top');
   if (!nav) return;
   const here = location.pathname.split('/').pop() || 'index.html';
+  const list = here.startsWith('b-') ? PAGES_B : PAGES;
   nav.innerHTML = '<div class="in">' +
-    PAGES.map(p => `<a href="${p[0]}" class="${p[0] === here ? 'on' : ''}">${p[1]}</a>`).join('') +
+    list.map(p => `<a href="${p[0]}" class="${p[0] === here ? 'on' : ''}">${p[1]}</a>`).join('') +
     '<button class="btn small" id="themeBtn" title="تبديل الألوان">🌓</button></div>';
   document.getElementById('themeBtn').onclick = () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

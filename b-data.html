@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>داتا التمرين – معمل B</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/b-data.js"></script>
+<style>td.num,th.num{text-align:center;font-family:"JetBrains Mono",monospace;direction:ltr}</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">📊</span><h1>داتا <span class="mark">التمرين</span> (10 دقايق)</h1><p>الدكتور بيقول: اختار تمرين من عندك بشرط يكون <b>متماسك مع الجزء B</b>. فولدر <i>Additional</i> فيه داتاسيتين جاهزتين. هنا بنحللهم ونقولك تقول إيه وتتسأل عن إيه.</p></div>
+
+<div class="card yellow"><h3>🧭 قواعد الدكتور (Lecture 6)</h3>
+<ul>
+<li>اختيار التمرين <b>حر تماماً</b> طالما متماسك مع الجزء B. أحسن الحالات هتتستخدم كأمثلة للدفعات الجاية.</li>
+<li><b>«To show something you do not understand is just stupid»</b> والحاجة اللي مش في المنهج ومش فاهمها «double stupid». يعني: ما تعرضش إلا اللي تقدر تجاوب عليه «ليه؟».</li>
+<li>اسأل نفسك: <b>هل الداتا فيها معلومة كفاية للإجابة عن سؤالي؟</b></li>
+<li>متوقع <b>تقييم نقدي</b> للداتا والموديلات (مثال: PCA على داتا عشوائية ما بيدّيش حاجة).</li>
+<li>الأمثلة اللي ذكرها: DR (مشكلة + حل، تأثير setups مختلفة، حساسات دقيقة ضد رخيصة + DR)، PCA (قاعدة بيانات تهمك)، Regression (training/test/selection وتأثير الـ hyperparameters).</li></ul></div>
+
+<h2>🔥 الداتاسيت 1: CCGT (محطة دورة مركّبة)</h2>
+<div class="card pink">
+<p><b>إيه هي؟</b> 9568 نقطة (متوسط ساعة) من محطة combined cycle بتشتغل <b>بحمل كامل</b>، 2006–2011. المدخلات: حرارة الجو <b>AT</b>، vacuum العادم <b>V</b> (بتأثر على التوربينة البخارية)، ضغط الجو <b>AP</b>، الرطوبة <b>RH</b>. المخرج: القدرة الكهربائية الصافية <b>PE</b> [MW]. (ورقة: Tüfekci 2014.)</p>
+<div class="scroll"><table id="ccStat"></table></div>
+<h3>مصفوفة الارتباط</h3>
+<div class="scroll"><table id="ccCorr"></table></div>
+<div class="tip"><b>قراءة:</b> PE مرتبط بقوة سالب مع AT (−0.95) وV (−0.87). AT وV مرتبطين ببعض جداً (0.84) ⇒ <b>multicollinearity</b> ⇒ ده سبب إن PCA/PCR يشتغل كويس هنا، وإن معاملات الانحدار الخطي بتبقى حساسة. AP وRH تأثيرهم أضعف.</div>
+
+<h3>نتايج انحدار (حسبتها بنفسي، 5×2 CV)</h3>
+<p>الـ Readme بيقول إن الداتا متوفرة <b>مخلوطة 5 مرات</b> عشان تعمل <b>5×2-fold CV</b> (10 قياسات للاختبار الإحصائي). أنا اتأكدت إن الـ 5 sheets <b>نفس الـ 9568 صف</b> بترتيب مختلف، مش داتا جديدة.</p>
+<div class="scroll"><table id="ccCv"></table></div>
+<div class="tip" id="ccCvMsg"></div>
+
+<h3>إزاي تربطه بالمونيتورنج؟</h3>
+<p>الموديل بيقول «القدرة المتوقعة عند ظروف الجو دي». <b>Residual = PE المقاسة − PE المتوقعة</b>؛ لو بقت سالبة باستمرار ⇒ تدهور (fouling، تآكل…). ده بالظبط مبدأ الـ <b>baseline + residual + threshold</b> (B1/B4) والـ data-driven model زي مثال الـ ACC في B5.</p>
+<div class="warn"><b>أسئلة نقدية لازم تجاوبها:</b>
+<ul><li>الداتا <b>بحمل كامل فقط</b>: الموديل صالح <b>هناك بس</b> (extrapolation لو الحمل اتغيّر).</li>
+<li>الـ 5 sheets مش 5 أضعاف الداتا؛ لو خلطتهم في التدريب والاختبار هيحصل <b>data leakage</b>.</li>
+<li>متوسط ساعة وترتيب زمني مفقود ⇒ مش ينفع نتكلم عن تدهور مع الوقت.</li>
+<li>مفيش متغير لحالة الماكينة (fouling…)، فالموديل بيقدّر «الأداء المتوقع الطبيعي» بس.</li>
+<li>RMSE ≈ 4.3–4.6 MW من مدى ≈ <span id="ccRange"></span> MW (≈ 1%): كويس، لكن هل ده كفاية لكشف تدهور 1%؟</li></ul></div>
+</div>
+
+<h2>✈️ الداتاسيت 2: NASA C-MAPSS (محركات Turbofan)</h2>
+<div class="card teal">
+<p><b>إيه هي؟</b> محاكاة تدهور محركات طيارة (أسطول). 4 داتاسيتس:</p><div class="scroll"><table style="margin:6px 0"><tr><th>الاسم</th><th>train</th><th>test</th><th>ظروف تشغيل</th><th>أعطال</th></tr><tr><td>FD001</td><td class="num">100</td><td class="num">100</td><td class="num">1</td><td>HPC</td></tr><tr><td>FD002</td><td class="num">260</td><td class="num">259</td><td class="num">6</td><td>HPC</td></tr><tr><td>FD003</td><td class="num">100</td><td class="num">100</td><td class="num">1</td><td>HPC + Fan</td></tr><tr><td>FD004</td><td class="num">248</td><td class="num">249</td><td class="num">6</td><td>HPC + Fan</td></tr></table></div>
+<p>كل ملف: 26 عمود (unit، cycle، 3 settings، 21 sensor) والـ test بيقف قبل الفشل ومعاه ملف RUL الحقيقي. الداتا فيها ضوضاء، وكل محرك بيبدأ بتآكل ابتدائي مختلف (طبيعي، مش عطل).</p>
+
+<h3>اللي في ملفات MATLAB (وإيه الغرض)</h3>
+<div class="scroll"><table>
+<tr><th>الملف</th><th>بيعمل إيه</th></tr>
+<tr><td><code>importFDdata.m</code></td><td>يقرا ملف txt</td></tr>
+<tr><td><code>dataCleaning.m</code></td><td>يسمّي الأعمدة، يختار 14 sensor، يحسب time-to-failure، ويعمل 4 labels (urgent/short/medium/long)</td></tr>
+<tr><td><code>Demo0_PreProcessing_.m</code></td><td>تحميل + تنضيف + رسم + zscore + PCA، ويحفظ <code>Preprocessed_FD001.mat</code></td></tr>
+<tr><td><code>Method1_HotellingsT2_.m</code></td><td>Mahalanobis + chi2inv على أول PCين (فئة long = طبيعي)</td></tr>
+<tr><td><code>Method2_GaussianMixture_.m</code></td><td>fitgmdist (k من 1 لـ 4 باختيار AIC) + threshold بالكثافة</td></tr>
+<tr><td><code>Method3_OneClassSVM_.m</code></td><td>fitcsvm بـ rbf و OutlierFraction (5% / 1% / 0.1%)</td></tr>
+<tr><td><code>plotContourmatrix.m</code></td><td>رسم المناطق الملونة للـ thresholds</td></tr>
+</table></div>
+
+<h3>نتيجة من الداتا (حسبتها: train FD001)</h3>
+<div class="stats" id="cmStats"></div>
+<div class="scroll"><table id="cmRates"></table></div>
+<div class="warn"><b>أسئلة نقدية:</b>
+<ul>
+<li><code>dataCleaning.m</code> فيه <code>NumOfUnits = 100</code> ثابتة وحساسات متحددة لـ FD001. لو عايز FD002 (260 محرك) أو FD004 لازم تعدّل الاتنين (حساسات ثابتة مختلفة).</li>
+<li>FD002/FD004 فيها <b>6 ظروف تشغيل</b> ⇒ البيانات الطبيعية <b>multimodal</b> ⇒ Hotelling غلط، لازم تطبّع لكل ظرف أو تستخدم GMM.</li>
+<li>تعريف «الطبيعي» = فئة long اتحدد من الـ RUL (labels) ⇒ <b>semi-supervised</b>.</li>
+<li>الـ test: بنستخدم <b>آخر سجل بس</b> لكل محرك، وبنطبّق μ وσ بتوع الـ train.</li>
+<li>ده كشف حالة مش <b>RUL</b> (هدف المسابقة الأصلي).</li></ul></div>
+</div>
+
+<h2>🧑‍🏫 3 وصفات تمرين جاهزة</h2>
+<div class="card violet">
+<details open><summary>1) تمرين DR (الأضمن لأنه من نص المنهج)</summary>
+<ol><li>اختار شبكة تيارات (زي معمل B رقم 1، أو محطة بخار صغيرة).</li><li>حدّد قياسات وσ (من CI/1.96).</li><li>طبّق Lagrange، احسب γ وقارنه بـ χ².</li><li><b>الرقم اللي يبيّن الفكرة:</b> قارن σ قبل/بعد DR، وقارن <b>setup بحساسات دقيقة</b> ضد <b>حساسات أرخص + DR</b>.</li><li>جرّب خطأ جسيم ووضّح الـ smearing.</li></ol>
+<div class="say">With a cheaper flow meter and data reconciliation, the uncertainty of the reconciled flow is close to that of the expensive meter, because the balances add redundant information.</div>
+<p><b>هيتسألوك:</b> ليه Σ⁻¹؟ ليه درجات الحرية = rank؟ إيه لو مفيش redundancy؟ ليه الـ σ بعد DR أقل؟ الافتراضات (steady state، أخطاء طبيعية)؟</p></details>
+
+<details><summary>2) تمرين PCA</summary>
+<ol><li>CCGT: 4 متغيرات ⇒ PC1 = 61%، PC1+PC2 = 84%. فسّر loadings: PC1 = حرارة/vacuum.</li><li>أو C-MAPSS: 14 متغير ⇒ PC1+PC2 = 79%، PC1 = health index.</li><li>اعمل standardize ووضّح <b>ليه</b>.</li><li>اربطه بالمونيتورنج: Hotelling/χ²، أو SPE لكشف حساس drift.</li></ol>
+<div class="say">The first two components explain seventy-nine percent of the variance, and the first one grows as the engine approaches failure, so it behaves like a health index.</div>
+<p><b>هيتسألوك:</b> ليه standardize؟ إزاي اخترت k؟ إيه معنى loading؟ إيه اللي يحصل لو المتغيرات مش مرتبطة؟ مين فايدة PCA ضد الاحتفاظ بكل المتغيرات؟</p></details>
+
+<details><summary>3) تمرين Regression / Model selection</summary>
+<ol><li>CCGT: قسّم train/test (أو 5×2 CV). موديلات: خطي، تربيعي، (اختياري) شبكة عصبية.</li><li>قارن RMSE وR² وadjusted R² على الاختبار.</li><li>جرّب <b>hyperparameters</b> (درجة، regularization، عدد خلايا) وارسم train ضد test.</li><li>حلّل residuals واكتب إيه حدود الموديل.</li></ol>
+<div class="say">The quadratic model reduces the test RMSE only slightly compared with the linear one, so the simpler model is preferable unless that gain matters for monitoring.</div>
+<p><b>هيتسألوك:</b> ليه R² مش كفاية؟ ليه نستخدم test set مرة واحدة؟ إيه الـ overfitting في تمرينك؟ لو الداتا برّه نطاق التدريب؟</p></details>
+</div>
+
+<footer>الأرقام هنا محسوبة من ملفات الداتا اللي إنت ضفتها (Python/numpy) وبتطابق جداول سلايدات الدكتور (مثلاً loadings وتباين PC1+PC2 = 79%). الداتا الخام نفسها مش على الموقع.</footer>
+</main>
+<script>
+const c = BDATA.ccgt, nm = ['AT', 'V', 'AP', 'RH', 'PE'];
+const $ = id => document.getElementById(id);
+$('ccStat').innerHTML = '<tr><th></th>' + nm.map(n => `<th class="num">${n}</th>`).join('') + '</tr>' + [['متوسط', c.mean], ['σ', c.std], ['أقل', c.min], ['أعلى', c.max]].map(([t, a]) => `<tr><th>${t}</th>` + a.map(v => `<td class="num">${v}</td>`).join('') + '</tr>').join('');
+$('ccCorr').innerHTML = '<tr><th></th>' + nm.map(n => `<th class="num">${n}</th>`).join('') + '</tr>' + c.corr.map((r, i) => `<tr><th>${nm[i]}</th>` + r.map(v => `<td class="num" style="background:rgba(${v < 0 ? '239,75,92' : '46,196,182'},${Math.abs(v) * .5})">${v.toFixed(2)}</td>`).join('') + '</tr>').join('');
+$('ccRange').textContent = c.min[4] + '–' + c.max[4];
+const rows = [['AT', 'AT'], ['AT + V', 'AT+V'], ['AT + V + AP', 'AT+V+AP'], ['الأربعة', 'all4']];
+let h = '<tr><th>المتغيرات</th><th class="num">خطي RMSE</th><th class="num">خطي R²</th><th class="num">تربيعي RMSE</th><th class="num">تربيعي R²</th></tr>';
+rows.forEach(([t, k]) => { const a = c.cv[k + '_lin'], b = c.cv[k + '_quad']; h += `<tr><td>${t}</td><td class="num">${a[0][0].toFixed(2)} ± ${a[1][0].toFixed(2)}</td><td class="num">${a[0][1].toFixed(3)}</td><td class="num">${b[0][0].toFixed(2)} ± ${b[1][0].toFixed(2)}</td><td class="num">${b[0][1].toFixed(3)}</td></tr>`; });
+$('ccCv').innerHTML = h;
+$('ccCvMsg').innerHTML = `<b>قراءة:</b> AT لوحدها بتشرح ${(c.cv.AT_lin[0][1] * 100).toFixed(0)}% من التباين (RMSE ${c.cv.AT_lin[0][0].toFixed(1)}). زيادة V وAP وRH بتحسّن لـ ${c.cv['all4_lin'][0][0].toFixed(1)}، والتربيعي بيكسب ${(c.cv['all4_lin'][0][0] - c.cv['all4_quad'][0][0]).toFixed(1)} MW بس إضافية. المتغيرات اتعمل لها standardize بإحصاءات الـ train fold. القيم ± = الانحراف بين الـ 10 folds.`;
+const m = BDATA.cm;
+$('cmStats').innerHTML = `<div class="stat"><b>${(m.expl[0] * 100).toFixed(1)}%</b><span>PC1</span></div><div class="stat"><b>${(m.expl[1] * 100).toFixed(1)}%</b><span>PC2</span></div><div class="stat"><b>${((m.expl[0] + m.expl[1]) * 100).toFixed(1)}%</b><span>PC1+PC2</span></div><div class="stat"><b>${m.counts.reduce((a, b) => a + b, 0)}</b><span>سجل train</span></div>`;
+const lab = ['urgent', 'short', 'medium', 'long'];
+$('cmRates').innerHTML = '<tr><th>مستوى outlier</th>' + lab.map((l, i) => `<th class="num">${l} (${m.counts[i]})</th>`).join('') + '</tr>' + Object.keys(m.rates).map(p => `<tr><td>${p * 100}% (χ² = ${(-2 * Math.log(p)).toFixed(2)})</td>` + m.rates[p].map(v => `<td class="num">${(v * 100).toFixed(1)}%</td>`).join('') + '</tr>').join('');
+</script>
+</body>
+</html>

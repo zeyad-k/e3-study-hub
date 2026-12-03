@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>معمل B التفاعلي – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/b-data.js"></script>
+<style>
+  .ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:10px 0}
+  .ctl label{font-weight:700;font-size:15px;display:block}
+  .ctl output{font-family:"JetBrains Mono",monospace;direction:ltr;display:inline-block;margin-inline-start:6px;color:var(--violet)}
+  input[type=number]{font:600 16px "JetBrains Mono",monospace;width:84px;color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:10px;padding:2px 6px;direction:ltr}
+  td.num,th.num{text-align:center;font-family:"JetBrains Mono",monospace;direction:ltr}
+  .ok{color:#14803f;font-weight:800}.bad{color:var(--red);font-weight:800}
+  .legend span{display:inline-block;margin-inline-end:12px;font-size:14px;direction:ltr}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #1d1a2f;margin-inline-end:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🧪</span><h1>معمل <span class="mark">B</span> التفاعلي</h1><p>5 تجارب صغيرة بتخلّي النظرية تتشاف: DR، PCA، Overfitting، Hotelling على داتا NASA، وعتبة التصنيف.</p></div>
+<div class="row" id="jump" style="justify-content:center"></div>
+
+<!-- ============ LAB 1: DR ============ -->
+<h2 id="l1">⚖️ 1) Data Reconciliation بإيدك</h2>
+<div class="card teal">
+<p>شبكة 5 تيارات (مفرّقين): <code>x1 = x2 + x3</code> و <code>x3 = x4 + x5</code>. القيم الحقيقية (في المحاكاة): <b>100, 60, 40, 25, 15</b>. عدّل القياسات والـ σ، وضيف <b>خطأ جسيم</b> في تيار، وشوف إيه اللي بيحصل.</p>
+<div class="scroll"><table id="drIn"></table></div>
+<div class="ctl">
+  <div><label>تيار فيه خطأ جسيم <select id="geIdx"></select></label></div>
+  <div><label>حجم الخطأ الجسيم <output id="geV">0</output></label><input type="range" id="ge" min="-25" max="25" step="1" value="0"></div>
+</div>
+<div class="row"><button class="btn teal" id="drNew">🎲 قياسات عشوائية جديدة (بحسب σ)</button><button class="btn yellow" id="drMC">📈 جرّب 3000 مرة</button></div>
+<div class="scroll"><table id="drOut"></table></div>
+<div class="stats" id="drStats"></div>
+<div class="tip" id="drMsg"></div>
+<div class="warn" id="drMCmsg" hidden></div>
+</div>
+
+<!-- ============ LAB 2: PCA ============ -->
+<h2 id="l2">🔬 2) PCA على بيانات من متغيرين</h2>
+<div class="card yellow">
+<p>بيانات (x1, x2) مرتبطة بدرجة ρ. المحاور الحمرا هي PC1/PC2 (طولها = 2σ). جرّب: <b>ρ = 0</b> (مفيش ارتباط ⇒ PCA ملوش لازمة)، و<b>غيّر scale المتغير 2</b> مع/من غير standardize.</p>
+<div class="ctl">
+  <div><label>الارتباط ρ <output id="rhoV"></output></label><input type="range" id="rho" min="-0.99" max="0.99" step="0.01" value="0.85"></div>
+  <div><label>scale المتغير 2 (×) <output id="sclV"></output></label><input type="range" id="scl" min="1" max="20" step="1" value="1"></div>
+  <div><label><input type="checkbox" id="std"> Standardize (z-score)</label></div>
+</div>
+<canvas id="pcaC" width="560" height="360"></canvas>
+<div class="stats" id="pcaStats"></div>
+<div class="tip" id="pcaMsg"></div>
+<details><summary>📊 PCA حقيقي: داتا CCGT (أربع متغيرات)</summary>
+<div id="ccgtPca"></div></details>
+</div>
+
+<!-- ============ LAB 3: OVERFIT ============ -->
+<h2 id="l3">📉 3) Overfitting: درجة متعددة الحدود ضد عدد العينات</h2>
+<div class="card pink">
+<p>الدالة الحقيقية منحنى ناعم + ضوضاء. بنفحص متعددة حدود بدرجة d. شوف <b>RMSE التدريب</b> (بينزل دايماً) و<b>RMSE الاختبار</b> (بيرجع يطلع).</p>
+<div class="ctl">
+  <div><label>درجة الموديل d <output id="dV"></output></label><input type="range" id="deg" min="1" max="12" step="1" value="3"></div>
+  <div><label>عدد عينات التدريب n <output id="nV"></output></label><input type="range" id="ntr" min="8" max="80" step="1" value="15"></div>
+  <div><label>الضوضاء σ <output id="sV"></output></label><input type="range" id="sig" min="0.05" max="0.6" step="0.05" value="0.25"></div>
+</div>
+<button class="btn pink" id="ofNew">🎲 عينة جديدة</button>
+<div class="grid" style="margin-top:12px">
+  <div><canvas id="ofC" width="460" height="320"></canvas></div>
+  <div><canvas id="ofE" width="460" height="320"></canvas></div>
+</div>
+<div class="stats" id="ofStats"></div>
+<div class="tip" id="ofMsg"></div>
+</div>
+
+<!-- ============ LAB 4: HOTELLING ============ -->
+<h2 id="l4">✈️ 4) Hotelling / Mahalanobis على داتا C-MAPSS</h2>
+<div class="card violet">
+<p>النقط = <b>scores أول PCين</b> لعينة (600 نقطة) من محركات FD001 (محسوبة من داتا NASA). الـ <b>ellipse</b> هي حدود Hotelling المبنية على فئة <b>long</b> (الطبيعي) بـ <b>χ² بدرجتين حرية</b>. غيّر مستوى الـ outlier وشوف مين بيطلع برّه.</p>
+<div class="row" id="hotBtns"></div>
+<canvas id="hotC" width="640" height="400"></canvas>
+<div class="legend" id="hotLeg"></div>
+<div class="scroll"><table id="hotTab"></table></div>
+<div class="tip" id="hotMsg"></div>
+</div>
+
+<!-- ============ LAB 5: ROC ============ -->
+<h2 id="l5">🎚️ 5) عتبة التصنيف: Confusion matrix وROC</h2>
+<div class="card green">
+<p>ماكينة سليمة (<b>N(0,1)</b>) وماكينة بعطل (<b>N(d,1)</b>) على إشارة واحدة. اختار threshold وشوف المقاييس. غيّر <b>تكلفة الـ FN</b> وشوف إزاي أحسن threshold بيتحرك.</p>
+<div class="ctl">
+  <div><label>بُعد الفئتين d <output id="dsV"></output></label><input type="range" id="dsep" min="0.5" max="4" step="0.1" value="2"></div>
+  <div><label>نسبة الماكينات المعطوبة <output id="prV"></output></label><input type="range" id="prev" min="0.01" max="0.5" step="0.01" value="0.1"></div>
+  <div><label>Threshold T <output id="thV"></output></label><input type="range" id="thr" min="-1" max="5" step="0.05" value="1"></div>
+  <div><label>تكلفة FN ÷ تكلفة FP <output id="cfV"></output></label><input type="range" id="cost" min="1" max="100" step="1" value="10"></div>
+</div>
+<div class="grid"><div><canvas id="rocD" width="460" height="320"></canvas></div><div><canvas id="rocC" width="460" height="320"></canvas></div></div>
+<div class="scroll"><table id="cm"></table></div>
+<div class="stats" id="cmStats"></div>
+<div class="tip" id="cmMsg"></div>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => (Math.abs(v) < 5e-13 ? 0 : v).toFixed(d);
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+[['l1', '⚖️ DR'], ['l2', '🔬 PCA'], ['l3', '📉 Overfitting'], ['l4', '✈️ Hotelling'], ['l5', '🎚️ ROC']].forEach(([id, t]) => { const a = document.createElement('a'); a.className = 'btn small'; a.href = '#' + id; a.textContent = t; $('jump').appendChild(a); });
+function C2d(id) { return $(id).getContext('2d'); }
+const INK = '#1d1a2f';
+
+/* ───────────── generic small linear algebra ───────────── */
+function solve(A, B) { // Gauss-Jordan, A n×n, B n×m
+  const n = A.length, M = A.map((r, i) => r.concat(B[i]));
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    const d = M[c][c]; for (let k = c; k < M[c].length; k++) M[c][k] /= d;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let k = c; k < M[r].length; k++) M[r][k] -= f * M[c][k]; }
+  }
+  return M.map(r => r.slice(n));
+}
+
+/* ═════════════ LAB 1: DR ═════════════ */
+const F = [[1, -1, -1, 0, 0], [0, 0, 1, -1, -1]];
+const TRUE = [100, 60, 40, 25, 15];
+let y0 = [101.2, 59.1, 41.5, 24.2, 16.4], sg = [2, 1.5, 1, 0.8, 0.6];
+const NAMES = ['x1', 'x2', 'x3', 'x4', 'x5'];
+(function initDR() {
+  let h = '<tr><th></th>' + NAMES.map(n => `<th class="num">${n}</th>`).join('') + '</tr><tr><th>القياس y</th>' + y0.map((v, i) => `<td><input type="number" step="0.1" id="y${i}" value="${v}"></td>`).join('') + '</tr><tr><th>الـ σ</th>' + sg.map((v, i) => `<td><input type="number" step="0.1" min="0.1" id="s${i}" value="${v}"></td>`).join('') + '</tr>';
+  $('drIn').innerHTML = h;
+  NAMES.forEach((n, i) => { const o = document.createElement('option'); o.value = i; o.textContent = n; $('geIdx').appendChild(o); });
+  document.querySelectorAll('#drIn input,#ge,#geIdx').forEach(e => e.oninput = drRun);
+  $('drNew').onclick = () => { const r = rng((Math.random() * 1e9) | 0); TRUE.forEach((t, i) => { $('y' + i).value = (t + gauss(r) * +$('s' + i).value).toFixed(1); }); drRun(); };
+  $('drMC').onclick = drMC;
+  drRun();
+})();
+function reconcile(y, s) {
+  const S = s.map(v => v * v);
+  const r = F.map(row => row.reduce((a, c, j) => a + c * y[j], 0));
+  const SFt = F[0].map((_, j) => F.map(row => row[j] * S[j]));       // Σ Fᵀ  (5×2)
+  const V = F.map((row, a) => F.map((_, b) => row.reduce((acc, c, j) => acc + c * S[j] * F[b][j], 0)));
+  const lam = solve(V, r.map(v => [v])).map(x => x[0]);
+  const adj = SFt.map(row => row.reduce((a, c, k) => a + c * lam[k], 0));
+  const xh = y.map((v, j) => v - adj[j]);
+  const Vinv = solve(V, [[1, 0], [0, 1]]);
+  const gamma = r.reduce((a, v, i) => a + v * lam[i], 0);
+  const red = SFt.map((row, j) => { let q = 0; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) q += row[a] * Vinv[a][b] * row[b]; return q; }); // variance of adjustment
+  return { r, V, gamma, xh, adj, vAdj: red, sBar: S.map((v, j) => v - red[j]) };
+}
+function drRun() {
+  $('drMCmsg').hidden = true;
+  $('geV').textContent = $('ge').value;
+  const y = [0, 1, 2, 3, 4].map(i => +$('y' + i).value), s = [0, 1, 2, 3, 4].map(i => Math.max(+$('s' + i).value, 0.01));
+  const gi = +$('geIdx').value, gv = +$('ge').value; y[gi] += gv;
+  const R = reconcile(y, s);
+  let h = '<tr><th></th>' + NAMES.map(n => `<th class="num">${n}</th>`).join('') + '</tr>';
+  h += '<tr><th>y (مع الخطأ)</th>' + y.map(v => `<td class="num">${fmt(v, 1)}</td>`).join('') + '</tr>';
+  h += '<tr><th>x̂ (بعد DR)</th>' + R.xh.map(v => `<td class="num"><b>${fmt(v, 2)}</b></td>`).join('') + '</tr>';
+  h += '<tr><th>التعديل y − x̂</th>' + R.adj.map(v => `<td class="num">${fmt(v, 2)}</td>`).join('') + '</tr>';
+  h += '<tr><th>|تعديل| ÷ σ_تعديل</th>' + R.adj.map((v, j) => { const z = Math.abs(v) / Math.sqrt(Math.max(R.vAdj[j], 1e-12)); return `<td class="num ${z > 1.96 ? 'bad' : ''}">${fmt(z, 2)}</td>`; }).join('') + '</tr>';
+  h += '<tr><th>σ قبل</th>' + s.map(v => `<td class="num">${fmt(v, 2)}</td>`).join('') + '</tr>';
+  h += '<tr><th>σ بعد</th>' + R.sBar.map(v => `<td class="num ok">${fmt(Math.sqrt(Math.max(v, 0)), 2)}</td>`).join('') + '</tr>';
+  $('drOut').innerHTML = h;
+  const th = 5.991, pass = R.gamma <= th;
+  $('drStats').innerHTML = `<div class="stat"><b>${fmt(R.r[0], 2)} , ${fmt(R.r[1], 2)}</b><span>residuals r = F·y</span></div><div class="stat"><b>${fmt(R.gamma, 2)}</b><span>γ = rᵀV⁻¹r</span></div><div class="stat"><b>5.99</b><span>χ² (2 dof, 95%)</span></div><div class="stat"><b class="${pass ? 'ok' : 'bad'}">${pass ? 'نجح ✔' : 'فشل ✘'}</b><span>الاختبار العام</span></div>`;
+  $('drMsg').innerHTML = gv === 0 ? 'من غير خطأ جسيم: γ غالباً أقل من 5.99، والـ σ بعد DR <b>أصغر</b> من قبل لكل التيارات (حتى x2, x4, x5 اللي بيتوفر لها بديل من القيود).'
+    : pass ? 'الخطأ الجسيم صغير بالنسبة للـ σ، فالاختبار <b>ما كشفوش</b> (عدم اكتشاف). كبّر الخطأ.'
+    : `الاختبار فشل ⇒ فيه خطأ جسيم. بس لاحظ <b>الـ smearing</b>: الخطأ كان في ${NAMES[gi]} لكن التعديلات اتوزعت على تيارات تانية، فمش سهل تعرف مين الغلطان من الأرقام لوحدها.`;
+}
+function drMC() {
+  const gi = +$('geIdx').value, gv = +$('ge').value, s = [0, 1, 2, 3, 4].map(i => Math.max(+$('s' + i).value, 0.01)), r = rng(42);
+  const N = 3000; let eRaw = [0, 0, 0, 0, 0], eRec = [0, 0, 0, 0, 0], fail = 0;
+  for (let k = 0; k < N; k++) {
+    const y = TRUE.map((t, i) => t + gauss(r) * s[i] + (i === gi ? gv : 0)), R = reconcile(y, s);
+    if (R.gamma > 5.991) fail++;
+    y.forEach((v, i) => { eRaw[i] += (v - TRUE[i]) ** 2; eRec[i] += (R.xh[i] - TRUE[i]) ** 2; });
+  }
+  const a = eRaw.map(v => Math.sqrt(v / N)), b = eRec.map(v => Math.sqrt(v / N));
+  $('drMCmsg').hidden = false;
+  $('drMCmsg').innerHTML = `<b>3000 محاكاة</b> (القيم الحقيقية معروفة): الاختبار فشل في <b>${(fail / N * 100).toFixed(1)}%</b> من المرات (المفروض ≈ 5% لو مفيش خطأ جسيم).<br>RMSE عن الحقيقة — قبل: <span class="ltr">${a.map(v => fmt(v, 2)).join(' , ')}</span> — بعد DR: <span class="ltr">${b.map(v => fmt(v, 2)).join(' , ')}</span>.<br>` + (gv === 0 ? 'DR قلّل الخطأ لكل التيارات.' : 'مع الخطأ الجسيم، DR بيوزّعه (smearing) فبعض التيارات السليمة بتبقى أسوأ من قبل.');
+}
+
+/* ═════════════ LAB 2: PCA ═════════════ */
+const pcaBase = (() => { const r = rng(7), n = 220, a = [], b = []; for (let i = 0; i < n; i++) { a.push(gauss(r)); b.push(gauss(r)); } return { a, b }; })();
+function pcaDraw() {
+  const rho = +$('rho').value, scl = +$('scl').value, std = $('std').checked;
+  $('rhoV').textContent = rho.toFixed(2); $('sclV').textContent = '×' + scl;
+  let P = pcaBase.a.map((a, i) => [a, (rho * a + Math.sqrt(1 - rho * rho) * pcaBase.b[i]) * scl]);
+  const mu = [0, 1].map(k => P.reduce((s, p) => s + p[k], 0) / P.length);
+  P = P.map(p => [p[0] - mu[0], p[1] - mu[1]]);
+  let sd = [1, 1];
+  if (std) { sd = [0, 1].map(k => Math.sqrt(P.reduce((s, p) => s + p[k] * p[k], 0) / (P.length - 1))); P = P.map(p => [p[0] / sd[0], p[1] / sd[1]]); }
+  const n = P.length - 1, cxx = P.reduce((s, p) => s + p[0] * p[0], 0) / n, cyy = P.reduce((s, p) => s + p[1] * p[1], 0) / n, cxy = P.reduce((s, p) => s + p[0] * p[1], 0) / n;
+  const tr = cxx + cyy, det = cxx * cyy - cxy * cxy, disc = Math.sqrt(Math.max(tr * tr / 4 - det, 0));
+  const l1 = tr / 2 + disc, l2 = tr / 2 - disc;
+  let v1 = Math.abs(cxy) > 1e-9 ? [l1 - cyy, cxy] : (cxx >= cyy ? [1, 0] : [0, 1]); const nm = Math.hypot(v1[0], v1[1]); v1 = [v1[0] / nm, v1[1] / nm];
+  const v2 = [-v1[1], v1[0]];
+  const cv = $('pcaC'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const R = Math.max(...P.map(p => Math.max(Math.abs(p[0]), Math.abs(p[1])))) * 1.1 || 1, sc = Math.min(W, H) / 2 / R;
+  const X = x => W / 2 + x * sc, Y = y => H / 2 - y * sc;
+  g.strokeStyle = '#ddd'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke();
+  g.fillStyle = 'rgba(123,92,255,.65)'; P.forEach(p => { g.beginPath(); g.arc(X(p[0]), Y(p[1]), 3, 0, 7); g.fill(); });
+  [[v1, l1, '#ef4b5c', 'PC1'], [v2, l2, '#ff8c42', 'PC2']].forEach(([v, l, c, t]) => {
+    const L = 2 * Math.sqrt(Math.max(l, 0)); g.strokeStyle = c; g.lineWidth = 4; g.beginPath(); g.moveTo(X(-v[0] * L), Y(-v[1] * L)); g.lineTo(X(v[0] * L), Y(v[1] * L)); g.stroke();
+    g.fillStyle = c; g.font = 'bold 15px sans-serif'; g.fillText(t, X(v[0] * L) + 6, Y(v[1] * L) - 6);
+  });
+  g.fillStyle = INK; g.font = '13px sans-serif'; g.fillText(std ? 'standardized' : 'raw (centered)', 8, 16);
+  const ex = l1 / (l1 + l2), ang = Math.atan2(v1[1], v1[0]) * 180 / Math.PI;
+  $('pcaStats').innerHTML = `<div class="stat"><b>${fmt(l1, 2)}</b><span>λ1</span></div><div class="stat"><b>${fmt(l2, 2)}</b><span>λ2</span></div><div class="stat"><b>${fmt(ex * 100, 1)}%</b><span>تباين PC1</span></div><div class="stat"><b>${fmt(((ang % 180) + 180) % 180, 0)}°</b><span>اتجاه PC1</span></div>`;
+  $('pcaMsg').innerHTML = Math.abs(rho) < 0.15 && scl === 1 ? '<b>ρ ≈ 0:</b> المتغيرين مش مرتبطين ⇒ λ1 ≈ λ2 (≈50% لكل واحد) ⇒ مفيش اتجاه يستاهل نحتفظ بيه. ده معنى جملة الدكتور: PCA على بيانات عشوائية ملهاش معنى.'
+    : (scl > 1 && !std) ? `<b>من غير standardize:</b> المتغير 2 اتكبّر ×${scl} فـ PC1 بيتجه ناحيته تقريباً (تباين PC1 = ${fmt(ex * 100, 1)}%) رغم إن ده بس تغيير وحدات! فعّل Standardize وشوف.`
+    : `ρ = ${rho.toFixed(2)}: كل ما الارتباط يعلى، PC1 بيشيل نسبة أكبر (${fmt(ex * 100, 1)}%) فنقدر نرمي PC2 (غالباً ضوضاء).`;
+}
+['rho', 'scl', 'std'].forEach(i => $(i).oninput = pcaDraw); pcaDraw();
+(function ccgt() {
+  const c = BDATA.ccgt, nm = ['AT (حرارة الجو)', 'V (vacuum)', 'AP (ضغط)', 'RH (رطوبة)'];
+  let h = '<p>9568 ساعة تشغيل بحمل كامل. المتغيرات الأربعة (من غير PE) بعد standardize:</p><div class="scroll"><table><tr><th>PC</th><th class="num">تباين مفسَّر</th>' + nm.map(n => `<th class="num">${n}</th>`).join('') + '</tr>';
+  c.pca.expl.forEach((e, i) => { h += `<tr><td>PC${i + 1}</td><td class="num">${(e * 100).toFixed(1)}%</td>` + c.pca.load[i].map(v => `<td class="num">${v.toFixed(2)}</td>`).join('') + '</tr>'; });
+  h += `</table></div><div class="tip">PC1 (${(c.pca.expl[0] * 100).toFixed(0)}%) = مؤشر «حرارة/vacuum» لأن AT وV مرتبطين جداً (ارتباط ${c.corr[0][1]}). وأول PCين = ${((c.pca.expl[0] + c.pca.expl[1]) * 100).toFixed(0)}%. لاحظ إن AP وRH لهم تأثير أضعف لكن مش مهمل.</div>`;
+  $('ccgtPca').innerHTML = h;
+})();
+
+/* ═════════════ LAB 3: Overfit ═════════════ */
+let ofSeed = 11;
+const truth = x => Math.sin(2.4 * x) + 0.5 * x;
+function cheb(x, d) { const t = [1, x]; for (let k = 2; k <= d; k++) t[k] = 2 * x * t[k - 1] - t[k - 2]; return t.slice(0, d + 1); }
+function polyFit(xs, ys, d) {
+  const m = d + 1, A = Array.from({ length: m }, () => new Array(m).fill(0)), b = new Array(m).fill(0);
+  xs.forEach((x, i) => { const t = cheb(x, d); for (let a = 0; a < m; a++) { b[a] += t[a] * ys[i]; for (let c = 0; c < m; c++) A[a][c] += t[a] * t[c]; } });
+  for (let a = 0; a < m; a++) A[a][a] += 1e-9;
+  return solve(A, b.map(v => [v])).map(v => v[0]);
+}
+const polyEval = (w, x) => cheb(x, w.length - 1).reduce((s, t, k) => s + t * w[k], 0);
+function ofData() {
+  const n = +$('ntr').value, s = +$('sig').value, r = rng(ofSeed), xs = [], ys = [];
+  for (let i = 0; i < n; i++) { const x = -1 + 2 * r(); xs.push(x); ys.push(truth(x) + s * gauss(r)); }
+  const rt = rng(999), xt = [], yt = [];
+  for (let i = 0; i < 400; i++) { const x = -1 + 2 * rt(); xt.push(x); yt.push(truth(x) + s * gauss(rt)); }
+  return { xs, ys, xt, yt };
+}
+const rmse = (w, xs, ys) => Math.sqrt(xs.reduce((a, x, i) => a + (polyEval(w, x) - ys[i]) ** 2, 0) / xs.length);
+function ofDraw() {
+  const d = +$('deg').value, n = +$('ntr').value, s = +$('sig').value;
+  $('dV').textContent = d; $('nV').textContent = n; $('sV').textContent = s;
+  const D = ofData(), eff = Math.min(d, Math.max(n - 1, 1)), w = polyFit(D.xs, D.ys, eff);
+  const tr = rmse(w, D.xs, D.ys), te = rmse(w, D.xt, D.yt);
+  const g = C2d('ofC'), W = 460, H = 320; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const X = x => 30 + (x + 1) / 2 * (W - 45), Y = y => H / 2 - y * 70;
+  g.strokeStyle = '#ccc'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(W, Y(0)); g.stroke();
+  g.strokeStyle = '#2ec4b6'; g.lineWidth = 3; g.beginPath(); for (let i = 0; i <= 120; i++) { const x = -1 + i / 60; i ? g.lineTo(X(x), Y(truth(x))) : g.moveTo(X(x), Y(truth(x))); } g.stroke();
+  g.strokeStyle = '#ef4b5c'; g.lineWidth = 3; g.beginPath(); let first = true; for (let i = 0; i <= 200; i++) { const x = -1 + i / 100, v = Math.max(-3, Math.min(3, polyEval(w, x))); first ? g.moveTo(X(x), Y(v)) : g.lineTo(X(x), Y(v)); first = false; } g.stroke();
+  g.fillStyle = INK; D.xs.forEach((x, i) => { g.beginPath(); g.arc(X(x), Y(D.ys[i]), 3.5, 0, 7); g.fill(); });
+  g.font = 'bold 13px sans-serif'; g.fillStyle = '#2ec4b6'; g.fillText('الحقيقة', 8, 16); g.fillStyle = '#ef4b5c'; g.fillText('الموديل', 70, 16); g.fillStyle = INK; g.fillText('● التدريب', 130, 16);
+  // error vs degree
+  const e = C2d('ofE'); e.fillStyle = '#fff'; e.fillRect(0, 0, W, H);
+  const trs = [], tes = []; for (let k = 1; k <= 12; k++) { const kk = Math.min(k, Math.max(n - 1, 1)), ww = polyFit(D.xs, D.ys, kk); trs.push(rmse(ww, D.xs, D.ys)); tes.push(rmse(ww, D.xt, D.yt)); }
+  const ymax = Math.min(Math.max(...tes, 0.5), 2), PX = k => 40 + (k - 1) / 11 * (W - 60), PY = v => H - 30 - Math.min(v, ymax) / ymax * (H - 50);
+  e.strokeStyle = '#999'; e.lineWidth = 1; e.beginPath(); e.moveTo(40, 10); e.lineTo(40, H - 30); e.lineTo(W - 10, H - 30); e.stroke();
+  e.fillStyle = INK; e.font = '12px sans-serif'; for (let k = 1; k <= 12; k++) e.fillText(k, PX(k) - 3, H - 14); e.fillText('degree', W - 45, H - 3); e.fillText('RMSE', 4, 14);
+  [[trs, '#2ec4b6'], [tes, '#ef4b5c']].forEach(([arr, c]) => { e.strokeStyle = c; e.lineWidth = 3; e.beginPath(); arr.forEach((v, i) => i ? e.lineTo(PX(i + 1), PY(v)) : e.moveTo(PX(1), PY(v))); e.stroke(); });
+  e.strokeStyle = INK; e.setLineDash([5, 4]); e.beginPath(); e.moveTo(PX(d), 10); e.lineTo(PX(d), H - 30); e.stroke(); e.setLineDash([]);
+  e.fillStyle = '#2ec4b6'; e.fillText('train', 50, 24); e.fillStyle = '#ef4b5c'; e.fillText('test', 90, 24);
+  const best = tes.indexOf(Math.min(...tes)) + 1;
+  $('ofStats').innerHTML = `<div class="stat"><b>${fmt(tr, 3)}</b><span>RMSE تدريب</span></div><div class="stat"><b>${fmt(te, 3)}</b><span>RMSE اختبار</span></div><div class="stat"><b>${best}</b><span>أحسن درجة (اختبار)</span></div><div class="stat"><b>${s.toFixed(2)}</b><span>ضوضاء σ (الحد الأدنى تقريباً)</span></div>`;
+  $('ofMsg').innerHTML = d < best - 1 ? '<b>Underfitting:</b> الموديل بسيط، الخطأين عاليين (bias).' : d > best + 2 ? '<b>Overfitting:</b> خطأ التدريب نزل لكن الاختبار طلع — الموديل بيحفظ الضوضاء (variance). جرّب تزوّد n وشوف المشكلة بتخف.' : 'قريب من أحسن درجة: توازن بين bias وvariance. لاحظ إن RMSE الاختبار مش هينزل تحت σ.';
+}
+['deg', 'ntr', 'sig'].forEach(i => $(i).oninput = ofDraw); $('ofNew').onclick = () => { ofSeed = (Math.random() * 1e6) | 0; ofDraw(); }; ofDraw();
+
+/* ═════════════ LAB 4: Hotelling ═════════════ */
+const CM = BDATA.cm, LAB = ['urgent (0–50)', 'short (51–125)', 'medium (126–200)', 'long (≥201)'], COL = ['#ef4b5c', '#ff8c42', '#ffd23f', '#2ec4b6'];
+let hotP = 0.01;
+const inv2 = c => { const d = c[0][0] * c[1][1] - c[0][1] * c[1][0]; return [[c[1][1] / d, -c[0][1] / d], [-c[1][0] / d, c[0][0] / d]]; };
+const CI = inv2(CM.cov), m2 = (x, y) => { const a = x - CM.mu[0], b = y - CM.mu[1]; return a * (CI[0][0] * a + CI[0][1] * b) + b * (CI[1][0] * a + CI[1][1] * b); };
+[0.05, 0.01, 0.001].forEach(p => { const b = document.createElement('button'); b.className = 'btn small' + (p === hotP ? ' yellow' : ''); b.textContent = (p * 100) + '% outliers'; b.onclick = () => { hotP = p; [...$('hotBtns').children].forEach(x => x.classList.remove('yellow')); b.classList.add('yellow'); hotDraw(); }; $('hotBtns').appendChild(b); });
+$('hotLeg').innerHTML = LAB.map((l, i) => `<span><i style="background:${COL[i]}"></i>${l}</span>`).join('');
+function hotDraw() {
+  const th = -2 * Math.log(hotP), g = C2d('hotC'), W = 640, H = 400; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  // ellipse via Cholesky
+  const a = Math.sqrt(CM.cov[0][0]), b = CM.cov[0][1] / a, c = Math.sqrt(CM.cov[1][1] - b * b), R = Math.sqrt(th);
+  const ell = []; for (let i = 0; i <= 120; i++) { const t = i / 120 * 2 * Math.PI, u = R * Math.cos(t), v = R * Math.sin(t); ell.push([CM.mu[0] + a * u, CM.mu[1] + b * u + c * v]); }
+  const xs = CM.pts.map(p => p[0]).concat(ell.map(p => p[0])), ys = CM.pts.map(p => p[1]).concat(ell.map(p => p[1])), x0 = Math.min(...xs) - 0.5, x1 = Math.max(...xs) + 0.5, y0_ = Math.min(...ys) - 0.5, y1 = Math.max(...ys) + 0.5;
+  const X = x => 10 + (x - x0) / (x1 - x0) * (W - 20), Y = y => H - 10 - (y - y0_) / (y1 - y0_) * (H - 20);
+  g.fillStyle = 'rgba(239,75,92,.10)'; g.fillRect(0, 0, W, H);
+  g.beginPath(); ell.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])));
+  g.closePath(); g.fillStyle = 'rgba(46,196,182,.18)'; g.fill(); g.strokeStyle = '#14803f'; g.lineWidth = 3; g.stroke();
+  const cnt = [0, 0, 0, 0], tot = [0, 0, 0, 0];
+  CM.pts.forEach(p => { const out = m2(p[0], p[1]) > th; tot[p[2]]++; if (out) cnt[p[2]]++; g.fillStyle = COL[p[2]]; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(X(p[0]), Y(p[1]), out ? 4.5 : 3, 0, 7); g.fill(); if (out) g.stroke(); });
+  g.fillStyle = INK; g.font = '13px sans-serif'; g.fillText('PC1 →', W - 50, H - 14); g.fillText('PC2 ↑', 12, 18); g.fillText('threshold d² = ' + th.toFixed(2) + ' (χ², 2 dof)', 12, 36);
+  let h = '<tr><th>الفئة</th><th class="num">عدد النقط في الرسم</th><th class="num">خارج الحد (الرسم)</th><th class="num">خارج الحد (كل الداتا، 20631 نقطة)</th></tr>';
+  const key = String(hotP); LAB.forEach((l, i) => { h += `<tr><td>${l}</td><td class="num">${tot[i]}</td><td class="num">${tot[i] ? (cnt[i] / tot[i] * 100).toFixed(0) : 0}%</td><td class="num"><b>${(CM.rates[key][i] * 100).toFixed(1)}%</b></td></tr>`; });
+  $('hotTab').innerHTML = h;
+  $('hotMsg').innerHTML = `عند ${hotP * 100}% بنعتبر أي نقطة d² &gt; ${th.toFixed(2)} شاذة. <b>الـ urgent</b> (قرب الفشل) أغلبها بره، و<b>الـ long</b> (الطبيعي) تقريباً مفيش حاجة بره — طبيعي لأن الحدود اتبنت عليه. كل ما تقلّل الـ outlier% الحدود تتوسع: إنذارات كدابة أقل لكن بتكشف متأخر.`;
+}
+hotDraw();
+
+/* ═════════════ LAB 5: ROC ═════════════ */
+const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; };
+const Phi = x => 0.5 * (1 + erf(x / Math.SQRT2)), phi = x => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+function rocDraw() {
+  const d = +$('dsep').value, pi = +$('prev').value, T = +$('thr').value, k = +$('cost').value;
+  $('dsV').textContent = d.toFixed(1); $('prV').textContent = (pi * 100).toFixed(0) + '%'; $('thV').textContent = T.toFixed(2); $('cfV').textContent = '×' + k;
+  const tpr = t => 1 - Phi(t - d), fpr = t => 1 - Phi(t);
+  const cost = t => k * pi * (1 - tpr(t)) + (1 - pi) * fpr(t);
+  let bt = -1, bc = 1e9; for (let t = -1; t <= 5; t += 0.01) { const c = cost(t); if (c < bc) { bc = c; bt = t; } }
+  // distributions
+  const g = C2d('rocD'), W = 460, H = 320; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const X = x => 20 + (x + 3) / 10 * (W - 40), Y = p => H - 25 - p * (H - 50) / 0.45;
+  const area = (mu, w, col) => { g.beginPath(); g.moveTo(X(-3), Y(0)); for (let i = 0; i <= 200; i++) { const x = -3 + i / 20; g.lineTo(X(x), Y(w * phi(x - mu))); } g.lineTo(X(7), Y(0)); g.closePath(); g.fillStyle = col; g.fill(); };
+  area(0, 1 - pi, 'rgba(46,196,182,.45)'); area(d, pi, 'rgba(239,75,92,.45)');
+  g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(X(T), 10); g.lineTo(X(T), H - 25); g.stroke();
+  g.strokeStyle = '#7b5cff'; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(X(bt), 10); g.lineTo(X(bt), H - 25); g.stroke(); g.setLineDash([]);
+  g.font = '12px sans-serif'; g.fillStyle = '#14803f'; g.fillText('سليم', 24, 16); g.fillStyle = '#ef4b5c'; g.fillText('معطوب', 70, 16); g.fillStyle = INK; g.fillText('T', X(T) + 4, 26); g.fillStyle = '#7b5cff'; g.fillText('T* الأمثل', X(bt) + 4, 40);
+  g.strokeStyle = '#999'; g.lineWidth = 1; g.beginPath(); g.moveTo(10, H - 25); g.lineTo(W - 10, H - 25); g.stroke();
+  // ROC
+  const r = C2d('rocC'); r.fillStyle = '#fff'; r.fillRect(0, 0, W, H);
+  const RX = f => 35 + f * (W - 55), RY = t => H - 30 - t * (H - 50);
+  r.strokeStyle = '#bbb'; r.lineWidth = 1; r.beginPath(); r.moveTo(RX(0), RY(0)); r.lineTo(RX(1), RY(1)); r.stroke();
+  r.strokeStyle = INK; r.beginPath(); r.moveTo(35, 20); r.lineTo(35, H - 30); r.lineTo(W - 20, H - 30); r.stroke();
+  r.strokeStyle = '#7b5cff'; r.lineWidth = 3; r.beginPath(); let auc = 0, pf = 1, pt = 1; for (let t = -4; t <= 8; t += 0.02) { const f = fpr(t), tp = tpr(t); t === -4 ? r.moveTo(RX(f), RY(tp)) : r.lineTo(RX(f), RY(tp)); auc += (pf - f) * (pt + tp) / 2; pf = f; pt = tp; } r.stroke();
+  r.fillStyle = '#ef4b5c'; r.beginPath(); r.arc(RX(fpr(T)), RY(tpr(T)), 7, 0, 7); r.fill(); r.stroke();
+  r.fillStyle = '#7b5cff'; r.beginPath(); r.arc(RX(fpr(bt)), RY(tpr(bt)), 5, 0, 7); r.fill();
+  r.fillStyle = INK; r.font = '12px sans-serif'; r.fillText('FPR →', W - 50, H - 12); r.fillText('TPR ↑', 4, 14); r.fillText('AUC = ' + auc.toFixed(3), 60, 30);
+  const N = 1000, P = Math.round(N * pi), Ng = N - P, TP = tpr(T) * P, FN = P - TP, FP = fpr(T) * Ng, TN = Ng - FP;
+  $('cm').innerHTML = `<tr><th>لكل 1000 ماكينة</th><th class="num">قال «عطل»</th><th class="num">قال «سليم»</th></tr><tr><th>فعلاً معطوبة (${P})</th><td class="num ok">TP = ${TP.toFixed(0)}</td><td class="num bad">FN = ${FN.toFixed(0)}</td></tr><tr><th>فعلاً سليمة (${Ng})</th><td class="num bad">FP = ${FP.toFixed(0)}</td><td class="num ok">TN = ${TN.toFixed(0)}</td></tr>`;
+  const prec = TP + FP ? TP / (TP + FP) : 0, rec = TP / P, f1 = prec + rec ? 2 * prec * rec / (prec + rec) : 0;
+  $('cmStats').innerHTML = `<div class="stat"><b>${(rec * 100).toFixed(0)}%</b><span>TPR / Recall</span></div><div class="stat"><b>${(fpr(T) * 100).toFixed(1)}%</b><span>FPR</span></div><div class="stat"><b>${((TP + TN) / N * 100).toFixed(1)}%</b><span>Accuracy</span></div><div class="stat"><b>${(prec * 100).toFixed(0)}%</b><span>Precision</span></div><div class="stat"><b>${f1.toFixed(2)}</b><span>F1</span></div><div class="stat"><b>${bt.toFixed(2)}</b><span>T* الأمثل للتكلفة</span></div>`;
+  $('cmMsg').innerHTML = pi <= 0.1 ? `لاحظ الفخ: لما المعطوب نادر (${(pi * 100).toFixed(0)}%) الـ <b>Accuracy</b> ممكن تبقى عالية جداً (${((TP + TN) / N * 100).toFixed(0)}%) حتى لو كاشف عدد قليل من الأعطال. عشان كده بنتابع <b>TPR وPrecision وF1</b> مش Accuracy لوحدها. وكل ما تكبّر تكلفة الـ FN، T* بيتحرك لليسار (حساسية أعلى، إنذارات كدابة أكتر).` : `كبّر تكلفة الـ FN وشوف T* بيتحرك لليسار: نقبل إنذارات كدابة أكتر عشان ما نفوّتش عطل.`;
+}
+['dsep', 'prev', 'thr', 'cost'].forEach(i => $(i).oninput = rocDraw); rocDraw();
+</script>
+</body>
+</html>

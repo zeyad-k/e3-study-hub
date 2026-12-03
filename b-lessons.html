@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دروس الجزء B – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">📚</span><h1>دروس الجزء <span class="mark">B</span></h1><p>8 دروس بتغطي محاضرات د. Sorce (B1 → B5) + الملفات الإضافية. اقرأ، وبعدين جاوب أسئلة الفحص. لما تجاوبها <b>كلها صح</b> الدرس بيتعلّم ✅.</p></div>
+<div class="row" id="chips" style="justify-content:center"></div>
+<div id="lesson"></div>
+<div class="row" style="justify-content:space-between"><button class="btn" id="prev">→ السابق</button><button class="btn yellow" id="next">التالي ←</button></div>
+</main>
+<script>
+const L = [
+
+/* ───────── 1 ───────── */
+{ title: 'المونيتورنج: الفكرة والتصميم (B1)', icon: '🧭', html: `
+<div class="card pink"><h3>المونيتورنج ببساطة</h3>
+<p>إنك <b>تقيس</b> حاجة، <b>تقارنها بالمتوقع</b>، وتاخد <b>قرار</b> (صيانة، تعديل تشغيل، إنذار). الهدف الكبير: تلاقي المشكلة وهي لسه <b>fault</b> قبل ما تبقى <b>failure</b> (عطل فعلي).</p></div>
+
+<div class="card"><h3>استراتيجيات الصيانة التلاتة</h3>
+<div class="scroll"><table>
+<tr><th>النوع</th><th>الفكرة</th><th>عيبه</th></tr>
+<tr><td>Breakdown (run-to-failure)</td><td>مفيش صيانة لحد ما يعطل</td><td>توقف مفاجئ وخطر وتكلفة عالية</td></tr>
+<tr><td>Preventive (بالوقت)</td><td>كل فترة ثابتة (ساعات/رحلات) بغض النظر عن الحالة</td><td>بتغيّر قطع لسه سليمة</td></tr>
+<tr><td>Condition-based / Predictive</td><td>بتصلّح لما <b>الحالة</b> تقول</td><td>محتاج قياسات ونظام مونيتورنج (وله تكلفة)</td></tr>
+</table></div>
+<p>مثال في السلايدز: صيانة وقائية كل 120 رحلة مقابل صيانة حسب الحالة عند 90% من العمر = توفير حوالي <b>36.7%</b>، بس لازم تطرح تكلفة نظام المونيتورنج نفسه.</p>
+<div class="tip"><b>P-F interval:</b> المدة بين أول ما العطل يبقى <b>ممكن اكتشافه (P)</b> وبين <b>الفشل (F)</b>. لازم تقيس أسرع من المدة دي، وإلا هتفوّتّه.</div></div>
+
+<div class="card teal"><h3>Intermittent ولا Continuous؟</h3>
+<p><b>Intermittent:</b> فحص كل فترة (مثال: تفتيش خزان تخزين بفترات حسب API 653). <b>Continuous:</b> قياس مستمر بحدود إنذار (مثال: CEMS لقياس الانبعاثات). الاختيار حسب: سرعة تدهور الحالة، تكلفة القياس، وخطورة النتيجة.</p></div>
+
+<div class="card yellow"><h3>القاعدة الأولى: خلّي الـ KPI قابلة للمقارنة</h3>
+<p>كفاءة الماكينة عند 10°C مش هي عند 35°C. لازم <b>تصحّح لظروف مرجعية</b> (أو تصحّح الـ baseline النضيف-الجديد لظروف التشغيل الفعلية) قبل ما تقارن. من غير كده الإنذار بيبقى بسبب الجو مش بسبب العطل.</p></div>
+
+<div class="card violet"><h3>الكنترول ممكن يخبّي التدهور!</h3>
+<p>لو مبادل اتوسّخ، الكنترولر بيفتح الفلبة أكتر ويحافظ على الـ setpoint، فالمتغير المتحكَّم فيه <b>شكله سليم</b> والتدهور مستخبي. عشان كده بنراقب كمان <b>المتغيرات المعدّلة (manipulated)</b> زي فتحة الفلبة. (أمثلة في السلايدز: combined cycle GT/ST وreheater التوربينة البخارية.)</p></div>
+
+<div class="card"><h3>موديل المونيتورنج: Observer + Residual</h3>
+<div class="eq">residual  r = y_measured − y_model(inputs)</div>
+<p>الموديل بيقول «المفروض تقرا كام»، والـ residual هو الفرق. لو r كبير أكتر من threshold ⇐ فيه حاجة.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Knowledge-based (فيزيائي)</th><th>Data-driven</th></tr>
+<tr><td>محتاج</td><td>معرفة بالنظام (معادلات)</td><td>قاعدة بيانات كفاية</td></tr>
+<tr><td>مميزات</td><td>بيتعمّم برّه نطاق البيانات، شرح فيزيائي</td><td>سريع في البناء، مش محتاج فيزياء</td></tr>
+<tr><td>عيوب</td><td>مجهود نمذجة، فرضيات</td><td>بيعمّم جوّه نطاق التدريب بس، مفيش شرح</td></tr>
+</table></div></div>
+
+<div class="card green"><h3>Process monitoring ≠ DOE</h3>
+<p>في DOE إنت <b>بتتحكم</b> في المتغيرات (C) وتكرّر وتعشوّن (randomization) وتقسّم blocks. في المونيتورنج إنت <b>بتراقب بس</b>: ظروف التشغيل بتيجي زي ما هي، وفيه ضوضاء (N) ومتغيرات مش متحكَّم فيها. يعني لازم تسأل: <b>هل الداتا بتغطي كل الحالات اللي تهمني؟</b></p></div>
+
+<div class="card pink"><h3>Checklist تصميم نظام مونيتورنج</h3>
+<ol><li>إيه أنماط العطل (failure modes) والخسارة منها؟</li><li>إيه الـ KPI/الـ descriptors اللي بتكشفها؟</li><li>الحساسات وعدم تأكدها وتكلفتها</li><li>تردد القياس (continuous/intermittent) وبالنسبة لـ P-F</li><li>قابلية المقارنة (تصحيح الظروف)</li><li>الموديل/الـ baseline والـ threshold</li><li>الإجراء اللي هيحصل لما يطلع إنذار</li></ol></div>
+
+<div class="say">Monitoring means measuring, comparing with the expected behaviour, and deciding. The goal is to detect a fault before it becomes a failure. The first rule is to make the indicators comparable by correcting them to reference conditions.</div>`,
+quiz: [
+ { q: 'الفرق بين fault وfailure؟', o: ['fault حالة (تدهور)، وfailure حدث إنهاء القدرة على الأداء', 'نفس الشيء', 'failure حالة وfault حدث'], w: 'حسب ISO 13372: failure event، وfault state. الهدف نكشف الـ fault عشان نمنع الـ failure.' },
+ { q: 'ليه لازم نصحّح الـ KPI لظروف مرجعية؟', o: ['عشان المقارنة تبقى عادلة وما نتلخبطش بين تأثير الجو وتأثير العطل', 'عشان نزوّد الدقة بس', 'عشان نقلّل عدد الحساسات'], w: 'القاعدة الأولى في B1: make them comparable.' },
+ { q: 'ليه الكنترول ممكن يخبّي التدهور؟', o: ['لأنه بيعوّض (مثلاً يفتح الفلبة أكتر) فالمتغير المتحكَّم فيه بيفضل سليم', 'لأنه بيوقف القياس', 'لأنه بيغيّر الـ sensor'], w: 'لازم نراقب المتغيرات المعدّلة (manipulated) كمان.' },
+ { q: 'الفرق الأساسي بين DOE ومونيتورنج العملية؟', o: ['في DOE إنت اللي بتختار نقط التشغيل، في المونيتورنج بتراقب بس', 'DOE بتقيس والمونيتورنج لأ', 'مفيش فرق'], w: 'عشان كده لازم نتأكد إن الداتا بتغطي الحالات اللي تهمنا.' }
+]},
+
+/* ───────── 2 ───────── */
+{ title: 'المصطلحات وFault Detection & Diagnosis (B2)', icon: '🏷️', html: `
+<div class="card pink"><h3>مصطلحات ISO 13372:2012</h3>
+<div class="scroll"><table>
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td>Condition monitoring</td><td>تجميع بيانات بتدل على حالة الماكينة</td></tr>
+<tr><td>Diagnostics</td><td>فحص الأعراض لتحديد طبيعة العطل (النوع، المكان، الحجم)</td></tr>
+<tr><td>Failure (حدث) / Fault (حالة)</td><td>إنهاء القدرة على الأداء / حالة تدهور قد تؤدي للفشل</td></tr>
+<tr><td>Fault progression</td><td>تغيّر شدة الـ fault مع الوقت</td></tr>
+<tr><td>Descriptor</td><td>خاصية مشتقة من القياسات (مثلاً RMS الاهتزاز)</td></tr>
+<tr><td>Baseline</td><td>قيمة/مجموعة descriptors بتمثل السلوك الطبيعي في حالات التشغيل المختلفة</td></tr>
+<tr><td>Sign</td><td>بارامتر مميّز للإشارة بيدّي معلومة عن الحالة</td></tr>
+</table></div>
+<p>الـ sign ممكن يكون: <b>قيمة مطلقة</b> (اهتزاز)، <b>مشتقة بالزمن</b> (تدهور بطيء معروف الآلية)، <b>step change</b> (حدث)، أو <b>تذبذب</b> (فقد التكرارية / دقة الكنترول).</p></div>
+
+<div class="card teal"><h3>مراحل FDD التلاتة</h3>
+<div class="eq">System ──► Observer(model) ──► Residuals
+1) Detection      : فيه fault ولا لأ؟
+2) Identification : أنهي fault؟ (isolation)
+3) Diagnosis      : إيه السبب؟</div>
+<p>الفكرة كلها قايمة على <b>redundancy</b>: الاعتماد بين المتغيرات = معلومة زيادة. بنعوّض <b>hardware redundancy</b> بـ <b>software redundancy</b> (موديل).</p>
+<div class="tip">وبعدها <b>Prognostics</b>: تتنبأ بالعمر المتبقي (RUL)، وده بيحتاج بيانات تدهور أو موديل تدهور.</div></div>
+
+<div class="card yellow"><h3>الخصائص العشرة لنظام التشخيص الجيد</h3>
+<ol>
+<li><b>Quick detection</b> (مقابل الإنذارات الكدابة)</li>
+<li><b>Isolability</b>: يفرّق بين الأعطال</li>
+<li><b>Robustness</b> للضوضاء وعدم التأكد</li>
+<li><b>Novelty identifiability</b>: يكشف الشاذ حتى لو مجهول</li>
+<li><b>Classification error estimate</b></li>
+<li><b>Adaptability</b></li>
+<li><b>Explanation facility</b>: يشرح للمشغّل</li>
+<li><b>Modelling requirements</b> قليلة</li>
+<li><b>Storage/computation</b> معقولة</li>
+<li><b>Multiple fault identifiability</b></li>
+</ol>
+<div class="warn">أهم تعارض: السرعة (1) ضد الروبستنس (3) ضد الإنذارات الكدابة. ما فيش نظام بيكسب في الكل.</div></div>
+
+<div class="card violet"><h3>التلات أنواع أعطال</h3>
+<ol><li><b>Gross parameter changes</b>: تغيّر بارامتر في الموديل (مثلاً fouling بيغيّر معامل انتقال الحرارة)</li>
+<li><b>Structural changes</b>: تغيير في العملية نفسها (فلبة محبوسة، ماسورة بتسرّب، كنترولر فشل)</li>
+<li><b>Sensor/actuator malfunction</b>: الحساس أو المشغّل نفسه غلط</li></ol></div>
+
+<div class="card"><h3>طرق التشخيص (Taxonomy)</h3>
+<div class="scroll"><table>
+<tr><th>العائلة</th><th>الفكرة</th><th>أمثلة</th></tr>
+<tr><td>Quantitative model-based</td><td>موديل رياضي/فيزيائي + residuals</td><td>observers, parity space, parameter estimation</td></tr>
+<tr><td>Qualitative</td><td>قواعد ومعرفة خبير</td><td>rule-based, fault trees</td></tr>
+<tr><td>Process-history-based</td><td>بيانات تاريخية</td><td>ANN, PCA, Bayesian networks, case-based reasoning</td></tr>
+</table></div>
+<p><b>Case-based reasoning</b> = 4R: Retrieve (هات حالة شبيهة) ← Reuse ← Revise ← Retain (خزّن الحالة الجديدة).</p></div>
+
+<div class="say">Fault detection answers "is there a fault?", identification answers "which fault?", and diagnosis answers "what is the cause?". All of them rely on redundancy between the process variables.</div>`,
+quiz: [
+ { q: 'Baseline هو…', o: ['مجموعة descriptors بتمثل السلوك الطبيعي في حالات التشغيل المختلفة', 'قيمة الـ threshold', 'آخر قراءة'], w: 'تعريف ISO 13372.' },
+ { q: 'إيه الفرق بين Detection وIdentification؟', o: ['Detection: فيه fault؟ — Identification: أنهي fault؟', 'نفس الشيء', 'Identification قبل Detection'], w: 'التلات مراحل: detection ← identification ← diagnosis.' },
+ { q: 'FDD قايمة على…', o: ['redundancy (معلومة زيادة من الاعتماد بين المتغيرات)', 'زيادة عدد الحساسات بس', 'حذف المتغيرات المرتبطة'], w: 'hardware redundancy يتعوّض بـ software redundancy.' },
+ { q: 'تسرّب ماسورة وفلبة محبوسة تبع أنهي نوع أعطال؟', o: ['Structural changes', 'Gross parameter changes', 'Sensor malfunction'], w: 'تغيير في العملية نفسها.' },
+ { q: 'خاصية Novelty identifiability يعني…', o: ['يكشف حالة شاذة حتى لو سببها مجهول', 'يتعلّم عطل جديد تلقائياً', 'يشرح السبب'], w: 'مهمة جداً مع unsupervised.' }
+]},
+
+/* ───────── 3 ───────── */
+{ title: 'Data Reconciliation: النظرية (B3)', icon: '⚖️', html: `
+<div class="card pink"><h3>المشكلة: القياسات بتكدّب (شوية)</h3>
+<div class="eq">y = x + ε       (y مقاس، x حقيقي، ε خطأ)</div>
+<p><b>خطأ عشوائي (random):</b> ضوضاء صغيرة متوسطها صفر. <b>خطأ جسيم (gross):</b> انحياز/drift/حساس عطلان/تسريب مش محسوب.</p>
+<p>لو في الجهاز <b>معادلات حفظ</b> (كتلة/طاقة) والقياسات مش بتحققها، يبقى فيه خطأ. الـ DR بيصلّح القياسات بأقل تعديل ممكن عشان تحقق المعادلات.</p></div>
+
+<div class="card teal"><h3>الـ DR كمسألة تصغير</h3>
+<div class="eq">min  (y − x)ᵀ Σ⁻¹ (y − x)      s.t.   f(x, u) = 0</div>
+<p>Σ = تباين القياسات. الوزن Σ⁻¹ معناه: <b>الحساس الدقيق بنثق فيه أكتر</b> (تعديله أصغر)، والحساس الضعيف بنعدّله أكتر.</p></div>
+
+<div class="card yellow"><h3>الحل الخطي (Lagrange multipliers)</h3>
+<p>لما القيود خطية <code>F x = 0</code>:</p>
+<div class="eq">x̂ = y − Σ Fᵀ (F Σ Fᵀ)⁻¹ F y
+S̄ = Σ − Σ Fᵀ (F Σ Fᵀ)⁻¹ F Σ         (تباين القياسات بعد التصحيح)</div>
+<div class="tip"><b>الفايدة الكبيرة:</b> S̄ ≤ Σ دايماً. يعني DR <b>بيقلّل عدم التأكد</b>. وده معناه ممكن تستخدم حساسات أرخص + DR بدل حساسات غالية (ده بالظبط نوع تمرين اقترحه الدكتور).</div></div>
+
+<div class="card green"><h3>اكتشاف الخطأ الجسيم (GED)</h3>
+<div class="eq">r = F y                (residual القيود)
+V = F Σ Fᵀ            (تباينه)
+γ = rᵀ V⁻¹ r  ~  χ²(k),    k = rank(F)</div>
+<p><b>Global test:</b> لو γ أكبر من قيمة χ² عند 95% ⇐ على الأغلب فيه خطأ جسيم. لاحظ: الاختبار بيقول «فيه حاجة غلط» <b>مش فين</b>.</p>
+<p>عشان نحدد المكان: <b>Serial elimination</b> (نشيل قياس قياس ونشوف مين بينزّل γ أكتر)، أو اختبار لكل قياس.</p>
+<div class="warn"><b>Smearing effect:</b> بعد التصحيح الخطأ الجسيم في حساس واحد بيتوزّع (يتلطّخ) على الحساسات التانية المرتبطة بيه بالقيود، فمكان الخطأ الحقيقي بيتخبّى. دي أصعب نقطة في GED.</div></div>
+
+<div class="card violet"><h3>تصنيف المتغيرات (Variable classification)</h3>
+<div class="scroll"><table>
+<tr><th>النوع</th><th>معناه</th><th>DR بيصلّحه؟</th></tr>
+<tr><td>Measured – redundant</td><td>مقاس وليه بديل من القيود</td><td>أيوه (وبيقلّ تباينه)</td></tr>
+<tr><td>Measured – just determined (non-redundant)</td><td>مقاس بس مفيش تكرار</td><td>لأ، مفيش معلومة زيادة</td></tr>
+<tr><td>Unmeasured – observable</td><td>مش مقاس بس ينحسب من القيود</td><td>بيتحسب</td></tr>
+<tr><td>Unmeasured – unobservable</td><td>مش مقاس ومش ينحسب</td><td>مستحيل</td></tr>
+</table></div>
+<p>الحيلة الحسابية: نقسّم المصفوفة <code>A = [A_m  A_u]</code>، ونعمل <b>QR</b> لـ A_u، ونعمل <b>projection matrix P</b> بتقتل المتغيرات الغير مقاسة (P A_u = 0). فنرجع لمسألة قياسات بس.</p></div>
+
+<div class="card"><h3>لما القيود مش خطية (معادلات طاقة)</h3>
+<p>بنعمل linearisation في كل تكرار ونحلّ <b>QP</b> (<code>quadprog</code> بـ H = 2Σ⁻¹) ⇒ <b>SQP</b> (Sequential Quadratic Programming). الورقة/المحاضرة بتقدّم كمان <b>novel technique</b>: صياغة least-squares تتحل بـ <b>Levenberg–Marquardt</b>، أسرع (في دراسة غاز توربين: زمن CPU 0.26 s مقابل 1.9–2.4 s للتقليدية).</p></div>
+
+<div class="card pink"><h3>ملفات إضافية في الفولدر</h3>
+<ul><li><b>Tong &amp; Crowe, AIChE J. 1995:</b> بتستخدم <b>PCA</b> على تباين الـ residuals لاكتشاف الأخطاء الجسيمة. اختباراتها أحدّ (sharper) من الـ univariate والـ chi-square، وتكشف الأخطاء الصغيرة، وبتحلل مساهمة كل متغير عشان تحدد الحساس الغلط.</li>
+<li><b>«DR molto buono sintetico»:</b> فصل من رسالة دكتوراه عن الـ <b>RTO</b>: الحلقة هي: steady-state detection ← DR + GED ← تحديث بارامترات الموديل ← optimisation ← تنفيذ الـ setpoints. يعني DR جزء من سلسلة أكبر.</li></ul></div>
+
+<div class="say">Data reconciliation adjusts the measurements as little as possible, weighted by their uncertainty, so that they satisfy the balances. The reconciled values have a smaller variance than the raw ones, and a chi-square test on the constraint residuals tells us whether a gross error is present.</div>`,
+quiz: [
+ { q: 'الـ DR بيصغّر إيه؟', o: ['مجموع مربعات التعديلات موزونة بـ Σ⁻¹، بشرط تحقيق القيود', 'عدد الحساسات', 'قيمة χ²'], w: 'min (y−x)ᵀΣ⁻¹(y−x) s.t. f(x,u)=0.' },
+ { q: 'ليه الحساس الأدق بيتعدّل أقل؟', o: ['لأن وزنه 1/σ² أكبر في دالة الهدف', 'لأنه مقفول', 'لأنه الأقرب للمصدر'], w: 'نثق في الدقيق أكتر.' },
+ { q: 'درجات حرية اختبار χ² العام =', o: ['rank(F) = عدد القيود المستقلة', 'عدد القياسات', 'عدد القياسات ناقص 1'], w: 'γ = rᵀV⁻¹r ~ χ²(rank F).' },
+ { q: 'لو الاختبار العام نجح (γ أقل من الحد)، نقدر نقول…', o: ['ما فيش دليل إحصائي على خطأ جسيم (مش ضمان إنه مفيش)', 'مفيش خطأ جسيم أكيد', 'الحساسات كلها دقيقة'], w: 'ممكن خطأ صغير ما يتكشفش، وSmearing بيصعّب التحديد.' },
+ { q: 'إيه هو الـ smearing؟', o: ['خطأ حساس واحد بيتوزّع على باقي الحساسات بعد التصحيح', 'تلطخ الرسم', 'نقص في الحساسات'], w: 'عشان القيود بتربط القياسات ببعض.' },
+ { q: 'متغير مقاس بس non-redundant (just determined) DR بيعمل فيه…', o: ['مش بيصلّحه لأن مفيش معلومة زيادة', 'بيقلّل تباينه جداً', 'بيحذفه'], w: 'التصحيح محتاج redundancy.' },
+ { q: 'ليه نستخدم SQP في الطاقة؟', o: ['القيود غير خطية فبنخطّها في كل تكرار ونحل QP', 'لأنه أدق دايماً', 'لأن quadprog إجباري'], w: 'الحل الخطي بـ Lagrange بيتطبق على القيود الخطية بس.' }
+]},
+
+/* ───────── 4 ───────── */
+{ title: 'DR عملي: مثال يدوي + تمرين VDI 2048', icon: '🧮', html: `
+<div class="card pink"><h3>مثال صغير بالقلم (3 تيارات)</h3>
+<p>مفرّق: <code>x1 = x2 + x3</code> ⇒ <code>F = [1 −1 −1]</code>. القياسات <code>y = (101, 52, 45)</code> وσ = (2, 1, 1).</p>
+<div class="eq">r = F y = 101 − 52 − 45 = 4
+V = F Σ Fᵀ = 4 + 1 + 1 = 6
+γ = r² / V = 16/6 = 2.67   &lt;  3.84 (χ²,1 dof, 95%)  ⇒ مقبول
+Σ Fᵀ = [4, −1, −1]ᵀ
+x̂ = y − (Σ Fᵀ)·r/V = (101, 52, 45) − (2.667, −0.667, −0.667)
+   = (98.33, 52.67, 45.67)      ✓  98.33 − 52.67 − 45.67 = 0
+S̄₁₁ = 4 − 16/6 = 1.33   (σ̄₁ = 1.15 بدل 2)</div>
+<div class="tip">الحساس الأقل دقة (σ=2) اتعدّل أكتر (2.67) وتباينه نزل أكتر. جرّب الأرقام دي في «معمل B» بسهولة.</div></div>
+
+<div class="card teal"><h3>تمرين VDI 2048 (محطة بخار)</h3>
+<ul><li><b>11 متغير مقاس</b>، و<b>4 موازين</b> (كتلة وطاقة) ⇒ <b>4 درجات حرية</b> لاختبار χ² (الحد 9.49 عند 95%).</li>
+<li>الداتا معطاة كـ <b>فترة ثقة 95%</b> لكل قياس، فنحوّلها: <code>σ = CI / 1.96</code>.</li>
+<li>القيود غير خطية (طاقة) ⇒ SQP، والحل الخطي بـ Lagrange بنستخدمه كتحقق في الحالة الخطية.</li></ul></div>
+
+<div class="card yellow"><h3>الكود (ملف <code>New Text Document.txt</code> في فولدر B2)</h3>
+<ol>
+<li>بيعرّف القيود <b>symbolically</b> ويحسب الـ Jacobian A.</li>
+<li><b>تصنيف المتغيرات</b> بـ QR (redundant / observable …).</li>
+<li><b>حلقة SQP</b>: في كل تكرار يخطّ القيود ويستدعي <code>quadprog</code> (H = 2Σ⁻¹) لحد ما التغيير يبقى صغير.</li>
+<li>مقارنة مع <b>حل Lagrange</b> للحالة المخطّطة.</li>
+<li><b>اختبار χ²</b> بجدول الحدود حسب درجات الحرية: <code>[3.84, 5.99, 7.81, 9.49 …]</code>.</li>
+<li>جدول <b>CI قبل/بعد</b> وتوزيعات القياسات المصحّحة (الـ CI بيضيق).</li>
+</ol>
+<div class="warn">لو عايز تعرض ده كتمرين في الشفوي: ابدأ بسؤال <b>«ليه 4 درجات حرية؟»</b> و<b>«إزاي σ جت من الـ CI؟»</b> و<b>«الـ CI ضاق ليه؟»</b> وجاوب عليهم قبل ما تتسأل.</div></div>
+
+<div class="card green"><h3>أفكار تمرين DR من الدكتور (Lecture 6)</h3>
+<ul><li>اقترح <b>مشكلة</b> (شبكة تيارات) وحلّها.</li><li>اعمل <b>مقارنة setups قياس مختلفة</b>: إيه تأثيرها على عدم التأكد؟</li><li>الموازنة: <b>حساسات دقيقة وغالية</b> ضد <b>حساسات أرخص + DR</b>.</li></ul></div>
+
+<div class="say">With the VDI 2048 steam plant exercise there are eleven measured variables and four balances, so the chi-square test has four degrees of freedom. The standard deviations are obtained from the ninety-five percent confidence intervals by dividing by 1.96.</div>`,
+quiz: [
+ { q: 'في المثال اليدوي: قيمة γ =', o: ['2.67', '6', '4'], w: 'γ = r²/V = 16/6.' },
+ { q: 'ليه 4 درجات حرية في VDI 2048؟', o: ['4 موازين مستقلة (rank = 4)', 'لأن 11 − 7', 'اختيار تعسفي'], w: 'درجات الحرية = عدد القيود المستقلة.' },
+ { q: 'σ من فترة ثقة 95%:', o: ['σ = CI / 1.96', 'σ = CI × 1.96', 'σ = CI / 2'], w: '95% ≈ ±1.96σ.' },
+ { q: 'في حلقة SQP، quadprog بيتنادى…', o: ['في كل تكرار بعد linearisation القيود', 'مرة واحدة في الآخر', 'بس لو الاختبار فشل'], w: 'بنكرر لحد ما التعديل يثبت.' }
+]},
+
+/* ───────── 5 ───────── */
+{ title: 'استراتيجية المونيتورنج + محاكاة الأعطال + الإحصاء (B4)', icon: '🗺️', html: `
+<div class="card pink"><h3>أربع طرق للكشف: بتختار حسب اللي معاك</h3>
+<div class="scroll"><table>
+<tr><th>الطريقة</th><th>محتاج إيه</th></tr>
+<tr><td>a) تتبّع آلية التدهور</td><td>موديل + معرفة بالعطل</td></tr>
+<tr><td>b) residual + threshold</td><td>موديل</td></tr>
+<tr><td>c) مقارنة بحالات سابقة مماثلة</td><td>قاعدة بيانات <b>بـ labels</b> (supervised)</td></tr>
+<tr><td>d) إنذار مبكر لأي شاذ</td><td>قاعدة بيانات <b>من غير labels</b> (unsupervised)</td></tr>
+</table></div>
+<p><b>Label</b> = معرّف العطل. والاختيار بيعتمد على معرفتك: لو عندك فيزياء ⇒ a/b، لو عندك تاريخ بتصنيف ⇒ c، لو عندك تاريخ من غير تصنيف ⇒ d.</p></div>
+
+<div class="card teal"><h3>مشكلة: مفيش داتا أعطال</h3>
+<p>الأجهزة الجديدة ما عندهاش تاريخ أعطال، والداتا اللي فيها run-to-failure كاملة نادرة (الشركات بتحتفظ بيها، وجمعها غالي). الحل: <b>Fault simulation</b> بموديل <b>grey-box</b> متحقَّق منه ⇒ <b>synthetic database</b> بـ labels ⇒ نقدر نعمل supervised identification.</p></div>
+
+<div class="card yellow"><h3>مثال خلية وقود SOFC (Hexis Galileo)</h3>
+<ul><li>موديل 1-D grey-box (+ موديل ديناميكا موائع)، اتعمله <b>validation</b> ثابت وديناميكي.</li>
+<li>أعطال اتحاكت: <b>نقص تدفق الهواء</b> (blower/تسريب)، <b>نقص الوقود</b>، <b>تدهور الـ stack</b> (زيادة خسائر)، <b>تسمم محفّز الـ reformer</b>.</li>
+<li>الـ residual متطبّع: <code>NDR = residual / threshold</code>. لو |NDR| &gt; 1 ⇒ detection.</li>
+<li><b>Identification rule-based</b>: نمط الـ NDR (إشارات + − لكل متغير) بيحدد العطل. لازم نتأكد من <b>isolability</b> (الأنماط بتفرّق؟).</li>
+<li>الـ thresholds جت من خطأ الـ validation (مثلاً &lt; 5 W للقدرة، &lt; 3.5 K للحرارة). واتجرّب online بأعطال مصطنعة.</li></ul></div>
+
+<div class="card violet"><h3>الإحصاء: من Shewhart لـ multivariate</h3>
+<p>العملية تحت تأثير عشوائي. لما تكون <b>in control</b> القراءات ليها توزيع طبيعي معروف؛ لو خرجت عن السيطرة المتوسط أو σ بيتغير.</p>
+<ul><li><b>Monovariate:</b> Shewhart control charts (1931) بحدود ±3σ، CUSUM (1954)، قواعد Nelson (1984).</li>
+<li><b>عيوبها:</b> بتراقب بارامتر واحد، ما بتفهمش <b>الارتباط</b> بين المتغيرات (قد تضلّل)، صعبة مع متغيرات كتير، ومع ظروف تشغيل مختلفة.</li>
+<li><b>Multivariate:</b> بتضغط البيانات وتتعامل مع الارتباط والضوضاء: <b>PCA</b> (Pearson 1901، Hotelling 1947).</li></ul></div>
+
+<div class="card green"><h3>مسافة Mahalanobis</h3>
+<p>المسافة الإقليدية بتعامل كل المتغيرات زي بعض، لكن إحصائياً فرق 1 في متغير ممكن يكون عادي وفي متغير تاني شاذ. Mahalanobis بتقيس <b>المسافة بوحدات σ وبتاخد الارتباط في الحساب</b>:</p>
+<div class="eq">d² = (x − μ)ᵀ C⁻¹ (x − μ)</div>
+<p>ولو البيانات طبيعية: d² ~ χ²(p). ومنها <b>Hotelling T²</b>.</p></div>
+
+<div class="say">If the history of the faults is not available, we can simulate them with a validated grey-box model and build a synthetic labelled database. The residuals are normalised by their thresholds, and the pattern of the normalised residuals identifies the fault.</div>`,
+quiz: [
+ { q: 'عندك قاعدة بيانات بدون labels، تستخدم…', o: ['unsupervised (إنذار مبكر لأي شاذ)', 'supervised classification', 'موديل فيزيائي بس'], w: 'من غير labels مفيش supervised.' },
+ { q: 'ليه نعمل fault simulation؟', o: ['لأن الداتا الفعلية للأعطال نادرة وغالية، فنبني synthetic database', 'لأن الموديل أدق من الواقع', 'عشان نتجنب الـ validation'], w: 'بس لازم الموديل يتعمله validation الأول.' },
+ { q: 'NDR =', o: ['residual / threshold', 'threshold / residual', 'residual × threshold'], w: 'لو |NDR| > 1 يبقى فيه detection.' },
+ { q: 'أكبر عيب في control charts أحادية المتغير؟', o: ['مش بتراعي الارتباط بين المتغيرات', 'بطيئة', 'محتاجة موديل فيزيائي'], w: 'ممكن تضلّل لما المتغيرات مرتبطة.' },
+ { q: 'ميزة Mahalanobis على الإقليدية؟', o: ['بتراعي التباين والارتباط بين المتغيرات', 'أسرع', 'ما بتحتاجش متوسط'], w: 'مسافة بوحدات σ.' }
+]},
+
+/* ───────── 6 ───────── */
+{ title: 'PCA: النظرية والاستخدام في المونيتورنج (B4)', icon: '🔬', html: `
+<div class="card pink"><h3>الفكرة</h3>
+<p>عندك <b>p</b> متغير مرتبطين ببعض. PCA بيدوّر لك المحاور (أدوات قياس جديدة) بحيث: <b>PC1</b> فيه أكبر تباين ممكن، <b>PC2</b> أكبر تباين من الباقي وعمودي على PC1، وهكذا. وبناخد أول <b>k</b> بس ونرمي الباقي (بيبقى غالباً ضوضاء).</p>
+<p>مثال السلايد: 3 صور كاميرات مرتبطة ممكن تتلخّص في تغيّر على محور واحد؛ التغيّر على المحور التاني ضوضاء وتتشال.</p></div>
+
+<div class="card teal"><h3>الخطوات</h3>
+<div class="eq">1) Center / standardize:   B = X − mean(X)   (ويفضّل ÷ std)
+2) Covariance:            C = BᵀB / (n−1)
+3) Eigen-decomposition:   C V = V D
+4) Select k largest eigenvalues, then  T = B V_k   (scores)
+MATLAB:  [coeff, score, latent] = pca(X)</div>
+<ul><li><b>coeff</b> = loadings (أعمدة = اتجاهات الـ PCs). <b>score</b> = الإحداثيات الجديدة للعينات. <b>latent</b> = λ (تباين كل PC).</li>
+<li><b>Explained variance</b> = Σλ₁..ₖ / Σλ₁..ₚ. غالباً بناخد k لحد 90–95% (أو من scree plot).</li></ul></div>
+
+<div class="card yellow"><h3>حاجات لازم تفهمها (وهتتسأل «ليه؟»)</h3>
+<ul><li><b>ليه نعمل standardize؟</b> لأن PCA حساس للـ scale: المتغير بوحدة كبيرة هيسيطر على PC1 من غير ما يكون أهم.</li>
+<li><b>ليه PCs متعامدة؟</b> لأنها eigenvectors لمصفوفة متماثلة، وده بيخلّي scores غير مرتبطة.</li>
+<li><b>الـ PCs ملهاش معنى فيزيائي</b> (تركيبات خطية)، بس ممكن نربطها بظاهرة معينة من الـ loadings.</li>
+<li><b>خطي فقط:</b> لو العلاقات غير خطية ⇒ ICA/CCA/kernel PCA.</li>
+<li><b>لو المتغيرات مش مرتبطة</b> (بيانات عشوائية) PCA مش هيدّيك حاجة ذات معنى. الدكتور ذكر ده تحديداً في Lecture 6.</li></ul></div>
+
+<div class="card violet"><h3>PCA في المونيتورنج</h3>
+<ul><li><b>تقليل الأبعاد</b> وتحسين تصنيف/كشف.</li>
+<li><b>Sensor validation:</b> PCA بيلخّص الارتباط بين القياسات. الجزء اللي الموديل مش بيفسّره E (الضوضاء). لو الارتباط اتغيّر (حساس بدأ يـ drift) حجم E بيزيد، وبنكشفه بـ <b>SPE (squared prediction error)</b>.</li>
+<li><b>مثال:</b> ضاغط micro gas turbine بـ 6 قياسات: اختيار المتغيرات (Pearson + t-test stepwise) <b>قلّل أقل drift ممكن كشفه للنصف</b> تقريباً.</li>
+<li><b>PCR (Principal Component Regression):</b> PCA ثم انحدار. بيحل مشكلة <b>multicollinearity</b> (متغيرات مرتبطة جداً بتخلّي MLR يعمل overfitting) بإنه يشيل الـ PCs الضعيفة.</li></ul>
+<div class="tip">معلومة عامة (مش مكتوبة بالحرف في السلايدز): <b>T²</b> بيقيس البعد جوّه فضاء الـ PCs، و<b>SPE/Q</b> بيقيس البعد خارجه. الاتنين مكمّلين لبعض في المونيتورنج.</div></div>
+
+<div class="say">Principal component analysis rotates the data into uncorrelated axes ordered by variance. We keep the first components that explain most of the variance, so we reduce dimensionality while discarding noise. In monitoring, a change in the correlation between sensors shows up as an increase of the squared prediction error.</div>`,
+quiz: [
+ { q: 'PC1 هو الاتجاه اللي…', o: ['فيه أكبر تباين في البيانات', 'فيه أصغر تباين', 'الأكثر ارتباطاً بالمخرج'], w: 'بترتيب λ تنازلياً.' },
+ { q: 'ليه بنعمل standardize قبل PCA؟', o: ['عشان تأثير الوحدات ما يسيطرش على الـ PCs', 'عشان يبقى أسرع', 'عشان نشيل الارتباط'], w: 'PCA حساس للـ scale.' },
+ { q: 'Explained variance للـ k الأولى =', o: ['Σλ₁..ₖ / Σλ₁..ₚ', 'λₖ', 'k/p'], w: 'نسبة التباين المحفوظ.' },
+ { q: 'PCA على بيانات عشوائية مستقلة (من غير ارتباط) هيدّي…', o: ['كل PC تقريباً بنفس التباين: مفيش تلخيص مفيد', 'PC1 بـ 99%', 'خطأ برمجي'], w: 'مفيش redundancy تستغله.' },
+ { q: 'SPE بيكشف إيه في sensor validation؟', o: ['تغيّر في علاقة الارتباط بين القياسات (E بيكبر)', 'متوسط القياسات', 'عدد الـ PCs'], w: 'E = التباين اللي الموديل مش بيفسّره.' },
+ { q: 'PCR بيحل…', o: ['multicollinearity في MLR', 'نقص البيانات', 'عدم الخطية'], w: 'بإزالة الـ PCs الضعيفة.' }
+]},
+
+/* ───────── 7 ───────── */
+{ title: 'تمرين PCA على داتا C-MAPSS (B4b)', icon: '✈️', html: `
+<div class="card pink"><h3>الداتا (NASA turbofan, FD001)</h3>
+<ul><li>أسطول محركات طيارة: كل محرك بيبدأ سليم، ويحصل له fault بيكبر لحد الفشل في <b>train</b>، وفي <b>test</b> السلسلة بتقف قبل الفشل.</li>
+<li>26 عمود: unit، cycle، 3 operational settings، 21 sensor. <b>FD001:</b> 100 محرك train + 100 test، ظرف واحد، عطل واحد (HPC degradation). FD002 (6 ظروف)، FD003 (عطلين)، FD004 (الاتنين).</li>
+<li>الهدف الأصلي للمسابقة: التنبؤ بـ <b>RUL</b> (العمر المتبقي بالـ cycles). تمرين الدكتور بيعمل حاجة تانية: <b>classification إحصائية</b>.</li></ul></div>
+
+<div class="card teal"><h3>التحضير</h3>
+<ol><li>نسمّي الأعمدة، ونشيل الحساسات الثابتة (مفيش فيها تباين) ⇒ يفضل <b>14 متغير</b>.</li>
+<li>نحسب الـ time-to-failure ونعمل <b>4 labels</b>: urgent (0–50 cycle)، short (51–125)، medium (126–200)، long (≥201).</li>
+<li><b>zscore</b> بـ mean/std من الـ train، ونطبق <b>نفس القيم</b> على الـ test.</li>
+<li>الـ test: آخر سجل لكل محرك بس، والـ RUL الحقيقي للمقارنة.</li></ol>
+<div class="tip">الـ Pearson correlation بين المتغيرات بيوضّح إن كتير منها مرتبط جداً (مثلاً s2 مع s3-4 وs8-s12…)، وده بالظبط سبب إن PCA مفيد.</div></div>
+
+<div class="card yellow"><h3>نتيجة PCA (حسبتها من الداتا وطابقت السلايد)</h3>
+<div class="stats"><div class="stat"><b id="pc1">64.3%</b><span>PC1</span></div><div class="stat"><b id="pc2">15.0%</b><span>PC2</span></div><div class="stat"><b id="pc12">79.2%</b><span>PC1+PC2 (من 14)</span></div></div>
+<ul><li><b>PC1:</b> أغلب الحساسات بوزن متقارب (حرارات ± 0.27–0.30، وضغط/fuel-flow/bleeds بـ −0.28 للـ −0.30) ⇒ هو «<b>مؤشر صحة (health index)</b>» عام: قيمته بتزيد كل ما المحرك يقرّب من الفشل.</li>
+<li><b>PC2:</b> غالباً سرعات الـ core (0.64 و0.67) ⇒ تغيّر بين المحركات مش مرتبط بالتدهور.</li></ul></div>
+
+<div class="card green"><h3>Method 1: Hotelling T² (مع chi-square)</h3>
+<ul><li>نفترض إن الـ <b>«long»</b> = السلوك الطبيعي.</li>
+<li>نحسب مسافة Mahalanobis² للنقط في فضاء أول PCين. العينات كتير (20631) والمتغيرات 2 ⇒ d² تقريباً <b>χ²</b> بـ <b>2 درجات حرية</b> (T² الحقيقي بيتستخدم لما العينات قليلة).</li>
+<li>الـ thresholds من <code>chi2inv(1−p, 2)</code>: <b>5.99</b> (5%)، <b>9.21</b> (1%)، <b>13.82</b> (0.1%).</li>
+<li>على الـ train، نسبة النقط اللي طلعت شاذة عند 1%: urgent ≈ <b>91%</b>، short ≈ 27%، medium ≈ 1%، long ≈ 0%. يعني ده كاشف إنذار مبكر كويس. وفي السلايدز كل «urgent» في الـ test اتكشفت عند 1%.</li></ul>
+<div class="warn"><b>الفرضية:</b> البيانات الطبيعية <b>unimodal</b> (قمة واحدة). لو multimodal (ظروف تشغيل مختلفة) الطريقة هتغلط.</div></div>
+
+<div class="card violet"><h3>Method 2 و3</h3>
+<ul><li><b>Gaussian Mixture Model:</b> لو فيه أكتر من تجمّع، نمثّل البيانات بمجموعة توزيعات طبيعية. بنقدّر المتوسط والتباين بخوارزمية <b>EM</b>، وبنختار عدد التجمعات بأقل <b>AIC</b> (<code>fitgmdist</code>). الـ threshold = كثافة تحصر 95/99/99.9%.</li>
+<li><b>One-Class SVM:</b> <b>non-parametric</b>، بيتعلّم حدّ يحيط بالبيانات الطبيعية بـ kernel (RBF) و<code>OutlierFraction</code>. مفيد لما التوزيع معروفش أو أبعاده كتير.</li></ul>
+<div class="tip">الترتيب: <b>Hotelling (parametric, unimodal) → GMM (parametric, multimodal) → OCSVM (non-parametric)</b>.</div></div>
+
+<div class="card"><h3>نقد لازم تقوله</h3>
+<ul><li>ده <b>مش RUL</b> (هدف المسابقة): ده كشف شاذ/تصنيف حالة.</li>
+<li>استخدمنا الـ labels (من الـ RUL) عشان نحدد «الطبيعي» ⇒ ده <b>semi-supervised</b>، ومش ممكن في الواقع من غير تاريخ run-to-failure.</li>
+<li>الـ PCs ملهاش معنى فيزيائي، وقلّلنا الفضاء لـ 2 بس للرسم.</li></ul></div>
+
+<div class="say">We standardise the fourteen informative sensors, apply PCA, and keep the first two components, which explain seventy-nine percent of the variance. Assuming the long-life data are normal, we set Hotelling thresholds from the chi-square distribution with two degrees of freedom, and the engines close to failure fall outside them.</div>`,
+quiz: [
+ { q: 'ليه شلنا بعض الحساسات قبل PCA؟', o: ['لأنها ثابتة (مفيهاش تباين فمفيدة)', 'لأنها غالية', 'لأنها متعلقة بالـ test'], w: 'ثابتة = معلومة صفر.' },
+ { q: 'ليه استخدمنا χ² بدل Hotelling T² الحقيقي؟', o: ['العينات كتير جداً (20631) مقابل متغيرين', 'لأن χ² أدق', 'لأن البيانات مش طبيعية'], w: 'T² للعينات القليلة.' },
+ { q: 'قيمة threshold عند 1% outlier بـ 2 درجات حرية =', o: ['9.21', '5.99', '13.82'], w: '−2·ln(0.01) = 9.21.' },
+ { q: 'متى نفضّل GMM على Hotelling؟', o: ['لما البيانات الطبيعية فيها أكتر من تجمّع (multimodal)', 'لما العينات قليلة', 'لما مفيش PCA'], w: 'Hotelling بيفترض unimodal.' },
+ { q: 'إيه اللي بيحدد عدد الـ clusters في GMM؟', o: ['AIC (أقل قيمة)', 'عدد الـ PCs', 'الـ RUL'], w: 'Akaike Information Criterion.' },
+ { q: 'ليه تمرين C-MAPSS ده «مش بيجاوب سؤال المسابقة»؟', o: ['بيعمل classification/كشف شاذ مش بيتنبأ بالـ RUL', 'الداتا ناقصة', 'الـ PCA غلط'], w: 'الهدف الأصلي RUL.' }
+]},
+
+/* ───────── 8 ───────── */
+{ title: 'Data-Driven Models: ML، المقاييس، Over/Underfitting (B5)', icon: '🤖', html: `
+<div class="card pink"><h3>أنواع Machine Learning</h3>
+<div class="scroll"><table>
+<tr><th></th><th>الخرج</th><th>مثال مونيتورنج</th></tr>
+<tr><td><b>Classification</b> (supervised)</td><td>فئة (discrete)</td><td>عطل/مفيش، نوع العطل</td></tr>
+<tr><td><b>Regression</b> (supervised)</td><td>رقم متصل</td><td>PEMS: تقدير انبعاثات NO/SO₂ من متغيرات العملية</td></tr>
+<tr><td><b>Clustering</b> (unsupervised)</td><td>مجموعات</td><td>تجميع أسواق كهرباء متشابهة</td></tr>
+<tr><td>Association</td><td>علاقات بين متغيرات</td><td>توصية</td></tr>
+</table></div></div>
+
+<div class="card teal"><h3>مقاييس Classification</h3>
+<div class="eq">TPR (Recall) = TP / (TP + FN)        FPR = FP / (FP + TN)
+TNR (Specificity) = TN / (TN + FP)
+Accuracy = (TP + TN) / total
+Precision = TP / (TP + FP)
+F1 = 2·Precision·Recall / (Precision + Recall)</div>
+<ul><li>الـ classifier بيدّي <b>score</b> وإحنا بنختار <b>threshold</b>. لو الـ FN غالي (عطل ماكينة): <b>نخفض الـ threshold</b> ⇒ FNR تقل بس FPR تزيد.</li>
+<li><b>ROC:</b> TPR ضد FPR. <b>AUC</b>: 1 = مثالي، 0.5 = عشوائي. أفضل نقطة بتعتمد على <b>تكلفة FP وFN</b>.</li></ul></div>
+
+<div class="card yellow"><h3>مقاييس Regression</h3>
+<div class="eq">SSE = Σ (yᵢ − ŷᵢ)²                SST = Σ (yᵢ − ȳ)²
+R²  = 1 − SSE/SST
+R²adj = 1 − (SSE/(n−m)) / (SST/(n−1))      (m = عدد المعاملات)
+RMSE = √(SSE/(n−m))   ← بنفس وحدة المتغير</div>
+<div class="warn"><b>R² عمره ما بيقل</b> لما تزود معاملات (حتى لو بتعمل overfitting). عشان كده بنقارن بـ <b>adjusted R²</b> أو أحسن: على <b>داتا validation/test</b>.</div>
+<p><b>Clustering:</b> Elbow (مجموع المسافات ضد k) وSilhouette <code>s = (b − a)/max(a, b)</code> (a: متوسط المسافة جوّه الكلاستر، b: لأقرب كلاستر تاني).</p></div>
+
+<div class="card violet"><h3>Underfitting ضد Overfitting</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Underfitting</th><th>Overfitting</th></tr>
+<tr><td>الموديل</td><td>بسيط زيادة</td><td>معقد زيادة (بيحفظ الضوضاء)</td></tr>
+<tr><td>Bias / Variance</td><td>bias عالي، variance قليل</td><td>bias قليل، variance عالي</td></tr>
+<tr><td>Train error / Test error</td><td>عالي / عالي</td><td>واطي جداً / عالي</td></tr>
+<tr><td>العلاج</td><td>زوّد الـ features أو التعقيد</td><td>زوّد الداتا، قلّل الـ features، بسّط الموديل، validation</td></tr>
+</table></div>
+<p>الهدف: <b>أقل خطأ على ملاحظات جديدة</b>، مش على التدريب.</p></div>
+
+<div class="card green"><h3>Train / Validation / Test و Cross-validation</h3>
+<ul><li><b>Training:</b> نظبط الأوزان. <b>Validation:</b> نظبط الـ hyperparameters (تقييم غير متحيّز نسبياً). <b>Test:</b> «المعيار الذهبي»، بنستخدمه <b>مرة واحدة</b> في الآخر لمقارنة الموديلات.</li>
+<li><b>k-fold CV:</b> نقسّم الداتا k جزء، ندرّب على k−1 ونختبر على الباقي ونكرر، ونحسب متوسط الخطأ. <b>Leave-one-out</b> = k = n. للداتا الكبيرة: <b>holdout</b> أرخص.</li>
+<li><b>Sample selection:</b> cvpartition (يحافظ على توزيع متغير)، Autotraining (histogram مسطّح)، <b>Homogeneous Multi-Partition</b> (تقسيم بالمسافة الإقليدية). في السلايد HMP أعطى أحسن R² (0.941 مقابل 0.932).</li></ul></div>
+
+<div class="card pink"><h3>مثالين من المحاضرة</h3>
+<ul><li><b>Air-Cooled Condenser (regression):</b> الـ vacuum. موديل semi-empirical (بعد ضبط بارامتراته) بخطأ ~7% بمتغيرين بس (ACC load وحرارة الجو)، لكن الـ <b>data-driven بكل المتغيرات</b> (ML وNN) نزل لـ <b>&lt; 3%</b>. يعني: مع معلومة قليلة المعرفة الفيزيائية بتكسب، ومع داتا غنية الـ data-driven بيكسب.</li>
+<li><b>Electricity market (classification):</b> توقع احتمال قبول عرض (30 مليون عرض!). بنختار threshold مثالي، ومقاييس: AUC + classification error + TACCR، وتدريب على partitions 10%/5%/1% لتقليل الحساب.</li></ul></div>
+
+<div class="card"><h3>القواعد الذهبية (Summing up)</h3>
+<ol><li>ابدأ بأبسط موديل (خطي).</li><li>لو الأبسط شغال، انسَ المعقد.</li><li>لا يوجد موديل «الأفضل دايماً».</li><li>Data pre-treatment/selection بتفرق كتير.</li><li>لو عايز تفهم العلاقات: موديل شفاف. لو التنبؤ بس: ممكن opaque (ANN).</li></ol>
+<div class="warn"><b>من Lecture 6:</b> جدول الإعلانات/المبيعات (كلها بين 90$ و150$ ثم يسأل عن 200$) = <b>extrapolation</b> برّه نطاق التدريب، وخطر ما تثقش فيه. والأهم: <b>طريقة استخدامك</b> للموديل أهم من قائمة الموديلات.</div></div>
+
+<div class="say">The aim of a data-driven model is to minimise the error on new observations, not on the training data. A model that is too simple underfits, with high bias; a model that is too complex overfits, with low training error and high test error. We choose it with cross-validation and report the final error on a test set used only once.</div>`,
+quiz: [
+ { q: 'Overfitting يعني…', o: ['خطأ التدريب واطي جداً وخطأ الاختبار عالي', 'خطأ التدريب عالي', 'الاتنين واطيين'], w: 'الموديل حفظ الضوضاء.' },
+ { q: 'ليه R² مش كفاية لاختيار الموديل؟', o: ['عمره ما بيقل لما تزود معاملات، حتى لو overfitting', 'بيقل دايماً', 'ما بيتحسبش على الاختبار'], w: 'استخدم adjusted R² أو validation.' },
+ { q: 'الـ test set بنستخدمه…', o: ['مرة واحدة في الآخر لتقييم الموديل النهائي', 'كل تكرار', 'للتدريب'], w: 'ولو ظبطت عليه يبقى اتحوّل لـ validation.' },
+ { q: 'لو تكلفة الـ FN عالية جداً (عطل ماكينة) نعمل إيه في الـ threshold؟', o: ['نخفضه: FNR تقل وFPR تزيد', 'نرفعه', 'نسيبه 0.5'], w: 'نوازن حسب تكلفة FP وFN.' },
+ { q: 'AUC = 0.5 معناه…', o: ['classifier عشوائي', 'مثالي', 'سيئ جداً بالعكس'], w: 'المثالي = 1.' },
+ { q: 'ليه الـ SE أحسن بمتغيرين بس في مثال ACC؟', o: ['لأن شكل الموديل بيحمل معرفة فيزيائية', 'لأنه data-driven', 'لأن الداتا قليلة'], w: 'مع كل المتغيرات الـ data-driven بيكسب (< 3%).' },
+ { q: 'جدول الإعلانات 90–150$ وبيسأل عن 200$: المشكلة؟', o: ['Extrapolation برّه نطاق التدريب', 'Underfitting', 'نقص المتغيرات'], w: 'مثال الدكتور في Lecture 6.' }
+]}
+];
+
+let cur = Math.min(Store.get('bLessonAt', 0), L.length - 1);
+function draw() {
+  const done = Store.get('bLessons', {});
+  const chips = document.getElementById('chips'); chips.innerHTML = '';
+  L.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn small' + (i === cur ? ' yellow' : '');
+    b.textContent = `${done[i] ? '✅' : l.icon} ${i + 1}`; b.title = l.title;
+    b.onclick = () => { cur = i; draw(); };
+    chips.appendChild(b);
+  });
+  const host = document.getElementById('lesson');
+  host.innerHTML = `<h2>${L[cur].icon} الدرس ${cur + 1}: ${L[cur].title}</h2>${L[cur].html}<div class="card yellow" id="check"><h3>🧠 فحص الفهم</h3></div>`;
+  let right = 0, answered = 0;
+  const check = document.getElementById('check');
+  const msg = document.createElement('p');
+  L[cur].quiz.forEach((q, n) => renderMCQ(check, q, ok => {
+    answered++; if (ok) right++;
+    if (answered === L[cur].quiz.length) {
+      if (right === answered) {
+        const d = Store.get('bLessons', {}); d[cur] = 1; Store.set('bLessons', d); confetti(80);
+        msg.innerHTML = '<b>🎉 عاش! الدرس خلص.</b>';
+      } else {
+        msg.innerHTML = `<b>جبت ${right} من ${answered}. اقرأ الشرح وجرّب تاني.</b> `;
+        const again = document.createElement('button'); again.className = 'btn small pink'; again.textContent = '🔁 أعيد'; again.onclick = draw;
+        msg.appendChild(again);
+      }
+    }
+  }, `${n + 1})`));
+  check.appendChild(msg);
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === L.length - 1;
+  Store.set('bLessonAt', cur);
+}
+document.getElementById('prev').onclick = () => { if (cur > 0) { cur--; draw(); scrollTo(0, 0); } };
+document.getElementById('next').onclick = () => { if (cur < L.length - 1) { cur++; draw(); scrollTo(0, 0); } };
+draw();
+</script>
+</body>
+</html>
