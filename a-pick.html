@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>اختار موضوع الشفوي A – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/a-topics.js"></script>
+<style>
+  .ltr{direction:ltr;text-align:left}
+  .pick-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:14px 0}
+  .pcard{cursor:pointer;text-align:start;font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;background:var(--card);box-shadow:5px 5px 0 var(--shadow);transition:transform .1s}
+  .pcard:hover{transform:translate(-2px,-2px)}
+  .pcard.on{background:var(--yellow);color:var(--on-accent);transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
+  .pcard .ico{font-size:34px;display:block}
+  .pcard h3{margin:6px 0 4px;font-size:17px;direction:ltr;text-align:left}
+  .pcard .ready{float:inline-end}
+  .slide{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--shadow);min-height:230px}
+  .slide h3{direction:ltr;text-align:left;margin-top:0}
+  .slide ul{direction:ltr;text-align:left;font-size:18px;line-height:1.7}
+  .dots{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  .dots i{width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;cursor:pointer;background:var(--card)}
+  .dots i.on{background:var(--pink)}
+  .timer{font:800 30px "Baloo Bhaijaan 2",sans-serif;direction:ltr;text-align:center}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .tabs button.on{background:var(--yellow);color:var(--on-accent)}
+  .qrow summary{direction:ltr;text-align:left;font-weight:700}
+  .qrow .hint{color:var(--muted);font-size:14px}
+  #panel section{margin:18px 0}
+  .full pre{white-space:pre-wrap;direction:ltr;text-align:left;font:600 15px/1.7 Cairo,sans-serif;background:var(--soft-violet);border:2px dashed var(--violet);border-radius:14px;padding:12px 16px}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🎯🅰️</span><h1>اختار <span class="mark">موضوعك</span> لشفوي A</h1>
+<p>شفوي د. Mantelli فردي: بيناقشك في <b>مشروعك</b> وفي <b>نظرية المادة</b>. دوس على أي موضوع من الـ 7 تحت، وهيظهرلك الشرح، الأمثلة (صناعية وباك إند)، أسئلة، وبروفة.</p></div>
+
+<div class="card yellow"><h3>🎓 القاعدة (من الدكتور)</h3>
+<p>التسليم عرض جماعي + الأكواد (قبل الشفوي بـ 5 أيام عمل). الشفوي <b>فردي</b>: بيسألك على شغلك وعلى النظرية (حتى خوارزميات ما استخدمتهاش)، وبيدوّر على <b>تحليل نقدي</b> مش مجرد أرقام. الـ AI مسموح كأداة بس لازم تفهم.</p>
+<p class="tip">كل موضوع جاهز بـ: 5 نقط (≈ دقيقة لكل واحدة) + <b>أمثلة من الصناعة والباك إند</b> + أسئلة «ليه؟» + تمرين صغير. موضوع <b>مشروعك</b> لازم يكون 100%.</p></div>
+
+<h2>1️⃣ اختار الموضوع</h2>
+<div class="pick-grid" id="grid"></div>
+
+<div id="panel"></div>
+
+<h2>🧭 مش عارف تختار؟</h2>
+<div class="card teal">
+<div class="scroll"><table>
+<tr><th>لو إنت…</th><th>اختار</th></tr>
+<tr><td>عايز تبقى جاهز 100% على اللي هتتحاسب عليه</td><td>🔥 مشروعك (ابدأ بيه)</td></tr>
+<tr><td>بتحب المعادلات والمشتقات</td><td>📐 RSA</td></tr>
+<tr><td>بتحب الإحصاء والتوزيعات</td><td>🎲 Uncertainty أو 🎰 Monte Carlo</td></tr>
+<tr><td>بتحب الخوارزميات</td><td>🐦 Optimization</td></tr>
+<tr><td>عايز تربط المادة كلها</td><td>🏔️ Robust design</td></tr>
+<tr><td>بتحب التجارب والـ surrogate</td><td>🧊 DOE</td></tr>
+</table></div>
+<p class="warn"><b>الأولوية:</b> 1) مشروعك بكل الأرقام، 2) MC وDOE وRSA لأنهم في مشروعك، 3) Optimization وRobust لأنهم نظرية بس ومتوقعين. جرّب كمان <a href="cards.html">كروت الشفوي</a> و<a href="quiz.html">الكويز</a>.</p></div>
+
+<footer>المحتوى مرجع للمذاكرة، صياغتي أنا لمحاضرات الجزء A. راجع الأرقام والنظريات مع سلايدات الدكتور وكودك.</footer>
+</main>
+
+<script>window.PICK_CFG={topics:ATOPICS,eg:{},key:"aPick"};</script>
+<script src="assets/picker.js"></script>
+</body>
+</html>

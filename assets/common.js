@@ -14,7 +14,7 @@ const PAGES = [
   ['index.html', '🏠 الرئيسية'], ['lessons.html', '📚 الدروس'], ['lab.html', '🧪 المعمل'],
   ['slides.html', '🎤 تدريب العرض'], ['quiz.html', '🎯 الكويز'], ['cards.html', '🃏 أسئلة الشفوي'],
   ['practice.html', '🧮 مسائل'], ['summary.html', '⚡ الملخص'], ['guide.html', '📖 الشرح المفصل'], ['course.html', '🗺️ حكاية المادة'],
-  ['b-index.html', '🅱️ الجزء B (الشفوي)'], ['roadmap.html', '🧭 خريطة المادة'], ['project.html', '📝 المشروع'], ['english.html', '🇬🇧 إنجليزي']
+  ['b-index.html', '🅱️ الجزء B (الشفوي)'], ['roadmap.html', '🧭 خريطة المادة'], ['project.html', '📝 المشروع'], ['a-pick.html', '🎯 اختار موضوعك A'], ['english.html', '🇬🇧 إنجليزي']
 ];
 const PAGES_B = [
   ['b-index.html', '🅱️ الرئيسية B'], ['b-exam.html', '🎓 الامتحان'], ['b-pick.html', '🎯 اختار موضوعك'], ['b-lessons.html', '📚 دروس B'], ['b-lab.html', '🧪 معمل B'],
