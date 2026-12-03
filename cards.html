@@ -7,10 +7,15 @@
 <title>أسئلة الشفوي – معمل E3</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
+<script src="assets/a-topics.js"></script>
+<script src="assets/b-examples.js"></script>
+<script src="assets/card-examples.js"></script>
 <style>
   .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
   .flash .en{font-size:21px;font-weight:700;display:block}
   .ans{border-top:3px dashed var(--ink);margin-top:16px;padding-top:12px}
+  .egbox{margin-top:14px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:var(--card);text-align:start;box-shadow:4px 4px 0 var(--shadow)}
+  .egbox p{margin:6px 0}
 </style>
 </head>
 <body>
@@ -69,7 +74,8 @@ function draw() {
   const i = order[pos], c = C[i];
   $('info').textContent = `كارت ${pos + 1} / ${order.length} · عرفت ${n} من ${C.length}`;
   $('card').innerHTML = `<div>${k[i] ? '<span class="tag green">عرفتها</span>' : '<span class="tag pink">لسه</span>'}</div>
-    <span class="en ltr">${c[0]}</span>` + (flipped ? `<div class="ans"><p>${c[1]}</p><div class="say">${c[2]}</div></div>` : '<p style="color:var(--muted)">دوس على الكارت عشان تشوف الإجابة</p>');
+    <span class="en ltr">${c[0]}</span>` + (flipped ? `<div class="ans"><p>${c[1]}</p><div class="say">${c[2]}</div>${cardEgHTML(CARD_EG_A[i])}</div>` : '<p style="color:var(--muted)">دوس على الكارت عشان تشوف الإجابة</p>');
+  cardEgBind();
 }
 function flip() { flipped = !flipped; draw(); }
 function rate(v) {
