@@ -7,6 +7,7 @@
 <title>الملخص السريع – معمل E3</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
+<script src="assets/lesson-examples.js"></script>
 </head>
 <body>
 <nav class="top"></nav>
@@ -61,6 +62,13 @@ RSA:          μ ≈ g(Z̄) + ½ Σ g''ᵢ σᵢ²      σ ≈ √Σ (g'ᵢ σ�
 <li>فرق خطأ σ بين خطوات δ صغير (−5.83% لـ −5.43%)، فسبب الخطأ تقطيع تايلور مش الخطوة.</li>
 <li>السطح أسرع بحوالي 2–3 مرات بس هنا، لأن الموديل نفسه رخيص.</li>
 <li>الكود ما استخدمش <code>fitdist</code> ولا <code>lhsdesign</code> (مفيش Statistics Toolbox)، فترتيب أزواج LHS ممكن يختلف عن MATLAB.</li></ul></div>
+<h2>💡 أمثلة للمراجعة</h2>
+<div id="egs"></div>
+<script>
+const EGT=["🔥 الجهاز والمشكلة","⚙️ الموديل","📊 Task 1: شكل البيانات","🧩 Tasks 2 و3: التجارب والمعادلة البديلة","🎲 Task 4: Monte Carlo","🎚️ Tasks 5 و6: الحساسية والـ RSA"];
+document.getElementById("egs").innerHTML=LESSON_EG_A.map((l,i)=>lessonEgHTML(l.slice(0,2),EGT[i])).join("");
+lessonEgBind(document);
+</script>
 </main>
 </body>
 </html>

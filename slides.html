@@ -7,6 +7,8 @@
 <title>تدريب العرض – معمل E3</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
+<script src="assets/lesson-examples.js"></script>
+<script src="assets/site-examples.js"></script>
 </head>
 <body>
 <nav class="top"></nav>
@@ -65,8 +67,10 @@ function draw() {
     <div class="warn"><b>أرقام مفتاحية:</b> <span class="ltr">${s.keys}</span></div>
     ${s.img ? `<img class="fig" src="assets/img/${s.img}" alt="${s.t}">` : ''}
     <div class="say ${hidden ? 'hidden' : ''}">${s.say}</div>
+    ${lessonEgHTML([SLIDE_EG[cur]], "💡 مثال تقدر تقوله")}
     <details><summary>❓ ممكن يسألك: ${s.q[0]}</summary><p>${s.q[1]}</p></details>
     ${cur === S.length - 1 ? '<button class="btn pink" id="finish">🏁 خلصت العرض، احفظ وقتي</button>' : ''}</div>`;
+  lessonEgBind(document.getElementById("slide"));
   const f = document.getElementById('finish');
   if (f) f.onclick = () => { stop(); if (totalSec > 0) Store.set('slideTime', totalSec); confetti(100); f.textContent = `🎉 وقتك ${fmt(totalSec)}`; };
   document.getElementById('num').textContent = `${cur + 1} / ${S.length}`;

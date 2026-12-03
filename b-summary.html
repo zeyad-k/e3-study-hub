@@ -7,6 +7,7 @@
 <title>ملخص الجزء B – معمل E3</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
+<script src="assets/lesson-examples.js"></script>
 </head>
 <body>
 <nav class="top"></nav>
@@ -64,6 +65,13 @@ silhouette s = (b−a)/max(a,b)</div>
 <ul><li><b>جاوب «ليه؟» على كل جملة</b></li><li>5 دقايق عرض (≤5 سلايد) + 10 أسئلة، ثم 10+5 تمرين أو 15 أسئلة <i>(أكّد الشكل)</i></li><li>جهّز: «إزاي أطبّقه على المونيتورنج؟»</li><li>انقد الداتا: extrapolation، كفاية معلومات؟، leakage</li><li>ما تعرضش اللي مش فاهمه</li></ul></div>
 </div>
 <footer>موقع مذاكرة شخصي. راجع أي معلومة مع سلايدات الدكتور.</footer>
+<h2>💡 أمثلة للمراجعة</h2>
+<div id="egs"></div>
+<script>
+const EGT=["🧭 المونيتورنج: الفكرة والتصميم","🏷️ المصطلحات وFDD","⚖️ Data Reconciliation: النظرية","🧮 DR عملي","🗺️ الاستراتيجية والإحصاء","🔬 PCA","✈️ C-MAPSS","🤖 Data-Driven Models"];
+document.getElementById("egs").innerHTML=LESSON_EG_B.map((l,i)=>lessonEgHTML(l.slice(0,2),EGT[i])).join("");
+lessonEgBind(document);
+</script>
 </main>
 </body>
 </html>

@@ -40,6 +40,7 @@ img{max-width:100%;border:1px solid #ddd;border-radius:6px;margin:8px 0}
 .kpi div{background:#eef;border-radius:8px;padding:10px;text-align:center}
 .kpi b{display:block;font-size:20px;color:var(--navy)}
 .warn{background:#fdf1dd;border:1px solid var(--orange);border-radius:8px;padding:10px 14px;margin:10px 0}
+.eg{border:1px solid #ddd;border-left:5px solid var(--orange);border-radius:8px;padding:8px 14px;margin:10px 0;background:#fffdf7}
 details{border:1px solid #ddd;border-radius:8px;margin:8px 0;background:#fff}
 summary{cursor:pointer;padding:8px 12px;font-weight:600;color:var(--navy);background:#f0f0fa;border-radius:8px}
 details[open] summary{border-bottom:1px solid #ddd;border-radius:8px 8px 0 0}
@@ -210,7 +211,26 @@ footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
 <tr><td>CPU time</td><td>Processor time (average of repetitions)</td><td>زمن المعالج (متوسط تكرارات)</td></tr>
 <tr><td>rng(2026)</td><td>Fixes the random seed</td><td>تثبيت الـ seed</td></tr></table>
 </section>
+<section id="examples">
+<h2>11. Examples / أمثلة</h2>
+<p class="en">Industrial, back-end and project examples for each part of the assignment.</p>
+<p class="ar">أمثلة صناعية وباك إند ومن المشروع لكل جزء من الـ assignment.</p>
+<div id="egs"></div>
+</section>
 </main>
+<script src="assets/lesson-examples.js"></script>
+<script>
+(function () {
+  var names = ['Problem / المشكلة', 'Model / الموديل', 'Task 1 – Fit', 'Tasks 2–3 – DOE and surfaces', 'Task 4 – Monte Carlo', 'Tasks 5–6 – Sensitivity and RSA'];
+  var lab = { ind: '🏭 Industrial', be: '💻 Back-end', own: '🔥 Your project' };
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  document.getElementById('egs').innerHTML = LESSON_EG_A.map(function (l, i) {
+    return '<h3>' + names[i] + '</h3>' + l.map(function (e) {
+      return '<div class="eg"><b>' + lab[e.k] + ' · ' + esc(e.t) + '</b><div class="en">' + esc(e.en) + '</div><div class="ar">' + e.ar + '</div></div>';
+    }).join('');
+  }).join('');
+})();
+</script>
 <footer>Assignment E · Dataset E-3 · generated for study / preparation of the oral exam · أُعدّ للمذاكرة والتحضير للامتحان الشفهي</footer>
 <script>
 (function(){

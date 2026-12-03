@@ -7,6 +7,8 @@
 <title>المسائل – معمل E3</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
+<script src="assets/lesson-examples.js"></script>
+<script src="assets/site-examples.js"></script>
 <script src="assets/problems.js"></script>
 </head>
 <body>
@@ -39,7 +41,9 @@ function fresh() {
     <form class="row" id="form"><input type="text" inputmode="decimal" id="ans" placeholder="إجابتك" autocomplete="off" dir="ltr"><span class="ltr">${p.unit}</span><button class="btn green">✔️ صحّح</button></form>
     <p id="fb" role="status"></p>
     <div class="row"><button class="btn" id="show">👁️ وريني الحل</button><button class="btn pink" id="new">🎲 أرقام جديدة</button><button class="btn yellow" id="nxt">النوع التالي ←</button></div>
-    <div class="eq" id="sol" hidden></div>`;
+    <div class="eq" id="sol" hidden></div>
+    <div id="egp" hidden>${lessonEgHTML([PRACTICE_EG[cur]], "📌 المفهوم ده بيتطبق فين؟")}</div>`;
+  lessonEgBind($("egp"));
   $('sol').textContent = p.solution;
   $('form').onsubmit = e => {
     e.preventDefault();
@@ -47,11 +51,11 @@ function fresh() {
     if (Number.isNaN(v)) { $('fb').textContent = 'اكتب رقم الأول 🙂'; return; }
     const tol = p.abs !== undefined ? p.abs : Math.abs(p.answer) * 0.012;
     if (Math.abs(v - p.answer) <= tol) {
-      $('fb').innerHTML = '<b>🎉 صح!</b>'; confetti(40); $('sol').hidden = false;
+      $('fb').innerHTML = '<b>🎉 صح!</b>'; confetti(40); $('sol').hidden = false; $('egp').hidden = false;
       const d = Store.get('practice', {}); d[cur] = 1; Store.set('practice', d); chips();
     } else $('fb').innerHTML = '<b>🤔 مش مظبوطة. راجع الخطوات وجرّب تاني.</b>';
   };
-  $('show').onclick = () => { $('sol').hidden = false; };
+  $('show').onclick = () => { $('sol').hidden = false; $('egp').hidden = false; };
   $('new').onclick = fresh;
   $('nxt').onclick = () => { cur = (cur + 1) % PROBLEMS.length; fresh(); };
 }

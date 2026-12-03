@@ -7,6 +7,8 @@
 <title>معمل B التفاعلي – معمل E3</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/common.js"></script>
+<script src="assets/lesson-examples.js"></script>
+<script src="assets/site-examples.js"></script>
 <script src="assets/b-data.js"></script>
 <style>
   .ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:10px 0}
@@ -42,6 +44,7 @@
 </div>
 
 <!-- ============ LAB 2: PCA ============ -->
+<div data-eg="0"></div>
 <h2 id="l2">🔬 2) PCA على بيانات من متغيرين</h2>
 <div class="card yellow">
 <p>بيانات (x1, x2) مرتبطة بدرجة ρ. المحاور الحمرا هي PC1/PC2 (طولها = 2σ). جرّب: <b>ρ = 0</b> (مفيش ارتباط ⇒ PCA ملوش لازمة)، و<b>غيّر scale المتغير 2</b> مع/من غير standardize.</p>
@@ -58,6 +61,7 @@
 </div>
 
 <!-- ============ LAB 3: OVERFIT ============ -->
+<div data-eg="1"></div>
 <h2 id="l3">📉 3) Overfitting: درجة متعددة الحدود ضد عدد العينات</h2>
 <div class="card pink">
 <p>الدالة الحقيقية منحنى ناعم + ضوضاء. بنفحص متعددة حدود بدرجة d. شوف <b>RMSE التدريب</b> (بينزل دايماً) و<b>RMSE الاختبار</b> (بيرجع يطلع).</p>
@@ -76,6 +80,7 @@
 </div>
 
 <!-- ============ LAB 4: HOTELLING ============ -->
+<div data-eg="2"></div>
 <h2 id="l4">✈️ 4) Hotelling / Mahalanobis على داتا C-MAPSS</h2>
 <div class="card violet">
 <p>النقط = <b>scores أول PCين</b> لعينة (600 نقطة) من محركات FD001 (محسوبة من داتا NASA). الـ <b>ellipse</b> هي حدود Hotelling المبنية على فئة <b>long</b> (الطبيعي) بـ <b>χ² بدرجتين حرية</b>. غيّر مستوى الـ outlier وشوف مين بيطلع برّه.</p>
@@ -87,6 +92,7 @@
 </div>
 
 <!-- ============ LAB 5: ROC ============ -->
+<div data-eg="3"></div>
 <h2 id="l5">🎚️ 5) عتبة التصنيف: Confusion matrix وROC</h2>
 <div class="card green">
 <p>ماكينة سليمة (<b>N(0,1)</b>) وماكينة بعطل (<b>N(d,1)</b>) على إشارة واحدة. اختار threshold وشوف المقاييس. غيّر <b>تكلفة الـ FN</b> وشوف إزاي أحسن threshold بيتحرك.</p>
@@ -101,6 +107,7 @@
 <div class="stats" id="cmStats"></div>
 <div class="tip" id="cmMsg"></div>
 </div>
+<div data-eg="4"></div>
 </main>
 
 <script>
@@ -333,5 +340,6 @@ function rocDraw() {
 }
 ['dsep', 'prev', 'thr', 'cost'].forEach(i => $(i).oninput = rocDraw); rocDraw();
 </script>
+<script>document.querySelectorAll("[data-eg]").forEach(d=>{d.innerHTML=lessonEgHTML(LAB_EG_B[+d.dataset.eg],"💡 مثال");});lessonEgBind(document);</script>
 </body>
 </html>
