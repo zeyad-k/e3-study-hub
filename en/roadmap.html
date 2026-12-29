@@ -1,0 +1,148 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Course map – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<style>
+  .tl{display:flex;gap:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);margin:14px 0}
+  .tl div{padding:10px 12px;text-align:center;border-inline-end:3px solid var(--ink);font-weight:700;color:var(--on-accent)}
+  .tl div:last-child{border:0}
+  .tl small{display:block;font-weight:600;opacity:.85}
+  @media(max-width:640px){.tl{flex-direction:column}.tl div{border-inline-end:0;border-bottom:3px solid var(--ink)!important;flex:none!important}}
+  td.d{white-space:nowrap;font-weight:700;direction:ltr;text-align:center}
+  .core li{margin:7px 0}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🧭</span><h1><span class="mark">Course</span> map</h1>
+<p>The 19 lectures in the order they were actually taught, the key items in each part, and how they turn into the exam and the project.</p></div>
+
+<div class="card yellow"><h3>🧩 The course in 4 lines</h3>
+<ul>
+<li>The course has two halves: <b>Part A (Dr. Mantelli)</b>: robust design when the inputs are uncertain. <b>Part B (Prof. Sorce)</b>: monitoring and diagnostics with data and models.</li>
+<li>Part A is assessed by a <b>group project (≤ 3 students) with a presentation + code</b>, followed by an <b>individual oral</b> on your work and the course theory.</li>
+<li>Part B is assessed by an <b>oral of about 30 minutes</b> (details below).</li>
+<li>Final grade = <b>average of the two parts</b>, provided you <b>pass both</b>. You can retake the exam if you are not happy with the grade.</li>
+</ul>
+<p class="tip">The idea that runs through the whole course: <b>no measurement and no model is exact. The real work is to know how large the uncertainty is and act on it.</b> In A you compute it and design for it, in B you monitor and diagnose with it.</p></div>
+
+<h2>🗓️ Timeline (19 lectures)</h2>
+
+<div class="card pink"><h3>🅰️ Part A: robust design under uncertainty (21/9 → 26/10)</h3>
+<div class="scroll"><table>
+<tr><th>Date</th><th>What was covered</th><th>Key item</th><th>Where to study it</th></tr>
+<tr><td class="d">21/9</td><td>Course introduction, MATLAB, basic probability, PDF and CDF</td><td>The probability of a single value = 0 for continuous variables; what matters is the probability of a range</td><td><a href="lessons.html">Lessons</a></td></tr>
+<tr><td class="d">23/9</td><td>Distributions: Uniform / Gaussian / Weibull, aleatory vs epistemic uncertainty, variance and covariance</td><td>Choosing the right distribution and interpreting the mean and spread</td><td><a href="lessons.html">Lessons</a></td></tr>
+<tr><td class="d">28/9</td><td>Covariance exercise, ANOVA, first Monte Carlo example (dice)</td><td>Monte Carlo = random samples → model → statistics</td><td><a href="lessons.html">Lessons</a></td></tr>
+<tr><td class="d">30/9</td><td>Monte Carlo on a cantilever + MSPE analysis</td><td>Number of samples: stability of the result against computing time</td><td><a href="lab.html">Lab</a></td></tr>
+<tr><td class="d">5/10</td><td>End of MSPE (a few thousand samples are enough), start of approximate sensitivity (RSA)</td><td>Finite differences and Taylor: second-order mean and first-order variance</td><td><a href="lab.html">Lab</a></td></tr>
+<tr><td class="d">7/10</td><td>RSA in code and the problems of the perturbation step, start of DOE</td><td>Full factorial, CCD and Latin hypercube</td><td><a href="lessons.html">Lessons</a></td></tr>
+<tr><td class="d">12/10</td><td>DOE + response surface (MATLAB), forming project groups</td><td>A response surface instead of the expensive model, and the R² criterion</td><td><a href="lab.html">Lab</a></td></tr>
+<tr><td class="d">19/10</td><td>Optimization: line search, trust region, penalty, stochastic algorithms (GA, PSO)</td><td>Deterministic is fast but gets stuck; stochastic explores and costs more</td><td><a href="lessons.html">Lessons</a></td></tr>
+<tr><td class="d">21/10</td><td>Multi-objective optimization (Pareto) and robust design, PSO exercise</td><td>Improving the mean and the variance together</td><td><a href="lessons.html">Lessons</a></td></tr>
+<tr><td class="d">26/10</td><td>Presentation of projects A–F and the submission and grading rules</td><td>Understanding the tools, not programming from scratch</td><td><a href="practice.html">Problems</a> · <a href="project.html">Your project</a></td></tr>
+</table></div></div>
+
+<div class="card teal"><h3>🅱️ Part B: monitoring and diagnostics (28/10 → 2/12)</h3>
+<div class="scroll"><table>
+<tr><th>Date</th><th>What was covered</th><th>Key item</th><th>Where to study it</th></tr>
+<tr><td class="d">28/10</td><td>B1: introduction to monitoring, maintenance strategies, KPIs</td><td>Comparison with the expected value, reference conditions, and the controller can hide degradation</td><td><a href="b-lessons.html">Part B lessons</a></td></tr>
+<tr><td class="d">2/11</td><td>B1+B2: industrial methods, ISO 13372, FDD stages</td><td>fault ≠ failure, and detection / identification / diagnosis</td><td><a href="b-lessons.html">Part B lessons</a></td></tr>
+<tr><td class="d">4/11</td><td>B2+B3: properties of a diagnosis system, classifiers, false alarms, introduction to DR</td><td>Speed of detection against false alarms (always a trade-off)</td><td><a href="b-lessons.html">Part B lessons</a></td></tr>
+<tr><td class="d">9/11</td><td>B3: data reconciliation and gross error detection</td><td>Correcting measurements with balances, the χ² test and smearing</td><td><a href="b-lab.html">Part B lab</a> · <a href="b-lessons.html">Part B lessons</a></td></tr>
+<tr><td class="d">18/11</td><td>B4: fault simulation, statistical models, PCA theory</td><td>Standardize → covariance → eigen → choosing the number of PCs</td><td><a href="b-lessons.html">Part B lessons</a></td></tr>
+<tr><td class="d">23/11</td><td>PCA exercise on degrading turbine engine data (C-MAPSS)</td><td>Correlation analysis and Hotelling T² for detection</td><td><a href="b-lab.html">Part B lab</a> · <a href="b-data.html">Exercise data</a></td></tr>
+<tr><td class="d">25/11</td><td>B5: Machine learning: classification / regression / clustering</td><td>Over/underfitting, metrics and the train/validation/test split</td><td><a href="b-lessons.html">Part B lessons</a> · <a href="b-quiz.html">Part B quiz</a></td></tr>
+<tr><td class="d">30/11</td><td>ML exercise (another lecturer): regression and checking overfitting</td><td>Choosing the model on validation, not on training</td><td><a href="b-lab.html">Part B lab</a></td></tr>
+<tr><td class="d">2/12</td><td>Last lecture, Q&A and the exam format</td><td>Knowledge + experience + data, and every project starts with “why?” questions</td><td><a href="b-exam.html">Exam</a></td></tr>
+</table></div>
+<p class="tip">The lecture on <b>real-time risk management (Industry 4.0)</b> was officially removed from the syllabus, so it is not required. The lecturer removed it because it was misunderstood in earlier exams.</p></div>
+
+<h2>⭐ The key items (if you only have one hour)</h2>
+<div class="grid">
+<div class="card pink core"><h3>🅰️ Part A: 8 ideas</h3>
+<ol>
+<li><b>Uncertainty</b> ≠ error: the inputs really do vary.</li>
+<li><b>Distributions</b>: Uniform / Normal / Weibull and how to fit them to data.</li>
+<li><b>Monte Carlo</b> is the reference (most accurate, most expensive).</li>
+<li><b>MSPE</b>: how many samples are enough?</li>
+<li><b>RSA</b>: very cheap but neglects curvature.</li>
+<li><b>DOE + response surface</b>: a cheap surrogate surface, checked with R² and new data.</li>
+<li><b>Optimization</b>: deterministic vs stochastic, and constraints by penalty.</li>
+<li><b>Pareto + robust</b>: there is no single solution, and the optimum must be robust.</li>
+</ol><p><a class="btn small pink" href="summary.html">Part A summary</a> <a class="btn small" href="english.html#a1">Part A English</a></p></div>
+
+<div class="card teal core"><h3>🅱️ Part B: 8 ideas</h3>
+<ol>
+<li><b>Monitoring</b> = measurement + comparison with the expected + decision.</li>
+<li><b>Comparable KPIs</b> (reference conditions) and watch out for the controller.</li>
+<li><b>FDD</b>: detection → identification → diagnosis, with a residual and a threshold.</li>
+<li><b>False alarms</b>: the biggest operational problem.</li>
+<li><b>Data reconciliation</b>: reduces uncertainty with balances, and χ² detects gross errors.</li>
+<li><b>PCA</b>: dimension reduction and anomaly detection with Mahalanobis.</li>
+<li><b>Data-driven models</b>: validation, over/underfitting and the danger of extrapolation.</li>
+<li><b>Knowledge + experience + data</b>, and AI is a tool you must criticise.</li>
+</ol><p><a class="btn small teal" href="b-summary.html">Part B summary</a> <a class="btn small" href="english.html#b1">Part B English</a></p></div>
+</div>
+
+<h2>🎓 The exam and the project (as confirmed in the lectures)</h2>
+
+<div class="card pink"><h3>🅰️ Part A: project + oral</h3>
+<ul>
+<li><b>Your project:</b> Assignment E (heat exchanger), of type D/E/F: you fit the data, then DOE, then Monte Carlo as reference, then compare which lighter method (RSA or response surface) can be a reliable substitute. Details on the <a href="project.html"><b>project page</b></a>.</li>
+<li><b>Submission:</b> a group presentation + <b>all the code</b>, <b>at least 5 working days</b> before the oral (otherwise you move to a later date).</li>
+<li><b>Repeatability condition:</b> fix the random seed and write it in the code or presentation.</li>
+<li><b>Your topics are ready:</b> <a href="a-pick.html">🎯 Choose an oral A topic</a> (7 topics with industrial and back-end examples).</li>
+<li><b>The oral:</b> individual, and they will ask about your work <b>and the course theory</b> (even optimization algorithms you did not use).</li>
+<li><b>Spirit of the grading:</b> critical analysis of the results, not just showing them, and explaining “why is the result like this?” with physics.</li>
+<li>All group members are responsible for everything submitted. AI is allowed as a tool, but you must understand and justify.</li>
+</ul></div>
+
+<div class="card teal"><h3>🅱️ Part B: the oral (format confirmed on 2/12)</h3>
+<div class="tl">
+  <div style="background:var(--pink);flex:5"><small>Choice</small>a topic from the lectures (≤ 5 slides)</div>
+  <div style="background:var(--yellow);flex:10"><small>Questions</small>the lecturer asks in depth about your topic</div>
+  <div style="background:var(--teal);flex:15"><small>Either</small>an exercise of your choice (you discuss it)<br>or another topic from the lecturer</div>
+</div>
+<ul>
+<li>The exam is about <b>30 minutes</b>, booked on the university portal (before the break, according to the lecturer).</li>
+<li><b>Your topics are ready:</b> <a href="b-pick.html">🎯 Choose your topic</a> (6 topics with slides, script, questions and an exercise).</li>
+<li><b>No notes allowed.</b> You must understand and explain, not memorise and read.</li>
+<li><b>The exercise is free</b> (e.g. reconciliation, PCA or regression), provided it relates to Part B topics, preferably close to your experience. Real data (such as NASA) is better than fully artificial data.</li>
+<li>You may reduce the samples or descriptors with any technique explained (PCA, clustering...).</li>
+<li>Never present something you <b>do not understand</b> or that is <b>not in the syllabus</b>. New topics outside the list count against you.</li>
+</ul>
+<p class="warn">The exam format was confirmed by the lecturer in the last lecture (2/12). Check dates and booking on the portal.</p></div>
+
+<h2>🧠 What the lecturer stressed beyond the slides</h2>
+<div class="card yellow">
+<ul>
+<li><b>Knowledge + experience + data:</b> without data you cannot verify, and without experience you cannot interpret. “A great model that means nothing” is easy to build.</li>
+<li><b>Choosing operating conditions:</b> which cases do we work on? From them we build train and test. Example: two pumps running in parallel change the behaviour of the system.</li>
+<li><b>Training period:</b> short = accurate but may cause false alarms by extrapolation. Long = stronger but hides the effects of maintenance (such as cleaning the condenser).</li>
+<li><b>Complexity is not a value in itself:</b> you may trust a simpler model more, and sometimes old hardware forces simplicity.</li>
+<li><b>AI:</b> a tool to be managed. If it does everything better than you, the reason to hire you is that you understand, criticise and invent new procedures.</li>
+<li><b>The engineer’s challenge:</b> you are asked to do an open exercise without step-by-step instructions. This is harder than a well-defined one.</li>
+</ul></div>
+
+<div class="card green"><h3>🔁 Suggested study order (from now)</h3>
+<ol>
+<li><b>Project:</b> <a href="project.html">project page</a> → make sure you can explain every figure. <a href="slides.html">Presentation practice</a>.</li>
+<li><b>Part A theory:</b> <a href="summary.html">summary</a> → <a href="quiz.html">quiz</a> → <a href="cards.html">oral cards</a>.</li>
+<li><b>Part B:</b> <a href="b-lessons.html">lessons</a> → <a href="b-lab.html">lab</a> → choose your 5-slide topic and exercise from the <a href="b-exam.html">exam page</a>.</li>
+<li><b>English:</b> <a href="english.html">practice</a> every other day: two topics a day, out loud.</li>
+<li><b>Last two days:</b> summaries + <a href="b-cards.html">Part B cards</a> + review your recorded answers.</li>
+</ol></div>
+
+<footer>The map follows the order and content of the lectures. Dates are indicative for revision; the official ones are always on the university portal.</footer>
+</main>
+</body>
+</html>

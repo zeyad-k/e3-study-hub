@@ -1,0 +1,124 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Exercise data – Lab B</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/b-data.js"></script>
+<script src="../assets/en/lesson-examples.js"></script>
+<script src="../assets/en/course-examples.js"></script>
+<style>td.num,th.num{text-align:center;font-family:"JetBrains Mono",monospace;direction:ltr}</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">📊</span><h1><span class="mark">Exercise</span> data (10 minutes)</h1><p>The lecturer says: choose your own exercise, as long as it is <b>consistent with Part B</b>. The <i>Additional</i> folder has two ready datasets. Here we analyse them and tell you what to say and what you may be asked.</p></div>
+
+<div class="card yellow"><h3>🧭 The lecturer’s rules (Lecture 6)</h3>
+<ul>
+<li>The choice of exercise is <b>completely free</b> as long as it is consistent with Part B. The best cases will be used as examples for future classes.</li>
+<li><b>“To show something you do not understand is just stupid”</b>, and something outside the syllabus that you do not understand is “double stupid”. In short: only present what you can answer “why?” about.</li>
+<li>Ask yourself: <b>do the data contain enough information to answer my question?</b></li>
+<li>A <b>critical assessment</b> of the data and models is expected (e.g. PCA on random data gives nothing).</li>
+<li>Examples he mentioned: DR (problem + solution, effect of different setups, accurate sensors vs cheap ones + DR), PCA (a database you care about), Regression (training/test/selection and the effect of hyperparameters).</li></ul></div>
+
+<h2>🔥 Dataset 1: CCGT (combined cycle plant)</h2>
+<div class="card pink">
+<p><b>What is it?</b> 9568 points (hourly averages) from a combined cycle plant running <b>at full load</b>, 2006–2011. Inputs: ambient temperature <b>AT</b>, exhaust vacuum <b>V</b> (affects the steam turbine), ambient pressure <b>AP</b>, relative humidity <b>RH</b>. Output: net electrical power <b>PE</b> [MW]. (Paper: Tüfekci 2014.)</p>
+<div class="scroll"><table id="ccStat"></table></div>
+<h3>Correlation matrix</h3>
+<div class="scroll"><table id="ccCorr"></table></div>
+<div class="tip"><b>Reading:</b> PE is strongly and negatively correlated with AT (−0.95) and V (−0.87). AT and V are highly correlated (0.84) ⇒ <b>multicollinearity</b> ⇒ that is why PCA/PCR works well here and why linear regression coefficients are sensitive. AP and RH have weaker effects.</div>
+
+<h3>Regression results (computed by me, 5×2 CV)</h3>
+<p>The Readme says the data come <b>shuffled 5 times</b> for <b>5×2-fold CV</b> (10 measurements for the statistical test). I checked that the 5 sheets are <b>the same 9568 rows</b> in a different order, not new data.</p>
+<div class="scroll"><table id="ccCv"></table></div>
+<div class="tip" id="ccCvMsg"></div>
+
+<h3>How do you link it to monitoring?</h3>
+<p>The model says “the expected power under these weather conditions”. <b>Residual = measured PE − expected PE</b>; if it stays negative ⇒ degradation (fouling, wear…). This is exactly the <b>baseline + residual + threshold</b> principle (B1/B4) and a data-driven model like the ACC example in B5.</p>
+<div class="warn"><b>Critical questions you must answer:</b>
+<ul><li>The data are <b>full load only</b>: the model is valid <b>only there</b> (it extrapolates if the load changes).</li>
+<li>The 5 sheets are not 5 times the data; mixing them between training and test causes <b>data leakage</b>.</li>
+<li>Hourly averages with the time order lost ⇒ we cannot talk about degradation over time.</li>
+<li>There is no variable for machine condition (fouling…), so the model only estimates the “normal expected performance”.</li>
+<li>RMSE ≈ 4.3–4.6 MW over a range of ≈ <span id="ccRange"></span> MW (≈ 1%): good, but is it enough to detect a 1% degradation?</li></ul></div>
+</div>
+
+<div data-eg="0"></div>
+
+<h2>✈️ Dataset 2: NASA C-MAPSS (turbofan engines)</h2>
+<div class="card teal">
+<p><b>What is it?</b> A simulation of the degradation of aircraft engines (a fleet). 4 datasets:</p><div class="scroll"><table style="margin:6px 0"><tr><th>Name</th><th>train</th><th>test</th><th>Operating conditions</th><th>Faults</th></tr><tr><td>FD001</td><td class="num">100</td><td class="num">100</td><td class="num">1</td><td>HPC</td></tr><tr><td>FD002</td><td class="num">260</td><td class="num">259</td><td class="num">6</td><td>HPC</td></tr><tr><td>FD003</td><td class="num">100</td><td class="num">100</td><td class="num">1</td><td>HPC + Fan</td></tr><tr><td>FD004</td><td class="num">248</td><td class="num">249</td><td class="num">6</td><td>HPC + Fan</td></tr></table></div>
+<p>Each file: 26 columns (unit, cycle, 3 settings, 21 sensors); the test set stops before failure and comes with the true RUL file. The data are noisy, and each engine starts with a different initial wear (normal, not a fault).</p>
+
+<h3>What is in the MATLAB files (and what for)</h3>
+<div class="scroll"><table>
+<tr><th>File</th><th>What it does</th></tr>
+<tr><td><code>importFDdata.m</code></td><td>Reads the txt file</td></tr>
+<tr><td><code>dataCleaning.m</code></td><td>Names the columns, selects 14 sensors, computes time-to-failure and creates 4 labels (urgent/short/medium/long)</td></tr>
+<tr><td><code>Demo0_PreProcessing_.m</code></td><td>Loading + cleaning + plotting + zscore + PCA, and saves <code>Preprocessed_FD001.mat</code></td></tr>
+<tr><td><code>Method1_HotellingsT2_.m</code></td><td>Mahalanobis + chi2inv on the first two PCs (long class = normal)</td></tr>
+<tr><td><code>Method2_GaussianMixture_.m</code></td><td>fitgmdist (k from 1 to 4 chosen by AIC) + density threshold</td></tr>
+<tr><td><code>Method3_OneClassSVM_.m</code></td><td>fitcsvm with rbf and OutlierFraction (5% / 1% / 0.1%)</td></tr>
+<tr><td><code>plotContourmatrix.m</code></td><td>Plots the coloured threshold regions</td></tr>
+</table></div>
+
+<h3>A result from the data (computed by me: train FD001)</h3>
+<div class="stats" id="cmStats"></div>
+<div class="scroll"><table id="cmRates"></table></div>
+<div class="warn"><b>Critical questions:</b>
+<ul>
+<li><code>dataCleaning.m</code> has a fixed <code>NumOfUnits = 100</code> and sensors chosen for FD001. For FD002 (260 engines) or FD004 you must change both (different constant sensors).</li>
+<li>FD002/FD004 have <b>6 operating conditions</b> ⇒ normal data are <b>multimodal</b> ⇒ Hotelling is wrong; you must normalise per condition or use GMM.</li>
+<li>“Normal” = the long class, defined from the RUL (labels) ⇒ <b>semi-supervised</b>.</li>
+<li>For the test set we use <b>only the last record</b> of each engine, with the μ and σ of the training set.</li>
+<li>This is condition detection, not <b>RUL</b> (the goal of the original competition).</li></ul></div>
+</div>
+
+<div data-eg="1"></div>
+
+<h2>🧑‍🏫 3 ready exercise recipes</h2>
+<div class="card violet">
+<details open><summary>1) DR exercise (the safest, as it is in the core syllabus)</summary>
+<ol><li>Choose a flow network (like Lab B no. 1, or a small steam plant).</li><li>Set the measurements and σ (from CI/1.96).</li><li>Apply Lagrange, compute γ and compare it with χ².</li><li><b>The number that makes the point:</b> compare σ before/after DR, and compare a <b>setup with accurate sensors</b> against <b>cheaper sensors + DR</b>.</li><li>Try a gross error and show the smearing.</li></ol>
+<div class="say">With a cheaper flow meter and data reconciliation, the uncertainty of the reconciled flow is close to that of the expensive meter, because the balances add redundant information.</div>
+<p><b>You will be asked:</b> why Σ⁻¹? Why are the degrees of freedom = rank? What if there is no redundancy? Why is σ lower after DR? The assumptions (steady state, normal errors)?</p></details>
+
+<details><summary>2) PCA exercise</summary>
+<ol><li>CCGT: 4 variables ⇒ PC1 = 61%, PC1+PC2 = 84%. Interpret the loadings: PC1 = temperature/vacuum.</li><li>Or C-MAPSS: 14 variables ⇒ PC1+PC2 = 79%, PC1 = health index.</li><li>Standardize and explain <b>why</b>.</li><li>Link it to monitoring: Hotelling/χ², or SPE to detect a drifting sensor.</li></ol>
+<div class="say">The first two components explain seventy-nine percent of the variance, and the first one grows as the engine approaches failure, so it behaves like a health index.</div>
+<p><b>You will be asked:</b> why standardize? How did you choose k? What does a loading mean? What if the variables are uncorrelated? What does PCA give you compared with keeping all variables?</p></details>
+
+<details><summary>3) Regression / model selection exercise</summary>
+<ol><li>CCGT: split train/test (or 5×2 CV). Models: linear, quadratic, (optional) neural network.</li><li>Compare RMSE, R² and adjusted R² on the test set.</li><li>Try <b>hyperparameters</b> (degree, regularization, number of neurons) and plot train against test.</li><li>Analyse the residuals and state the limits of the model.</li></ol>
+<div class="say">The quadratic model reduces the test RMSE only slightly compared with the linear one, so the simpler model is preferable unless that gain matters for monitoring.</div>
+<p><b>You will be asked:</b> why is R² not enough? Why use the test set only once? Where is overfitting in your exercise? What if the data fall outside the training range?</p></details>
+</div>
+
+<footer>These numbers are computed from the data files you added (Python/numpy) and match the tables in the lecturer’s slides (e.g. loadings and PC1+PC2 variance = 79%). The raw data themselves are not on the site.</footer>
+<div data-eg="2"></div>
+</main>
+<script>
+const c = BDATA.ccgt, nm = ['AT', 'V', 'AP', 'RH', 'PE'];
+const $ = id => document.getElementById(id);
+$('ccStat').innerHTML = '<tr><th></th>' + nm.map(n => `<th class="num">${n}</th>`).join('') + '</tr>' + [['Mean', c.mean], ['σ', c.std], ['Min', c.min], ['Max', c.max]].map(([t, a]) => `<tr><th>${t}</th>` + a.map(v => `<td class="num">${v}</td>`).join('') + '</tr>').join('');
+$('ccCorr').innerHTML = '<tr><th></th>' + nm.map(n => `<th class="num">${n}</th>`).join('') + '</tr>' + c.corr.map((r, i) => `<tr><th>${nm[i]}</th>` + r.map(v => `<td class="num" style="background:rgba(${v < 0 ? '239,75,92' : '46,196,182'},${Math.abs(v) * .5})">${v.toFixed(2)}</td>`).join('') + '</tr>').join('');
+$('ccRange').textContent = c.min[4] + '–' + c.max[4];
+const rows = [['AT', 'AT'], ['AT + V', 'AT+V'], ['AT + V + AP', 'AT+V+AP'], ['All four', 'all4']];
+let h = '<tr><th>Variables</th><th class="num">Linear RMSE</th><th class="num">Linear R²</th><th class="num">Quadratic RMSE</th><th class="num">Quadratic R²</th></tr>';
+rows.forEach(([t, k]) => { const a = c.cv[k + '_lin'], b = c.cv[k + '_quad']; h += `<tr><td>${t}</td><td class="num">${a[0][0].toFixed(2)} ± ${a[1][0].toFixed(2)}</td><td class="num">${a[0][1].toFixed(3)}</td><td class="num">${b[0][0].toFixed(2)} ± ${b[1][0].toFixed(2)}</td><td class="num">${b[0][1].toFixed(3)}</td></tr>`; });
+$('ccCv').innerHTML = h;
+$('ccCvMsg').innerHTML = `<b>Reading:</b> AT alone explains ${(c.cv.AT_lin[0][1] * 100).toFixed(0)}% of the variance (RMSE ${c.cv.AT_lin[0][0].toFixed(1)}). Adding V, AP and RH improves it to ${c.cv['all4_lin'][0][0].toFixed(1)}, and the quadratic model gains only ${(c.cv['all4_lin'][0][0] - c.cv['all4_quad'][0][0]).toFixed(1)} MW more. Variables were standardized with the statistics of the training fold. The ± values are the deviation across the 10 folds.`;
+const m = BDATA.cm;
+$('cmStats').innerHTML = `<div class="stat"><b>${(m.expl[0] * 100).toFixed(1)}%</b><span>PC1</span></div><div class="stat"><b>${(m.expl[1] * 100).toFixed(1)}%</b><span>PC2</span></div><div class="stat"><b>${((m.expl[0] + m.expl[1]) * 100).toFixed(1)}%</b><span>PC1+PC2</span></div><div class="stat"><b>${m.counts.reduce((a, b) => a + b, 0)}</b><span>training records</span></div>`;
+const lab = ['urgent', 'short', 'medium', 'long'];
+$('cmRates').innerHTML = '<tr><th>Outlier level</th>' + lab.map((l, i) => `<th class="num">${l} (${m.counts[i]})</th>`).join('') + '</tr>' + Object.keys(m.rates).map(p => `<tr><td>${p * 100}% (χ² = ${(-2 * Math.log(p)).toFixed(2)})</td>` + m.rates[p].map(v => `<td class="num">${(v * 100).toFixed(1)}%</td>`).join('') + '</tr>').join('');
+</script>
+<script>document.querySelectorAll("[data-eg]").forEach(x=>{x.innerHTML=lessonEgHTML(BDATA_EG[+x.dataset.eg],"💡 Examples on the data");});lessonEgBind(document);</script>
+</body>
+</html>

@@ -17,6 +17,18 @@ Open `index.html` in a browser. No build step and no server are needed. Progress
 | `guide.html` | detailed bilingual explanation |
 | `course.html` | course story with questions |
 
+## Arabic / English
+
+Every page has a button that switches between the Arabic page and its English copy (`en/`). The choice is remembered in the browser.
+
+The pages in the root and the scripts in `assets/` are the sources. `en/` and `assets/en/` are generated from them, so do not edit those by hand. After changing any Arabic text:
+
+1. `python tools/i18n.py extract` lists the texts that have no translation yet in `tools/i18n/todo.txt`.
+2. Add them as `id|English` lines to a `tools/i18n/*.tsv` file.
+3. `python tools/i18n.py build` regenerates the English copy; it fails if a text is still missing.
+
+The two glossary data files are not translated: the English copy shows their English definitions.
+
 ## Part B (monitoring, data reconciliation, PCA, data-driven models)
 
 Start at `b-index.html`. Same style and no build step.

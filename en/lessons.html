@@ -1,0 +1,160 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lessons – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/en/lesson-examples.js"></script>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">📚</span><h1>The six lessons</h1><p>Read the lesson, then answer the check questions. When you get <b>all of them right</b> the lesson is marked ✅.</p></div>
+<div class="row" id="chips" style="justify-content:center"></div>
+<div id="lesson"></div>
+<div class="row" style="justify-content:space-between"><button class="btn" id="prev">← Previous</button><button class="btn yellow" id="next">Next →</button></div>
+</main>
+<script>
+const L = [
+{ title: 'The device and the problem', icon: '🔥', html: `
+<div class="card pink"><h3>Picture a water heater</h3><p>Two pipes side by side: one carries a <b>hot</b> stream, the other <b>cold</b> water entering at 25°C. Heat passes from hot to cold without them mixing. That is a <b>heat exchanger</b>, and <b>counter-flow</b> means they flow in opposite directions.</p></div>
+<div class="card"><h3>The number we care about: Q</h3><p><code>Q</code> = the heat transferred per second [kW]. It is affected by three inputs:</p>
+<div class="scroll"><table><tr><th>Input</th><th>Meaning</th><th>What we know about it</th></tr>
+<tr><td><code>m_hot</code></td><td>Hot flow [kg/s]</td><td>365 measured values. Mean 0.787</td></tr>
+<tr><td><code>m_cold</code></td><td>Cold flow [kg/s]</td><td>Normal: 0.28 ± 0.03</td></tr>
+<tr><td><code>T_hot,in</code></td><td>Hot inlet temperature [°C]</td><td>Normal: 138 ± 6</td></tr></table></div>
+<p>The area <code>A = 1.7 m²</code> is fixed.</p></div>
+<div class="card teal"><h3>The problem</h3><p>The inputs are not constant ⇒ so <code>Q</code> also varies. We want its <b>mean</b> and <b>standard deviation σ</b>. This is called <b>Uncertainty Quantification</b>.</p></div>
+<div class="say">The inputs of the heat exchanger are uncertain, so the heat duty Q is also uncertain. We want to estimate its mean and standard deviation.</div>`,
+quiz: [
+ { q: 'What is Q?', o: ['The heat transferred per second [kW]', 'The water outlet temperature [°C]', 'Hot flow [kg/s]'], w: 'Q is the output we study, in kW.' },
+ { q: 'Which input has measured data?', o: ['m_hot', 'm_cold', 'T_hot,in'], w: 'Only m_hot has 365 values. The other two have given Normal distributions.' },
+ { q: 'Why is it not enough to compute Q once at the mean?', o: ['Because the inputs vary, so we need to know how much Q scatters', 'Because the equation is wrong at the mean', 'Because the area A changes'], w: 'A single value says nothing about the scatter. Also, because the model is not linear, Q at the mean (71.6) is not the mean of Q (70.2).' }
+]},
+{ title: 'The model: how we compute Q', icon: '⚙️', html: `
+<div class="card"><h3>Only 4 steps</h3>
+<p><b>1) The heat capacity of each stream</b> (how much heat the stream can carry per degree):</p><div class="eq">C_hot = 1.005 · m_hot        C_cold = 4.18 · m_cold      [kW/K]</div>
+<p><b>2) Which is the weaker one?</b></p><div class="eq">C_min = min(C_hot, C_cold)    C_r = C_min / C_max   (0..1)</div>
+<p><b>3) Size of the exchanger relative to the weaker stream:</b></p><div class="eq">NTU = U · A / C_min = 1.2 · 1.7 / C_min</div>
+<p><b>4) The effectiveness ε, then Q:</b></p><div class="eq">z = exp(-NTU · (1 - C_r))
+ε = (1 - z) / (1 - C_r · z)        (if C_r = 1:  ε = NTU/(1+NTU))
+Q = ε · C_min · (T_hot,in - 25)    [kW]</div></div>
+<div class="card yellow"><h3>What the last equation means</h3><p><code>C_min·(T−25)</code> = the <b>maximum</b> heat that could be transferred. And <code>ε</code> = the percentage of it that we got.</p></div>
+<div class="card violet"><h3>Example at the mean</h3><div class="eq">C_hot = 1.005·0.787 = 0.791     C_cold = 4.18·0.28 = 1.170
+C_min = 0.791 (hot)             C_r = 0.676
+NTU   = 2.04/0.791 = 2.578      ε = 0.801
+Q     = 0.801 · 0.791 · 113 = 71.6 kW</div></div>
+<div class="warn">⚠️ <b>The kink:</b> when <code>C_hot = C_cold</code> (at m_cold = 0.28 this means m_hot ≈ 1.165) the weaker stream switches and the curve breaks. Smooth equations cannot imitate it exactly.</div>`,
+quiz: [
+ { q: 'At the mean point, which is C_min?', o: ['The hot stream (0.79)', 'The cold stream (1.17)', 'They are equal'], w: 'C_hot = 0.791 is smaller than C_cold = 1.170.' },
+ { q: 'What does ε = 0.80 mean?', o: ['80% of the maximum possible heat is transferred', 'Q = 80 kW', 'The outlet temperature is 80°C'], w: 'ε = actual Q ÷ maximum Q.' },
+ { q: 'Where does the kink happen?', o: ['When C_r = 1', 'When NTU = 0', 'When T = 138'], w: 'There C_min passes from one stream to the other.' }
+]},
+{ title: 'Task 1: the shape of the data', icon: '📊', html: `
+<div class="card"><h3>The question</h3><p>We have 365 values of <code>m_hot</code>. Which probability distribution describes them? Required for Dataset 3: <b>Normal, Lognormal and Gamma</b>.</p></div>
+<div class="card teal"><h3>MLE = the most likely explanation</h3><p>For each distribution we find the parameters that make the data we saw <b>most probable</b>. The score is called the <b>log-likelihood</b>, and <b>larger is better</b>. (MATLAB returns NLogL = its negative.)</p></div>
+<div class="scroll"><table><tr><th>Distribution</th><th>Parameters</th><th>Log-likelihood</th></tr>
+<tr><td>Normal 🏆</td><td class="ltr">μ = 0.787, σ = 0.160</td><td>151.4</td></tr><tr><td>Gamma</td><td class="ltr">a = 22.86, b = 0.0344</td><td>145.9</td></tr><tr><td>Lognormal</td><td class="ltr">μ = −0.261, σ = 0.214</td><td>139.7</td></tr></table></div>
+<img class="fig" src="../assets/img/fig01_task1_fit_mhot.png" alt="Histogram of m_hot with the three fitted PDFs">
+<div class="tip">The data are nearly symmetric. Gamma and Lognormal have a tail to the right, so the Normal fits best both by eye and by number.</div>
+<div class="say">We fitted three distributions by maximum likelihood. The Normal has the largest log-likelihood, 151.4, and it also matches the almost symmetric histogram, so we use it in Task 4.</div>`,
+quiz: [
+ { q: 'We choose the distribution whose log-likelihood is…', o: ['the largest', 'the smallest', 'always the closest to zero'], w: 'The largest means the data are most probable under that distribution.' },
+ { q: 'The Lognormal parameter (μ = −0.261) is the mean of what?', o: ['The mean of ln(m_hot)', 'The mean of m_hot', 'The median of m_hot'], w: 'μ and σ of a Lognormal refer to the logarithm, which is why μ is negative.' },
+ { q: 'What did we use the chosen distribution for?', o: ['Generating m_hot samples in Task 4', 'Building the DOE', 'Computing the area A'], w: 'The DOE uses the limits, not the distribution.' }
+]},
+{ title: 'Tasks 2 and 3: the experiments and the surrogate equation', icon: '🧩', html: `
+<div class="card pink"><h3>Idea</h3><p>Imagine the model is expensive (one hour per run). We run it <b>only 20 times</b> at clever places and fit a simple equation to the results that imitates it. That is a <b>response surface</b> (or surrogate).</p></div>
+<div class="card"><h3>Task 2: DOE with LHS</h3><p>The range of each input is split into 20 equal slots, we take a point from the <b>centre</b> of each slot and pair the slots randomly. No slot is repeated.</p>
+<p><b>Coded variables:</b> we convert each input to a scale from −1 to +1:</p><div class="eq">x1 = (m_hot - 0.775)/0.425     x2 = (m_cold - 0.29)/0.13     x3 = (T - 138)/18</div>
+<p>Limits: m_hot from 0.35 to 1.20, m_cold from 0.16 to 0.42, T from 120 to 156.</p></div>
+<img class="fig" src="../assets/img/fig02_task2_doe.png" alt="The 20 Latin hypercube points">
+<div class="card teal"><h3>Task 3: three equations by least squares</h3>
+<div class="scroll"><table><tr><th>Surface</th><th>What it contains</th><th>Number of coefficients</th><th>R²</th></tr>
+<tr><td>Linear</td><td>constant + x1, x2, x3</td><td>4</td><td>0.9647</td></tr><tr><td>Bilinear</td><td>+ products</td><td>7</td><td>0.9801</td></tr><tr><td>Quadratic 🏆</td><td>+ squares</td><td>10</td><td>0.9980</td></tr></table></div>
+<p><b>R²</b> = how much of the variation of Q the surface explains. Since it <b>never decreases</b> when terms are added, we choose the simpler form if the gain is tiny. Here the gain is 0.018 (above the 0.005 limit we set), and adjusted R² also rose.</p></div>
+<div class="warn">⚠️ R² is computed on the <b>same</b> fitting points, so it is optimistic. The real test is in Task 4.</div>
+<div class="say">With a 20-point Latin hypercube we fitted linear, bilinear and quadratic surfaces by least squares. We selected the quadratic one, with R-squared 0.998.</div>`,
+quiz: [
+ { q: 'In an LHS with 20 points, each m_hot slot contains…', o: ['exactly one point', 'two points', 'a random number of points'], w: 'This is the main feature: full coverage of the range of every input.' },
+ { q: 'Why not simply pick the one with the largest R²?', o: ['Because R² never decreases when terms are added', 'Because R² can exceed 1', 'Because R² measures speed'], w: 'That is why we also look at the size of the gain and at adjusted R².' },
+ { q: 'If m_hot = 1.20, what is x1?', o: ['+1', '−1', '0'], w: '1.20 is the upper limit: (1.20 − 0.775)/0.425 = 1.' }
+]},
+{ title: 'Task 4: Monte Carlo', icon: '🎲', html: `
+<div class="card"><h3>The simplest and most powerful idea</h3><p>Generate <b>20,000</b> sets of inputs from their distributions ⇒ compute Q for each set ⇒ get the mean and σ and draw the histogram.</p>
+<p>We did this twice on <b>exactly the same samples</b>: on the original model and on the surface. With different samples, part of the difference would be luck.</p></div>
+<div class="scroll"><table><tr><th></th><th>Model</th><th>Surface</th></tr><tr><td>Mean [kW]</td><td>70.22</td><td>69.54</td></tr><tr><td>σ [kW]</td><td>9.04</td><td>8.74</td></tr><tr><td>CPU [ms] (depends on the machine)</td><td>≈3.0</td><td>≈1.3</td></tr></table></div>
+<img class="fig" src="../assets/img/fig04_task4_mc_histograms.png" alt="Monte Carlo histograms of Q">
+<div class="tip">🔍 correlation = 0.9975 and RMSE = 0.97 kW. About <b>1.1%</b> of the samples are outside the DOE box, where the surface <b>extrapolates</b> and its error is larger (RMSE 3.26 against 0.92 inside).</div>
+<div class="tip">🔒 <code>rng(2026)</code> fixes the randomness, so anyone who runs the code gets the same numbers.</div>
+<div class="say">Using the same 20,000 samples, the original model gives 70.2 plus or minus 9.0 kilowatts, and the quadratic surface gives 69.5 plus or minus 8.7.</div>`,
+quiz: [
+ { q: 'Why must both methods use the same samples?', o: ['So that the difference comes from the surface, not from randomness', 'So that the code runs', 'To reduce σ'], w: 'A fair comparison: the only thing that changes is the method.' },
+ { q: 'To halve the error of the MC mean, we need…', o: ['4 times the samples', 'twice the samples', '10 times'], w: 'Standard error = σ/√N.' },
+ { q: 'Where is the surface error larger?', o: ['Outside the DOE limits', 'At the mean', 'Its error is the same everywhere'], w: 'The surface saw no points there.' }
+]},
+{ title: 'Tasks 5 and 6: sensitivity and RSA', icon: '🎚️', html: `
+<div class="card pink"><h3>Task 5: what matters?</h3><div class="eq">S_i = (Z_i / Q) · ∂Q/∂Z_i        ∂Q/∂Z_i ≈ [Q(Z+ΔZ) - Q(Z-ΔZ)] / (2ΔZ),  ΔZ = 0.01·Z</div>
+<p>Meaning: the input rises by <b>1%</b> ⇒ Q changes by <b>S%</b>.</p>
+<div class="scroll"><table><tr><th>Input</th><th>S</th><th>Its share of Var(Q)</th></tr><tr><td>T_hot,in</td><td>+1.22</td><td>20%</td></tr><tr><td>m_hot</td><td>+0.51</td><td>77%</td></tr><tr><td>m_cold</td><td>+0.20</td><td>3%</td></tr></table></div>
+<p>🤯 <b>T</b> has the highest sensitivity, but <b>m_hot</b> has the largest share of the variance, because it varies much more (20% against 4.4%).</p>
+<p>And why is T equal to 1.22? Because Q ∝ (T − 25), so S = T/(T−25) = 138/113.</p></div>
+<div class="card violet"><h3>Task 6: RSA without a single sample</h3><div class="eq">mean ≈ g(Z) + 1/2 · Σ g''_i · σ_i²          (second order)
+σ    ≈ sqrt( Σ (g'_i · σ_i)² )               (first order)</div>
+<p>Derivatives by finite differences with step <code>ΔZ = δ·Z</code>. We tried δ = 0.001 / 0.005 / 0.01 / 0.05 / 0.1 and chose <b>0.1</b> because it is closest to original MC (the difference between steps is very small).</p>
+<div class="scroll"><table><tr><th>Method</th><th>Mean</th><th>σ</th><th>Model evaluations</th></tr><tr><td>Original MC</td><td>70.22</td><td>9.04</td><td>20,000</td></tr><tr><td>Surface MC</td><td>69.54</td><td>8.74</td><td>20</td></tr><tr><td>RSA</td><td>70.21</td><td>8.55</td><td>7</td></tr></table></div>
+<p>Why is σ 5.4% lower? Because it is <b>first order</b>, so it neglects curvature and interactions. We also assume Q is Normal, while it is actually skewed (left-skewed).</p></div>
+<img class="fig" src="../assets/img/fig06_task6_distributions.png" alt="The three distributions of Q">
+<div class="say">RSA needs only seven model evaluations. Its mean is excellent, but its standard deviation is about five percent low, because it is a first-order approximation.</div>`,
+quiz: [
+ { q: 'S = 0.51 for m_hot means…', o: ['a 1% rise in m_hot raises Q by about 0.51%', 'm_hot accounts for 51% of the variance', 'Q = 0.51 · m_hot'], w: 'S is a relative change over a relative change, at the mean point.' },
+ { q: 'What explains most of the variance of Q?', o: ['m_hot', 'T_hot,in', 'm_cold'], w: 'Medium sensitivity × large scatter = the largest share (77%).' },
+ { q: 'How many model evaluations does RSA need here?', o: ['7', '20', '20,000'], w: '1 at the mean + (2 per input × 3) = 7.' }
+]}
+];
+
+let cur = Math.min(Store.get('lessonAt', 0), L.length - 1);
+function draw() {
+  const done = Store.get('lessons', {});
+  const chips = document.getElementById('chips'); chips.innerHTML = '';
+  L.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn small' + (i === cur ? ' yellow' : '');
+    b.textContent = `${done[i] ? '✅' : l.icon} ${i + 1}`; b.title = l.title;
+    b.onclick = () => { cur = i; draw(); };
+    chips.appendChild(b);
+  });
+  const host = document.getElementById('lesson');
+  host.innerHTML = `<h2>${L[cur].icon} Lesson ${cur + 1}: ${L[cur].title}</h2>${L[cur].html}${lessonEgHTML(LESSON_EG_A[cur])}<div class="card yellow" id="check"><h3>🧠 Check your understanding</h3></div>`;
+  lessonEgBind(host);
+  let right = 0, answered = 0;
+  const check = document.getElementById('check');
+  const msg = document.createElement('p');
+  L[cur].quiz.forEach((q, n) => renderMCQ(check, q, ok => {
+    answered++; if (ok) right++;
+    if (answered === L[cur].quiz.length) {
+      if (right === answered) {
+        const d = Store.get('lessons', {}); d[cur] = 1; Store.set('lessons', d); confetti(80);
+        msg.innerHTML = '<b>🎉 Well done! Lesson complete.</b>';
+      } else {
+        msg.innerHTML = `<b>You got ${right} of ${answered}. Read the explanations and try again.</b> `;
+        const again = document.createElement('button'); again.className = 'btn small pink'; again.textContent = '🔁 Retry'; again.onclick = draw;
+        msg.appendChild(again);
+      }
+    }
+  }, `${n + 1})`));
+  check.appendChild(msg);
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === L.length - 1;
+  Store.set('lessonAt', cur);
+}
+document.getElementById('prev').onclick = () => { if (cur > 0) { cur--; draw(); scrollTo(0, 0); } };
+document.getElementById('next').onclick = () => { if (cur < L.length - 1) { cur++; draw(); scrollTo(0, 0); } };
+draw();
+</script>
+</body>
+</html>

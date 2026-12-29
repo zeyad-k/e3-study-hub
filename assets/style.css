@@ -102,3 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{nav.top,.btn,footer,.noprint{display:none!important}body{background:#fff;color:#000;font-size:12.5px}.card{box-shadow:none;break-inside:avoid;margin:8px 0;padding:8px 12px}}
+
+/* English version: Arabic-only glosses are removed, so hide what is left empty */
+html[data-copy="en"] p:empty{display:none}
+html[data-copy="en"] table.terms:not(#pron) tr>:nth-child(2),html[data-copy="en"] #pron tr>:nth-child(4){display:none}

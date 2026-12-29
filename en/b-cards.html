@@ -1,0 +1,131 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oral questions B – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/en/a-topics.js"></script>
+<script src="../assets/en/b-examples.js"></script>
+<script src="../assets/en/card-examples.js"></script>
+<style>
+  .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+  .flash .en{font-size:21px;font-weight:700;display:block}
+  .ans{border-top:3px dashed var(--ink);margin-top:16px;padding-top:12px}
+  .egbox{margin-top:14px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:var(--card);text-align:start;box-shadow:4px 4px 0 var(--shadow)}
+  .egbox p{margin:6px 0}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🃏</span><h1>Oral flash cards (Part B)</h1><p><b>Answer out loud in English first</b>, then flip the card and compare. Be honest with yourself 😄</p></div>
+<div class="row" style="justify-content:center">
+  <button class="btn teal" id="all">All cards</button><button class="btn pink" id="todo">Only the ones left</button><button class="btn" id="mix">🔀 Shuffle</button><button class="btn small" id="wipe">Clear ratings</button>
+</div>
+<p style="text-align:center"><b id="info"></b></p><div class="bar"><i id="prog"></i></div>
+<div class="card yellow flash" id="card" tabindex="0"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="no">😅 Not yet</button><button class="btn yellow" id="flip">🔄 Flip</button><button class="btn green" id="yes">😎 Got it</button></div>
+</main>
+<script>
+/* [English question, Arabic answer, English answer to say] */
+const C = [
+/* monitoring */
+['What is monitoring, and what is its goal?','Measure + compare with the expected value + decide. The goal is to catch the fault before it becomes a failure.','Measuring, comparing with the expected behaviour and deciding; the goal is to detect a fault before it becomes a failure.'],
+['Compare breakdown, preventive and condition-based maintenance.','Breakdown: after the failure. Preventive: by time, whatever the condition. Condition-based: according to the measured condition, and it needs a monitoring system.','Breakdown repairs after the failure, preventive is time-based, condition-based acts on the measured state.'],
+['What is the P-F interval?','The time between the moment the fault becomes detectable (P) and the failure (F). We must measure more often than that.','The time between when a fault becomes detectable and the failure; we must monitor more often than that.'],
+['Why must KPIs be made comparable?','So that the effect of the conditions (temperature, load) is not confused with the effect of the fault. We correct to reference conditions.','So that operating conditions are not confused with degradation; we correct them to reference conditions.'],
+['How can a control system mask degradation?','The controller compensates (opens the valve more, and so on), so the controlled variable stays healthy. We must also watch the manipulated variables.','The controller compensates, so the controlled variable looks healthy; we also monitor the manipulated variables.'],
+['Process monitoring versus design of experiments?','In DOE you control the variables, replicate and randomise. In monitoring you only observe, so you must make sure the data cover the cases.','In DOE we choose the operating points; in monitoring we only observe, so we must check data coverage.'],
+['Knowledge-based versus data-driven models for monitoring?','Physics-based: generalises beyond the data and explains, but needs knowledge. Data-driven: fast but needs data, and generalises only inside the data range.','Knowledge-based models extrapolate and explain but need knowledge; data-driven models need data and interpolate only.'],
+/* FDD */
+['Fault versus failure (ISO 13372)?','A fault is a degraded condition; a failure is the event that ends the ability to perform.','A fault is a state of degradation; a failure is the event that ends the ability to perform a function.'],
+['What are the three phases of fault detection and diagnosis?','Detection: is there a fault? Identification: which fault? Diagnosis: what is the cause?','Detection: is there a fault; identification: which fault; diagnosis: what is the cause.'],
+['What is the basis of all FDD?','Redundancy: the correlation between variables gives extra information, so software redundancy replaces hardware redundancy.','Redundancy between process variables; software redundancy replaces hardware redundancy.'],
+['Name some desirable characteristics of a diagnostic system.','Quick detection, isolability, robustness, novelty identifiability, explanation, low modelling requirements… and speed conflicts with robustness.','Quick detection, isolability, robustness, novelty identifiability, explanation facility; some of them are in trade-off.'],
+['What are the three classes of failures?','gross parameter changes, structural changes, sensor/actuator malfunction.','Gross parameter changes, structural changes and sensor or actuator malfunctions.'],
+['How do you choose a detection strategy?','It depends on what is available: model + knowledge ⇒ follow the mechanism / residuals. Labelled data ⇒ supervised. Unlabelled data ⇒ unsupervised.','It depends on what we have: a model, a labelled database, or an unlabelled one.'],
+['Why simulate faults?','Fault data are rare and expensive, so we build a labelled synthetic database from a validated grey-box model.','Run-to-failure data are rare, so a validated grey-box model generates a labelled synthetic database.'],
+['What is a normalised residual (NDR)?','NDR = residual ÷ threshold. If |NDR| > 1 ⇒ detection, and the NDR pattern identifies the fault.','The residual divided by its threshold; above one in absolute value means detection.'],
+['Why are univariate control charts not enough?','It watches one variable only, ignores correlation, and is hard to use with many variables and changing conditions.','They monitor one variable at a time and ignore correlation between variables.'],
+/* DR */
+['What problem does data reconciliation solve?','Measurements contain errors, so they do not satisfy the balances. DR corrects them as little as possible so that they do.','Measurements contain errors and violate the balances; DR adjusts them minimally so that they satisfy the constraints.'],
+['Write the DR optimisation problem and explain the weights.','min (y−x)ᵀΣ⁻¹(y−x) subject to f(x,u)=0. The weight 1/σ² makes an accurate sensor change less.','Minimise the weighted squared adjustments subject to the balances; accurate sensors get larger weights.'],
+['Why does DR reduce the uncertainty?','Because the balances are extra information. S̄ = Σ − ΣFᵀ(FΣFᵀ)⁻¹FΣ, therefore S̄ ≤ Σ.','Because the balances add redundant information, so the reconciled covariance is never larger.'],
+['What is the linear solution of DR?','x̂ = y − ΣFᵀ(FΣFᵀ)⁻¹Fy (Lagrange multipliers).','x-hat equals y minus Sigma F transpose times the inverse of F Sigma F transpose times F y.'],
+['Explain the global chi-square test.','γ = rᵀV⁻¹r with r = Fy and V = FΣFᵀ, chi-square distributed with rank(F) degrees of freedom. Above the threshold ⇒ a gross error is likely.','The statistic r transpose V inverse r follows a chi-square distribution with rank F degrees of freedom.'],
+['Why are the degrees of freedom equal to the rank of F?','Because it is the number of independent constraints that can be violated (independent residuals).','It is the number of independent constraints that can be violated.'],
+['What does a passed global test tell you?','There is no statistical evidence of a gross error, but it is not a guarantee; small or smeared errors can pass.','There is no statistical evidence of a gross error, but small errors may go undetected.'],
+['What is the smearing effect?','After DR, a gross error in one sensor spreads over the sensors linked by the balances, so the source is hard to locate.','After reconciliation a gross error in one sensor spreads to the others linked by the balances.'],
+['How can you locate a gross error?','Serial elimination: remove one measurement at a time and see which lowers γ most, or run a test per measurement.','By serial elimination or by testing each measurement adjustment.'],
+['Classify the variables in a DR problem.','measured redundant, measured non-redundant (just determined), unmeasured observable, unmeasured unobservable.','Measured redundant, just determined, observable unmeasured and unobservable.'],
+['How do you remove the unmeasured variables?','Split A=[A_m A_u], take the QR of A_u, build the projection matrix P with P·A_u = 0, and solve with the measured variables only.','With a QR factorisation we build a projection matrix that annihilates the unmeasured columns.'],
+['How do you handle nonlinear balances?','We linearise at each iteration and solve a QP (SQP, quadprog with H=2Σ⁻¹), or least squares with Levenberg–Marquardt.','Sequential quadratic programming, or a least-squares formulation solved with Levenberg–Marquardt.'],
+['In VDI 2048, how do you get σ and the chi-square limit?','σ = CI/1.96. 11 measurements and 4 balances ⇒ 4 degrees of freedom, and the threshold is 9.49 at 95%.','Sigma is the confidence interval over 1.96; four balances give four degrees of freedom.'],
+['When is DR useful for monitoring?','So that KPIs (efficiency, power) are computed from consistent measurements, and to balance expensive sensors against cheaper ones + DR.','KPIs are computed from consistent data, and cheaper sensors plus DR can match expensive ones.'],
+['What are the limits of DR?','It needs redundancy, assumes steady state and normal errors, and gross errors distort the result.','It needs redundancy, assumes steady state and Gaussian errors, and gross errors contaminate the result.'],
+/* PCA */
+['What is PCA and why use it?','It turns correlated variables into orthogonal axes ordered by variance, so we reduce dimensions and drop noise.','It rotates correlated variables into orthogonal components ordered by variance, reducing dimensions and noise.'],
+['Describe the PCA steps.','center/standardize → covariance → eigenvalues/eigenvectors → keep the largest k → scores = BV.','Centre and scale, compute the covariance, take the eigen-decomposition, keep the largest components and project.'],
+['Why do we standardize before PCA?','Because PCA is scale sensitive: a variable with large units would dominate PC1 for no reason.','Because PCA depends on variance, so variables with large units would dominate.'],
+['Why are principal components orthogonal?','Because they are eigenvectors of a symmetric covariance matrix, so the scores are uncorrelated.','They are eigenvectors of a symmetric covariance matrix, so the scores are uncorrelated.'],
+['What do the eigenvalues mean?','The variance of each PC. Explained variance = sum of the first k ÷ total sum.','The variance of each component; explained variance is the cumulative ratio.'],
+['How many components do you keep?','Up to 90–95% of the variance, or from the scree plot, depending on the goal.','Enough to explain about ninety to ninety-five percent of the variance, or according to the scree plot.'],
+['What are loadings and scores?','Loadings: the coefficients of each PC on the variables. Scores: the coordinates of the samples in the new space.','Loadings are the coefficients of the components; scores are the projected observations.'],
+['When does PCA fail?','If the variables are uncorrelated or the relations are nonlinear; and the PCs have no physical meaning.','With uncorrelated variables or nonlinear relations; components have no physical meaning.'],
+['How is PCA used for sensor validation?','A model of the correlation between measurements. If a sensor drifts, SPE increases (unexplained variance).','It models the correlation; a drifting sensor increases the squared prediction error.'],
+['What is PCR?','PCA + regression on the PCs. It handles multicollinearity by removing the weak PCs.','Regression on the principal components; it overcomes multicollinearity.'],
+['Why Mahalanobis instead of Euclidean distance?','Because it accounts for variance and correlation and measures in units of σ.','It accounts for variance and correlation and measures distance in standard deviations.'],
+['Explain Hotelling thresholds in the C-MAPSS exercise.','The long class = normal, d² ~ χ² with 2 dof in the space of two PCs, thresholds = chi2inv(1−p,2) = 5.99/9.21/13.82.','The long-life data are assumed normal; the squared Mahalanobis distance follows chi-square with two degrees of freedom.'],
+['When do you need a Gaussian mixture or one-class SVM instead?','When normal behaviour is multimodal (GMM), or the distribution is unknown or high-dimensional (non-parametric OCSVM).','When the normal data are multimodal or the distribution is unknown.'],
+/* ML */
+['Classification, regression and clustering?','Classification: the output is a class. Regression: the output is a number. Clustering: grouping without labels.','Classification gives a category, regression a number, clustering groups unlabelled data.'],
+['Define TPR, FPR, precision and F1.','TPR=TP/(TP+FN). FPR=FP/(FP+TN). precision=TP/(TP+FP). F1 = harmonic mean of precision and recall.','TPR is TP over positives, FPR is FP over negatives, F1 is the harmonic mean of precision and recall.'],
+['How do you choose the classifier threshold?','It depends on the cost of FN and FP. If FN is expensive, lower the threshold. The ROC shows the trade-off.','According to the cost of false negatives and false positives, using the ROC curve.'],
+['What are R², adjusted R² and RMSE?','R² = 1−SSE/SST. Adjusted R² penalises extra coefficients. RMSE has the unit of the variable.','R squared is the explained fraction of variance, adjusted R squared penalises extra coefficients, RMSE has the units of the variable.'],
+['Why is R² not enough?','It never decreases when we add coefficients, even when overfitting. Validation/test is needed.','It never decreases when adding coefficients, even when overfitting.'],
+['Explain underfitting and overfitting.','Under: too simple, high bias, high training and test error. Over: too complex, high variance, low training and high test error.','Underfitting has high bias; overfitting memorises noise, giving low training error and high test error.'],
+['How can you avoid overfitting?','More data, fewer features, a simpler model and validation (cross-validation).','More data, fewer features, a simpler model and validation.'],
+['Training, validation and test sets?','Training: fits the weights. Validation: tunes the hyperparameters. Test: the final evaluation, once.','Training fits the model, validation tunes hyperparameters, the test set gives the final unbiased estimate.'],
+['What is cross-validation?','Split the data into k parts, train on k−1, test on the remaining one, repeat and average the error.','We repeatedly train on k minus one folds and test on the remaining one, and average the error.'],
+['Why start with the simplest model?','Because it is easier to interpret, has less risk of overfitting, and if it works there is no need for more.','It is interpretable, less prone to overfitting, and sufficient if it works.'],
+['Semi-empirical or data-driven model for the air-cooled condenser?','With two variables: semi-empirical (≈7%) because it carries physical knowledge. With all variables: data-driven (<3%).','With two variables the semi-empirical model wins; with all variables the data-driven one is better.'],
+['What is wrong with predicting sales for 200 dollars when the data stop at 150?','Extrapolation beyond the training range: the model is not guaranteed there.','That is extrapolation outside the training range.'],
+['Why PCA on random data is meaningless?','No correlation ⇒ every PC has about the same variance, so nothing is summarised.','There is no correlation, so every component has similar variance and nothing can be summarised.'],
+['If AI can do it better, why should I hire you?','Awareness and transparency (I understand what I do), designing new procedures, using tools properly, handling uncertainty, and spotting the tool’s mistakes.','Because I understand what I do, can design new procedures, manage uncertainty and recognise the errors of the tools.']
+];
+let order = C.map((_, i) => i), pos = 0, flipped = false;
+const $ = id => document.getElementById(id);
+const known = () => Store.get('bCards', {});
+function draw() {
+  const k = known(), n = C.filter((_, i) => k[i]).length;
+  $('prog').style.width = n / C.length * 100 + '%';
+  if (!order.length) { $('card').innerHTML = '<h2>🎉 No cards left!</h2><p>Click “All cards” to review.</p>'; $('info').textContent = `You got ${n} of ${C.length}`; return; }
+  pos = (pos + order.length) % order.length;
+  const i = order[pos], c = C[i];
+  $('info').textContent = `Card ${pos + 1} / ${order.length} · got ${n} of ${C.length}`;
+  $('card').innerHTML = `<div>${k[i] ? '<span class="tag green">Got it</span>' : '<span class="tag pink">Not yet</span>'}</div>
+    <span class="en ltr">${c[0]}</span>` + (flipped ? `<div class="ans"><p>${c[1]}</p><div class="say">${c[2]}</div>${cardEgHTML(CARD_EG_B[i])}</div>` : '<p style="color:var(--muted)">Click the card to see the answer</p>');
+  cardEgBind();
+}
+function flip() { flipped = !flipped; draw(); }
+function rate(v) {
+  if (!order.length) return;
+  const k = known(); k[order[pos]] = v; Store.set('bCards', k);
+  if (v) confetti(14);
+  pos++; flipped = false; draw();
+}
+$('card').onclick = flip; $('flip').onclick = flip;
+$('card').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+$('yes').onclick = () => rate(true); $('no').onclick = () => rate(false);
+$('all').onclick = () => { order = C.map((_, i) => i); pos = 0; flipped = false; draw(); };
+$('todo').onclick = () => { const k = known(); order = C.map((_, i) => i).filter(i => !k[i]); pos = 0; flipped = false; draw(); };
+$('mix').onclick = () => { order = shuffle(order); pos = 0; flipped = false; draw(); };
+$('wipe').onclick = () => { if (confirm('Clear the rating of all cards?')) { Store.set('bCards', {}); draw(); } };
+draw();
+</script>
+</body>
+</html>

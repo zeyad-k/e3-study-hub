@@ -1,0 +1,326 @@
+3e77311|Simulated faults: <b>reduced air flow</b> (blower/leak), <b>reduced fuel</b>, <b>stack degradation</b> (higher losses), <b>reformer catalyst poisoning</b>.
+75edc67|The residual is normalised: <code>NDR = residual / threshold</code>. If |NDR| &gt; 1 ⇒ detection.
+f421840|<b>Rule-based identification</b>: the NDR pattern (+ − signs for each variable) identifies the fault. We must check <b>isolability</b> (do the patterns differ?).
+2770c56|The thresholds came from the validation error (e.g. &lt; 5 W for power, &lt; 3.5 K for temperature). It was tested online with artificial faults.
+ccca38b|Statistics: from Shewhart to multivariate
+e5866f7|The process is subject to random effects. When it is <b>in control</b> the readings follow a known normal distribution; when it goes out of control the mean or σ changes.
+0bda1d0|<b>Monovariate:</b> Shewhart control charts (1931) with ±3σ limits, CUSUM (1954), Nelson rules (1984).
+ff5a01f|<b>Drawbacks:</b> they watch one parameter, ignore the <b>correlation</b> between variables (can mislead), and are hard to use with many variables and changing operating conditions.
+fc13e6d|<b>Multivariate:</b> compresses the data and handles correlation and noise: <b>PCA</b> (Pearson 1901, Hotelling 1947).
+f786c6a|Mahalanobis distance
+567a494|Euclidean distance treats all variables alike, but statistically a difference of 1 may be normal in one variable and abnormal in another. Mahalanobis measures the <b>distance in units of σ and takes correlation into account</b>:
+08abd94|If the data are normal: d² ~ χ²(p). <b>Hotelling T²</b> comes from this.
+4fb9170|You have a database without labels. You use…
+28c3daf|unsupervised methods (early warning of any abnormality)
+cc08d9c|a physical model only
+8ad0728|Without labels there is no supervised learning.
+772899a|Why do we do fault simulation?
+3d8be22|Because real fault data are rare and expensive, so we build a synthetic database
+14800f0|Because the model is more accurate than reality
+bfce973|To avoid validation
+b449337|But the model must be validated first.
+8b8bc74|If |NDR| > 1 there is a detection.
+32753b5|The biggest drawback of univariate control charts?
+9514ec1|They ignore the correlation between variables
+cacfa7a|They are slow
+f8bdf14|They need a physical model
+204c3ca|They can mislead when variables are correlated.
+de1e5ed|The advantage of Mahalanobis over Euclidean?
+910e24a|It accounts for variance and correlation between variables
+72937cf|It is faster
+5094d03|It does not need a mean
+0f4d731|A distance in units of σ.
+e9dbd9f|PCA: theory and use in monitoring (B4)
+04c5acc|You have <b>p</b> correlated variables. PCA finds new axes (new measuring tools) such that <b>PC1</b> has the largest possible variance, <b>PC2</b> the largest remaining variance and is orthogonal to PC1, and so on. We keep the first <b>k</b> and drop the rest (usually noise).
+8f80f7c|Slide example: 3 correlated camera images can be summarised as a change along one axis; the change along the second axis is noise and is removed.
+165ce78|The steps
+efd24c3|1) Center / standardize:   B = X − mean(X)   (preferably ÷ std)
+c596f6f|<b>coeff</b> = loadings (columns = directions of the PCs). <b>score</b> = the new coordinates of the samples. <b>latent</b> = λ (variance of each PC).
+54c3cd2|<b>Explained variance</b> = Σλ₁..ₖ / Σλ₁..ₚ. Usually we take k up to 90–95% (or from the scree plot).
+374ac2c|Things you must understand (and will be asked “why?”)
+c61922d|<b>Why standardize?</b> Because PCA is scale sensitive: a variable with large units would dominate PC1 without being more important.
+10dedbc|<b>Why are the PCs orthogonal?</b> Because they are eigenvectors of a symmetric matrix, which makes the scores uncorrelated.
+58b365c|<b>PCs have no physical meaning</b> (they are linear combinations), but we can relate them to a phenomenon through the loadings.
+f0d6220|<b>Linear only:</b> for nonlinear relations ⇒ ICA/CCA/kernel PCA.
+ef51fd8|<b>If the variables are uncorrelated</b> (random data) PCA gives nothing meaningful. The lecturer mentioned this specifically in Lecture 6.
+789076e|PCA in monitoring
+091d1c1|<b>Dimensionality reduction</b> and better classification/detection.
+c00ccb9|<b>Sensor validation:</b> PCA summarises the correlation between measurements. The part the model does not explain is E (the noise). If the correlation changes (a sensor starts to drift), the size of E grows and we detect it with the <b>SPE (squared prediction error)</b>.
+36e600c|<b>Example:</b> a micro gas turbine compressor with 6 measurements: variable selection (Pearson + stepwise t-test) <b>roughly halved the smallest detectable drift</b>.
+73ab75a|<b>PCR (Principal Component Regression):</b> PCA followed by regression. It solves <b>multicollinearity</b> (highly correlated variables that make MLR overfit) by removing the weak PCs.
+336a554|General knowledge (not stated literally in the slides): <b>T²</b> measures the distance inside the PC space and <b>SPE/Q</b> the distance outside it. The two complement each other in monitoring.
+2207bfa|PC1 is the direction that…
+ce6d0f5|has the largest variance in the data
+3bc9a38|has the smallest variance
+44bc019|is most correlated with the output
+101c9de|In decreasing order of λ.
+a425421|Why do we standardize before PCA?
+ebab301|So that the units do not dominate the PCs
+a0831eb|To make it faster
+ea2936c|To remove the correlation
+efa0eef|PCA is scale sensitive.
+d8c11da|Explained variance of the first k =
+5124f66|The fraction of variance retained.
+05f16ef|PCA on independent random data (no correlation) gives…
+9ece9d0|every PC with about the same variance: no useful summary
+ab98db7|PC1 with 99%
+c2dbfb7|a programming error
+541dc51|There is no redundancy to exploit.
+a2cc9e1|What does SPE detect in sensor validation?
+50f5ad0|A change in the correlation between measurements (E grows)
+9423654|The mean of the measurements
+360e8cf|The number of PCs
+a5e9fd6|E = the variance the model does not explain.
+dda1982|PCR solves…
+967d891|multicollinearity in MLR
+8b992e7|a lack of data
+15937b6|nonlinearity
+6b1d651|By removing the weak PCs.
+51543a4|PCA exercise on C-MAPSS data (B4b)
+22a0083|The data (NASA turbofan, FD001)
+2b2a861|A fleet of aircraft engines: each starts healthy and develops a fault that grows until failure in <b>train</b>, while in <b>test</b> the series stops before failure.
+4a38611|26 columns: unit, cycle, 3 operational settings, 21 sensors. <b>FD001:</b> 100 training + 100 test engines, one condition, one fault (HPC degradation). FD002 (6 conditions), FD003 (two faults), FD004 (both).
+5344ed7|The original goal of the competition: predicting <b>RUL</b> (remaining useful life in cycles). The lecturer’s exercise does something else: <b>statistical classification</b>.
+45a7bfb|Preparation
+f2d9e66|We name the columns and remove the constant sensors (no variance) ⇒ <b>14 variables</b> remain.
+b6e415f|We compute the time-to-failure and create <b>4 labels</b>: urgent (0–50 cycles), short (51–125), medium (126–200), long (≥201).
+e5d56be|<b>zscore</b> with the mean/std of the training set, applying <b>the same values</b> to the test set.
+11f6975|Test set: only the last record of each engine, with the true RUL for comparison.
+462df66|The Pearson correlation between variables shows that many are highly correlated (e.g. s2 with s3-4 and s8-s12…), which is exactly why PCA is useful.
+ac98503|PCA result (computed from the data, matching the slide)
+3cef6e6|<b id="pc12">79.2%</b><span>PC1+PC2 (out of 14)</span>
+fd3a107|<b>PC1:</b> most sensors with similar weights (temperatures ± 0.27–0.30, and pressure/fuel-flow/bleeds −0.28 to −0.30) ⇒ it is a general “<b>health index</b>”: its value grows as the engine approaches failure.
+b4d1982|<b>PC2:</b> mostly core speeds (0.64 and 0.67) ⇒ engine-to-engine variation not related to degradation.
+7e6c562|Method 1: Hotelling T² (with chi-square)
+8a03bdf|We assume <b>“long”</b> = normal behaviour.
+863768f|We compute the Mahalanobis² distance of the points in the space of the first two PCs. There are many samples (20631) and 2 variables ⇒ d² is approximately <b>χ²</b> with <b>2 degrees of freedom</b> (the true T² is used when samples are few).
+be4d796|Thresholds from <code>chi2inv(1−p, 2)</code>: <b>5.99</b> (5%), <b>9.21</b> (1%), <b>13.82</b> (0.1%).
+731f584|On the training set, the share of points flagged at 1%: urgent ≈ <b>91%</b>, short ≈ 27%, medium ≈ 1%, long ≈ 0%. So it is a good early warning detector. In the slides every “urgent” test case was detected at 1%.
+c24d9bd|<b>Assumption:</b> normal data are <b>unimodal</b> (one peak). If they are multimodal (different operating conditions) the method fails.
+35e89e3|Methods 2 and 3
+8d419c7|<b>Gaussian Mixture Model:</b> if there is more than one cluster, we represent the data by several normal distributions. Means and variances are estimated with the <b>EM</b> algorithm, and the number of clusters is chosen by the lowest <b>AIC</b> (<code>fitgmdist</code>). Threshold = the density that encloses 95/99/99.9%.
+9ea545b|<b>One-Class SVM:</b> <b>non-parametric</b>, learns a boundary around the normal data with a kernel (RBF) and <code>OutlierFraction</code>. Useful when the distribution is unknown or high-dimensional.
+8b7248e|Order: <b>Hotelling (parametric, unimodal) → GMM (parametric, multimodal) → OCSVM (non-parametric)</b>.
+fd0ab93|Criticism you must state
+b1cbe28|This is <b>not RUL</b> (the goal of the competition): it is anomaly detection / condition classification.
+b2bdf19|We used labels (from the RUL) to define “normal” ⇒ this is <b>semi-supervised</b>, and impossible in reality without a run-to-failure history.
+94814ec|The PCs have no physical meaning, and we reduced the space to 2 only for plotting.
+7290da9|Why did we remove some sensors before PCA?
+127230c|Because they are constant (no variance, so no information)
+ad7b776|Because they are expensive
+0b8353f|Because they belong to the test set
+9529d08|Constant = zero information.
+26a4b57|Why did we use χ² instead of the true Hotelling T²?
+b03b5fd|The samples are very many (20631) compared with two variables
+706c5af|Because χ² is more accurate
+dd69e92|Because the data are not normal
+3258698|T² is for few samples.
+2f78936|The threshold at 1% outliers with 2 degrees of freedom =
+d10a5fa|When do we prefer GMM to Hotelling?
+d0dcfa3|When the normal data have more than one cluster (multimodal)
+ca0d7cd|When samples are few
+a8699c3|When there is no PCA
+6139281|Hotelling assumes unimodal data.
+2322960|What decides the number of clusters in a GMM?
+a69fc0d|AIC (lowest value)
+16fd437|The RUL
+15e04ed|Why does this C-MAPSS exercise “not answer the competition question”?
+6cd2036|It does classification/anomaly detection, it does not predict the RUL
+74337d5|The data are incomplete
+3b9d27d|The PCA is wrong
+a01dd91|The original goal is RUL.
+e262d61|Data-driven models: ML, metrics, over/underfitting (B5)
+2e1aee4|Types of machine learning
+d96bd37|Output
+302a8e5|Monitoring example
+47068a9|A class (discrete)
+c02d2af|Fault / no fault, fault type
+e67af8c|A continuous number
+a1cb5fa|PEMS: estimating NO/SO₂ emissions from process variables
+d75f635|Groups
+78d09de|Grouping similar electricity markets
+f53e8cf|Relations between variables
+d906ee6|Recommendation
+da9c372|Classification metrics
+f7f8606|The classifier gives a <b>score</b> and we choose a <b>threshold</b>. If a FN is expensive (machine failure): <b>lower the threshold</b> ⇒ FNR falls but FPR rises.
+7162b28|<b>ROC:</b> TPR against FPR. <b>AUC</b>: 1 = perfect, 0.5 = random. The best point depends on the <b>cost of FP and FN</b>.
+64a3c16|Regression metrics
+a50489d|R²adj = 1 − (SSE/(n−m)) / (SST/(n−1))      (m = number of coefficients)
+e733246|RMSE = √(SSE/(n−m))   ← in the unit of the variable
+61cbe48|<b>R² never decreases</b> when you add coefficients (even when overfitting). That is why we compare with <b>adjusted R²</b>, or better, on <b>validation/test data</b>.
+54030d5|<b>Clustering:</b> Elbow (sum of distances against k) and Silhouette <code>s = (b − a)/max(a, b)</code> (a: mean distance inside the cluster, b: to the nearest other cluster).
+8efe8ab|Underfitting vs overfitting
+2ef40aa|Too simple
+fa78a86|Too complex (memorises the noise)
+7ba3ab6|high bias, low variance
+5e1aa3c|low bias, high variance
+b058421|High / high
+51b3491|Very low / high
+ca01353|Remedy
+2d80133|Add features or complexity
+d96fc28|More data, fewer features, a simpler model, validation
+91d792c|The goal: the <b>smallest error on new observations</b>, not on the training set.
+9f56096|Train / validation / test and cross-validation
+f448203|<b>Training:</b> fit the weights. <b>Validation:</b> tune the hyperparameters (a relatively unbiased evaluation). <b>Test:</b> the “gold standard”, used <b>once</b> at the end to compare models.
+fc60d6f|<b>k-fold CV:</b> split the data into k parts, train on k−1, test on the remaining one, repeat and average the error. <b>Leave-one-out</b> = k = n. For large data: <b>holdout</b> is cheaper.
+0f27ad8|<b>Sample selection:</b> cvpartition (keeps the distribution of a variable), Autotraining (flat histogram), <b>Homogeneous Multi-Partition</b> (split by Euclidean distance). In the slide HMP gave the best R² (0.941 against 0.932).
+13e545c|Two examples from the lecture
+20874e5|<b>Air-cooled condenser (regression):</b> the vacuum. The semi-empirical model (after tuning its parameters) had about 7% error with only two variables (ACC load and ambient temperature), while the <b>data-driven models with all variables</b> (ML and NN) reached <b>&lt; 3%</b>. So with little information physical knowledge wins, and with rich data the data-driven approach wins.
+db8ccd9|<b>Electricity market (classification):</b> predicting the probability that a bid is accepted (30 million bids!). We choose an optimal threshold, with metrics AUC + classification error + TACCR, and training on 10%/5%/1% partitions to cut computation.
+29f54bd|Golden rules (summing up)
+35326c7|Start with the simplest model (linear).
+0078a52|If the simple one works, forget the complex one.
+4bff764|There is no model that is “always the best”.
+3aae2b1|Data pre-treatment and selection make a big difference.
+52be96e|To understand relations: a transparent model. For prediction only: an opaque one is acceptable (ANN).
+c41115d|<b>From Lecture 6:</b> the advertising/sales table (all between 90$ and 150$, then asked about 200$) = <b>extrapolation</b> outside the training range, a danger you should not trust. Above all, <b>how you use</b> the model matters more than the list of models.
+73fe951|Overfitting means…
+582feba|very low training error and high test error
+8a7c522|high training error
+9e7cce9|both are low
+57835e7|The model memorised the noise.
+fba16b3|Why is R² not enough to choose a model?
+a73e757|It never decreases when you add coefficients, even when overfitting
+daddba9|It always decreases
+017ae01|It cannot be computed on test data
+1f5df39|Use adjusted R² or validation.
+cf27447|We use the test set…
+4ab9121|once at the end to evaluate the final model
+b9dde77|at every iteration
+5aff520|for training
+71f7458|If you tune on it, it has become a validation set.
+7549481|If the cost of a FN is very high (machine failure), what do we do with the threshold?
+ef89d0b|Lower it: FNR falls and FPR rises
+44f19b1|Raise it
+57786b7|Keep it at 0.5
+aa8a7ac|We balance according to the cost of FP and FN.
+687d181|AUC = 0.5 means…
+bb2d220|a random classifier
+f55a698|a perfect one
+52323a2|very bad, in reverse
+298a6d5|Perfect = 1.
+e07c21d|Why is the SE model better with only two variables in the ACC example?
+bdba3e3|Because the form of the model carries physical knowledge
+aaa4204|Because it is data-driven
+8e78710|Because there are few data
+7ee77d7|With all the variables the data-driven model wins (< 3%).
+9ac6f35|The advertising table is 90–150$ and the question is about 200$: what is the problem?
+3f1b60a|Extrapolation outside the training range
+4946a81|A lack of variables
+132d0de|The lecturer’s example in Lecture 6.
+ba33085|${L[cur].icon} Lesson ${cur + 1}: ${L[cur].title}
+599a195|🧠 Check your understanding
+52ad977|<b>🎉 Well done! Lesson complete.</b>
+0e9561b|<b>You got ${right} of ${answered}. Read the explanations and try again.</b>
+60e2c11|🔁 Retry
+2331428|Pick your Part B oral topic – E3 Lab
+5a4dcce|Pick <span class="mark">your topic</span> for the oral exam
+952cd55|Click any of the 6 topics below and you get at once: why to choose it, the 5 slides ready in English, a timed rehearsal, expected questions and the 10-minute exercise.
+59ec6c3|You choose a topic from the lessons, with an optional presentation of ≤ <b>5 slides</b>, and he asks about it. Then either <b>an exercise of your choice</b> or <b>another topic</b> that he chooses. <b>No notes</b>, so the content here is only a model: say it in your own words.
+0ff2e48|Each topic comes with: 5 slides (about one minute each) + “why?” questions + its application to monitoring + an exercise. Choose the one you <b>understand</b>, not the one that looks easiest.
+1e6570e|like clear equations and a worked example by hand
+cea7a42|like plots and real data
+3f7d476|like critical thinking and logic
+f736d6d|have industrial experience and want a conceptual topic
+277e59f|🧭 Monitoring strategy or 🧠 Operating conditions
+c0da584|want to connect all of Part B
+6160fa1|Extra safety: if the lecturer picks another topic, <b>all six topics must be reasonably understood</b>. Practise with the cards in <a href="b-cards.html">Questions B</a>.
+d8c4376|This content is a study reference, written in my own words from the Part B lectures. Check the numbers and theory against the slides.
+74eddbf|Quiz B – E3 Lab
+d9c7552|Part B quiz challenge
+3a0718d|Choose a round
+bd54585|Quiz home
+09b7e40|${BANK_B.length} questions. Every answer comes with an explanation. Above 80% you are safe. (These are different from the lesson questions.)
+ee9dee1|🏆 Full exam (${BANK_B.length})
+6439714|⚡ Quick round (10)
+37f05f1|Question ${i + 1} / ${list.length}
+a0de3d0|🔥 ${streak} in a row
+0bca889|🏆 Superb! Ready for the lecturer
+13a2724|😎 Excellent
+27e5ade|🙂 Good, review your mistakes
+f8ca5b8|💪 Go back to the lessons and try again
+eda57f4|<b>${score} of ${list.length} (${p}%)</b>
+cedff07|🔁 Retry the wrong ones only (${wrong.length})
+154763d|Part B summary – E3 Lab
+4eecfdf|<span class="mark">Part B</span> on one page
+0de83ff|All the formulas and sentences you must remember. Print it from the browser (Ctrl+P).
+90b688f|🖨️ Print
+5491ef6|🧭 Monitoring
+4208038|fault (state) → detected before → failure (event)
+c18d4f4|Maintenance: breakdown / preventive / condition-based
+af87fcc|P-F interval: measure faster than it
+ed9bb21|KPI: <b>correct to reference conditions</b>
+0d58ff9|Control can hide degradation ⇒ watch the manipulated variable
+0688ea7|DOE controls, monitoring observes
+72d408a|Based on redundancy
+cd6d65c|Failures: gross parameter / structural / sensor-actuator
+4cbed3f|Methods: quantitative / qualitative / process-history
+9a5f80b|Choose by: a model? labelled data? unlabelled data?
+965b78a|γ &gt; χ²₀.₉₅ ⇒ gross error likely
+bfc68f5|Location: serial elimination
+09458ff|Nonlinear ⇒ SQP / LM
+d2888b9|🧮 χ² values (95%)
+c7abaf6|Limit
+d8b73b0|3-stream example: r=4, V=6 ⇒ γ=2.67 &lt; 3.84 ✔. x̂ = (98.33, 52.67, 45.67).
+48d1eca|VDI 2048: 11 measurements, 4 balances ⇒ 4 dof.
+192456d|PCs are orthogonal and have no physical meaning
+79cf8bb|Scale sensitive ⇒ standardize
+1179c45|Useful with correlation, linear only
+e4ef32e|SPE ⇒ change in correlation (sensor drift)
+e27df23|14 useful sensors, zscore (training μ,σ)
+e93707d|Hotelling: long = normal, χ² (2 dof)
+99ca23b|This is not RUL: semi-supervised anomaly detection
+d413480|🤖 ML: metrics
+b41f887|ROC: AUC 1 = perfect, 0.5 = random
+4b8c335|FN expensive ⇒ lower the threshold
+034d871|high
+804ee8e|low
+49f21bf|low / high
+c6679db|train: fits the weights
+880a048|validation: tunes hyperparameters
+f63590c|test: once
+c94f897|Start with the simplest; no model is best for everything
+820f901|🎓 For the exam
+3a0fd21|<b>Answer “why?” for every sentence</b>
+33673d2|5 minutes of presentation (≤5 slides) + 10 of questions, then 10+5 exercise or 15 of questions <i>(confirm the format)</i>
+576828f|Prepare: “how would I apply it to monitoring?”
+3d5c7fd|Criticise the data: extrapolation, enough information?, leakage
+b96de97|Do not present what you do not understand
+ba6f06c|A personal study site. Check anything against the lecturer’s slides.
+38ece8d|💡 Examples for revision
+bfd61d1|🧭 Monitoring: idea and design
+15b85b4|🏷️ Terminology and FDD
+e8e0603|⚖️ Data reconciliation: theory
+537c94c|🧮 Practical DR
+31009a6|🗺️ Strategy and statistics
+ecce5a2|Oral questions – E3 Lab
+ccd34a5|Oral flash cards
+8d33114|We compare 3 methods for estimating the mean and σ of Q in accuracy and cost.
+5686325|Knowing how the uncertainty of the inputs travels to the output.
+3aac736|ε = actual heat ÷ maximum, and it depends on NTU and C_r. Q = ε·C_min·ΔT_max.
+c18a0e1|The size of the exchanger (UA) relative to the capacity of the weaker stream.
+fdd0764|At C_r = 1 the stream that is C_min switches, so the derivative changes abruptly.
+31d97d9|Choosing the parameters that maximise the probability of the observed data (or the sum of log densities).
+b3caded|The highest log-likelihood (151.4), and it suits a nearly symmetric histogram.
+716e543|One year of data, daily values assumed independent and identically distributed, with no formal goodness-of-fit test.
+1ea7b02|A planned choice of input points to get the most information with the fewest evaluations.
+c384b16|Each range is split into N equally probable bins, one point per bin, with random pairing.
+2ecc903|Factorial: all combinations, growing exponentially. LHS: we choose the number of points and get more levels per input, but it does not guarantee the corners.
+5934106|Factorial points inside, axial points on the limits, and a centre. It estimates curvature without leaving the limits.
+96ca037|A simple function (a polynomial here) that approximates the model over a given range.
+326c2f4|By least squares: minimise the sum of squared residuals. In MATLAB: X\\y.
+94b3e87|All inputs on the same scale: coefficients are comparable and the computation is numerically stable.
+63b8d84|1 − SSE/SST. It never decreases when terms are added, and it does not measure accuracy on new points.
+6c77c93|R² rose from 0.980 to 0.998, adjusted R² from 0.971 to 0.996, and m_hot shows clear curvature.
+2dacd14|On independent points not used in the fit. In Task 4: RMSE = 0.97 kW and corr = 0.9975 on 20,000 samples.
+a8efb16|Samples from the input distributions, model evaluations, and statistics on the outputs.
+639d964|The standard error of the mean ≈ 9/√20000 ≈ 0.064 kW, much smaller than the surface difference (0.69).
+3a9b7cf|To isolate the surface error from random noise.
+575b3eb|When one evaluation is expensive and we need thousands (UQ or optimization).
+87b10a3|S = (Z/Y)·∂Y/∂Z at a point: the relative change of the output per relative change of the input.
+6341243|Local: a derivative at a point. Global: over the whole range with the input distributions (e.g. Sobol indices).
+ef98b18|The product (derivative × σ) is largest for it: 7.46 against 3.81 for temperature and 1.51 for the cold stream.
+6c31328|Taylor around the mean and take the expectation: E[g] ≈ g + ½Σg″σ². For the variance the linear term is enough: Σg′²σ².
+872349d|The first-order formula neglects the contribution of curvature and interactions to the variance.
+0abd06b|Very little: the σ error is between −5.83% and −5.43%. We chose 0.1 as closest to the reference.
+5a9ef40|Independent inputs, m_cold and T normal, A fixed, U fixed = 1.2, cold inlet 25°C.

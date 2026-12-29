@@ -1,0 +1,90 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The project and oral A – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<style>
+  .ltr{direction:ltr;text-align:left}
+  .chk li{list-style:none;margin:7px 0}
+  .chk input{width:20px;height:20px;accent-color:var(--teal);margin-inline-end:8px;vertical-align:middle}
+  .qa .q{direction:ltr;text-align:left}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🔥📝</span><h1>The project and <span class="mark">oral A</span></h1>
+<p>Assignment E (heat exchanger): what was asked, what you submit, and what you will be asked about in the oral.</p></div>
+
+<div class="card yellow"><h3>🎯 What you must do, in two lines</h3>
+<p>The goal of this type of assignment (D/E/F) is to <b>compare light methods for computing uncertainty with the reference (Monte Carlo)</b> and say which can be a reliable substitute. The lecturer said the aim is that you <b>understand the tools and criticise the results</b>, not that you program from scratch.</p>
+<div class="say">We fit the input data, generate a design of experiments, build a response surface, run a Monte Carlo reference, compare it with an approximated sensitivity analysis, and discuss accuracy against cost.</div></div>
+
+<h2>📋 The 6 tasks and your numbers</h2>
+<div class="card pink"><div class="scroll"><table>
+<tr><th>#</th><th>Required</th><th>Your result</th><th>Make sure you can explain</th></tr>
+<tr><td>1</td><td>Fitting (MLE)</td><td>Normal 151.4 &gt; Gamma 145.9 &gt; Lognormal 139.7 (log-likelihood)</td><td>Why Normal? And what are the limits of one year of data?</td></tr>
+<tr><td>2</td><td>DOE</td><td>Latin hypercube, 20 points, Q from 39.9 to 99.9 kW</td><td>Why LHS rather than CCD or full factorial?</td></tr>
+<tr><td>3</td><td>Response surfaces</td><td>R²: linear 0.9647, bilinear 0.9801, quadratic 0.9980</td><td>Why is R² alone not enough?</td></tr>
+<tr><td>4</td><td>Monte Carlo (20,000)</td><td>Model 70.22 ± 9.04, surface 69.54 ± 8.74 kW</td><td>Why 20,000? SE = 9.04/√20000 ≈ 0.06</td></tr>
+<tr><td>5</td><td>Sensitivities</td><td>T: 1.22, m_hot: 0.51, m_cold: 0.20</td><td>Highest sensitivity ≠ largest contribution to variance</td></tr>
+<tr><td>6</td><td>RSA (δ = 0.1)</td><td>70.21 ± 8.55 kW, 7 evaluations</td><td>Why is σ about 5% below the reference?</td></tr>
+</table></div>
+<p><a class="btn small pink" href="summary.html">Detailed summary</a> <a class="btn small" href="practice.html">Problems</a> <a class="btn small yellow" href="slides.html">Presentation practice</a></p></div>
+
+<h2>📦 Before you submit (the lecturer’s rules)</h2>
+<div class="card teal"><ul class="chk">
+<li><label><input type="checkbox"> Submit <b>at least 5 working days before the oral date</b>, otherwise you move to the next date.</label></li>
+<li><label><input type="checkbox"> Submit <b>the presentation + all the code</b> (so they can see where the results come from).</label></li>
+<li><label><input type="checkbox"> Fix the <b>random seed</b> in the code and state it in the presentation.</label></li>
+<li><label><input type="checkbox"> Every slide has <b>critical analysis</b> (why is the result like this? what does it mean physically?), not numbers only.</label></li>
+<li><label><input type="checkbox"> All group members understand <b>everything</b> submitted (everyone is responsible for everything).</label></li>
+<li><label><input type="checkbox"> If you used AI for the code: you understand why it works and why the results are reasonable.</label></li>
+</ul>
+<p class="tip">The oral is individual: they may pick a part of your work and ask about it, and may ask theory questions from the course (even optimization algorithms you did not use). Prepare both.</p></div>
+
+<h2>❓ Likely questions (answer in English first)</h2>
+<div class="card violet qa" id="qa"></div>
+
+<h2>🪤 Common mistakes</h2>
+<div class="card green"><ul>
+<li>Saying “R² = 0.998 means the surface is accurate everywhere”: no, that is only inside the fitting points.</li>
+<li>Saying “m_cold has lower sensitivity so it does not matter”: do not confuse sensitivity with contribution to variance (S × σ).</li>
+<li>Saying “MC with 20,000 is 100% right”: it is our reference, with a small standard error, not absolute truth.</li>
+<li>Forgetting to state the <b>assumptions</b>: independent inputs, fixed U and area A, and Normal distributions.</li>
+<li>Forgetting the <b>final recommendation</b>: the model is cheap, so we choose direct MC. If it were expensive we would choose a surface or RSA.</li>
+</ul></div>
+
+<div class="card teal"><h3>🎯 Ready for oral A?</h3>
+<p>The page <a href="a-pick.html#proj"><b>Choose an oral A topic</b></a> has a “your project” topic with 5 points, examples and 7 likely questions, plus 6 theory topics (distributions, Monte Carlo, RSA, DOE, optimisation, robust).</p></div>
+
+<div class="card yellow"><h3>🇬🇧 Practise in English</h3>
+<p>The page <a href="english.html#a7"><b>English practice</b></a> has a model answer for the project, gap filling and short oral questions, with voice recording and comparison.</p></div>
+
+<footer>The numbers come from the project model in the summary. Check them against your files before submitting.</footer>
+</main>
+<script src="../assets/en/english-data.js"></script>
+<script>
+const a7 = ENG.find(t => t.id === 'a7');
+const extra = [
+  ['Why is the standard deviation of the RSA lower than the Monte Carlo one?', 'The first-order variance formula neglects curvature and interactions, so it slightly underestimates the spread. Here it is about five percent lower.'],
+  ['Why does Q at the mean inputs differ from the mean of Q?', 'Because the model is nonlinear. At the mean inputs the heat duty is seventy-one point six kilowatts, but the mean over the distribution is about seventy point two.'],
+  ['Which input contributes most to the variance, and why?', 'The hot flow rate. The temperature has the highest non-dimensional sensitivity, but the hot flow rate has the largest product of sensitivity and uncertainty.']
+];
+const all = a7.qs.concat(extra);
+const host = document.getElementById('qa');
+all.forEach((q, i) => {
+  const d = document.createElement('details');
+  const s = document.createElement('summary'); s.className = 'ltr'; s.innerHTML = '<b>' + (i + 1) + '. ' + q[0] + '</b>';
+  const a = document.createElement('div'); a.className = 'say'; a.textContent = q[1];
+  d.appendChild(s); d.appendChild(a); host.appendChild(d);
+});
+</script>
+</body>
+</html>

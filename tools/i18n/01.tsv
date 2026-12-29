@@ -1,0 +1,322 @@
+2d6dfef|Pick your Part A oral topic – E3 Lab
+c2d54b0|Pick <span class="mark">your topic</span> for oral exam A
+a0dad47|Dr. Mantelli’s oral exam is individual: you are asked about <b>your project</b> and the <b>course theory</b>. Click any of the 7 topics below to get the explanation, examples (industrial and back-end), questions and a rehearsal.
+a155f0f|🎓 The rule (from the lecturer)
+2afaf9e|You submit a group presentation plus the codes (5 working days before the oral). The oral is <b>individual</b>: you are asked about your work and the theory (even algorithms you did not use), and the lecturer looks for <b>critical analysis</b>, not just numbers. AI is allowed as a tool, but you must understand.
+e4c024d|Each topic comes with: 5 points (about one minute each) + <b>examples from industry and back-end</b> + “why?” questions + a short exercise. The <b>your project</b> topic must be 100% solid.
+5c32abb|1️⃣ Pick a topic
+be32f3b|🧭 Not sure what to pick?
+3db3b8c|If you…
+2d4140a|Pick
+f300eeb|want to be 100% ready for what you will certainly be asked
+730cd18|🔥 Your project (start here)
+8d81958|like equations and derivatives
+e181d4a|like statistics and distributions
+91a15ea|🎲 Uncertainty or 🎰 Monte Carlo
+2d089e4|like algorithms
+3218503|want to connect the whole course
+618071f|like experiments and surrogates
+75357bb|<b>Priority:</b> 1) your project with all its numbers, 2) MC, DOE and RSA because they are in your project, 3) Optimization and Robust design because they are pure theory and expected. Also try the <a href="cards.html">oral flash cards</a> and the <a href="quiz.html">quiz</a>.
+e8f2426|This content is a study reference, written in my own words from the Part A lectures. Check the numbers and theory against the lecturer’s slides and your code.
+0cdda6c|Oral questions B – E3 Lab
+ae0004f|Oral flash cards (Part B)
+ab61028|<b>Answer out loud in English first</b>, then flip the card and compare. Be honest with yourself 😄
+e337987|All cards
+ff83b93|Only the ones left
+f6bd705|🔀 Shuffle
+2bf84c9|Clear ratings
+221899c|😅 Not yet
+b53720c|🔄 Flip
+9a56134|😎 Got it
+f38c17e|Measure + compare with the expected value + decide. The goal is to catch the fault before it becomes a failure.
+eb2ec5d|Breakdown: after the failure. Preventive: by time, whatever the condition. Condition-based: according to the measured condition, and it needs a monitoring system.
+d682009|The time between the moment the fault becomes detectable (P) and the failure (F). We must measure more often than that.
+3a26296|So that the effect of the conditions (temperature, load) is not confused with the effect of the fault. We correct to reference conditions.
+e76a648|The controller compensates (opens the valve more, and so on), so the controlled variable stays healthy. We must also watch the manipulated variables.
+b3299e3|In DOE you control the variables, replicate and randomise. In monitoring you only observe, so you must make sure the data cover the cases.
+c62b0d1|Physics-based: generalises beyond the data and explains, but needs knowledge. Data-driven: fast but needs data, and generalises only inside the data range.
+3cf2520|A fault is a degraded condition; a failure is the event that ends the ability to perform.
+f60ad69|Detection: is there a fault? Identification: which fault? Diagnosis: what is the cause?
+0c257c6|Redundancy: the correlation between variables gives extra information, so software redundancy replaces hardware redundancy.
+954f85e|Quick detection, isolability, robustness, novelty identifiability, explanation, low modelling requirements… and speed conflicts with robustness.
+6f8537f|It depends on what is available: model + knowledge ⇒ follow the mechanism / residuals. Labelled data ⇒ supervised. Unlabelled data ⇒ unsupervised.
+daa7943|Fault data are rare and expensive, so we build a labelled synthetic database from a validated grey-box model.
+159d6a9|NDR = residual ÷ threshold. If |NDR| > 1 ⇒ detection, and the NDR pattern identifies the fault.
+89eb336|It watches one variable only, ignores correlation, and is hard to use with many variables and changing conditions.
+912c5b6|Measurements contain errors, so they do not satisfy the balances. DR corrects them as little as possible so that they do.
+806f8aa|min (y−x)ᵀΣ⁻¹(y−x) subject to f(x,u)=0. The weight 1/σ² makes an accurate sensor change less.
+b2d6fb5|Because the balances are extra information. S̄ = Σ − ΣFᵀ(FΣFᵀ)⁻¹FΣ, therefore S̄ ≤ Σ.
+443512d|γ = rᵀV⁻¹r with r = Fy and V = FΣFᵀ, chi-square distributed with rank(F) degrees of freedom. Above the threshold ⇒ a gross error is likely.
+ad66e55|Because it is the number of independent constraints that can be violated (independent residuals).
+90dff46|There is no statistical evidence of a gross error, but it is not a guarantee; small or smeared errors can pass.
+649faea|After DR, a gross error in one sensor spreads over the sensors linked by the balances, so the source is hard to locate.
+45fdbf6|Serial elimination: remove one measurement at a time and see which lowers γ most, or run a test per measurement.
+b015586|Split A=[A_m A_u], take the QR of A_u, build the projection matrix P with P·A_u = 0, and solve with the measured variables only.
+ce6df5a|We linearise at each iteration and solve a QP (SQP, quadprog with H=2Σ⁻¹), or least squares with Levenberg–Marquardt.
+a0fee40|σ = CI/1.96. 11 measurements and 4 balances ⇒ 4 degrees of freedom, and the threshold is 9.49 at 95%.
+dd49e0f|So that KPIs (efficiency, power) are computed from consistent measurements, and to balance expensive sensors against cheaper ones + DR.
+ea5e3b0|It needs redundancy, assumes steady state and normal errors, and gross errors distort the result.
+24d492b|It turns correlated variables into orthogonal axes ordered by variance, so we reduce dimensions and drop noise.
+1501adf|center/standardize → covariance → eigenvalues/eigenvectors → keep the largest k → scores = BV.
+98ed2c4|Because PCA is scale sensitive: a variable with large units would dominate PC1 for no reason.
+c223abb|Because they are eigenvectors of a symmetric covariance matrix, so the scores are uncorrelated.
+bbb4041|The variance of each PC. Explained variance = sum of the first k ÷ total sum.
+6495955|Up to 90–95% of the variance, or from the scree plot, depending on the goal.
+3bab787|Loadings: the coefficients of each PC on the variables. Scores: the coordinates of the samples in the new space.
+84273fa|If the variables are uncorrelated or the relations are nonlinear; and the PCs have no physical meaning.
+ce276f1|A model of the correlation between measurements. If a sensor drifts, SPE increases (unexplained variance).
+94f2baf|PCA + regression on the PCs. It handles multicollinearity by removing the weak PCs.
+a3c6cfc|Because it accounts for variance and correlation and measures in units of σ.
+c3d51f2|The long class = normal, d² ~ χ² with 2 dof in the space of two PCs, thresholds = chi2inv(1−p,2) = 5.99/9.21/13.82.
+c2e5bc2|When normal behaviour is multimodal (GMM), or the distribution is unknown or high-dimensional (non-parametric OCSVM).
+1f40f4d|Classification: the output is a class. Regression: the output is a number. Clustering: grouping without labels.
+2aac0a7|TPR=TP/(TP+FN). FPR=FP/(FP+TN). precision=TP/(TP+FP). F1 = harmonic mean of precision and recall.
+47a3f10|It depends on the cost of FN and FP. If FN is expensive, lower the threshold. The ROC shows the trade-off.
+b915513|R² = 1−SSE/SST. Adjusted R² penalises extra coefficients. RMSE has the unit of the variable.
+cdae3f3|It never decreases when we add coefficients, even when overfitting. Validation/test is needed.
+2d64596|Under: too simple, high bias, high training and test error. Over: too complex, high variance, low training and high test error.
+04f019b|More data, fewer features, a simpler model and validation (cross-validation).
+ab6c750|Training: fits the weights. Validation: tunes the hyperparameters. Test: the final evaluation, once.
+90df2d0|Split the data into k parts, train on k−1, test on the remaining one, repeat and average the error.
+ca43d2d|Because it is easier to interpret, has less risk of overfitting, and if it works there is no need for more.
+0fca58b|With two variables: semi-empirical (≈7%) because it carries physical knowledge. With all variables: data-driven (<3%).
+d9ed09c|Extrapolation beyond the training range: the model is not guaranteed there.
+29b0bf2|No correlation ⇒ every PC has about the same variance, so nothing is summarised.
+1e2ab3c|Awareness and transparency (I understand what I do), designing new procedures, using tools properly, handling uncertainty, and spotting the tool’s mistakes.
+946027c|🎉 No cards left!
+0f320be|Click “All cards” to review.
+0c93dc5|You got ${n} of ${C.length}
+a8835be|Card ${pos + 1} / ${order.length} · got ${n} of ${C.length}
+408e179|<span class="tag green">Got it</span>
+f1ec5b2|<span class="tag pink">Not yet</span>
+00a94cc|Click the card to see the answer
+36e1f87|Clear the rating of all cards?
+d05714f|Exercise data – Lab B
+338cda0|<span class="mark">Exercise</span> data (10 minutes)
+6b7b8e4|The lecturer says: choose your own exercise, as long as it is <b>consistent with Part B</b>. The <i>Additional</i> folder has two ready datasets. Here we analyse them and tell you what to say and what you may be asked.
+f99809e|🧭 The lecturer’s rules (Lecture 6)
+e0c22fa|The choice of exercise is <b>completely free</b> as long as it is consistent with Part B. The best cases will be used as examples for future classes.
+0b2b671|<b>“To show something you do not understand is just stupid”</b>, and something outside the syllabus that you do not understand is “double stupid”. In short: only present what you can answer “why?” about.
+1401589|Ask yourself: <b>do the data contain enough information to answer my question?</b>
+eec557e|A <b>critical assessment</b> of the data and models is expected (e.g. PCA on random data gives nothing).
+391f57f|Examples he mentioned: DR (problem + solution, effect of different setups, accurate sensors vs cheap ones + DR), PCA (a database you care about), Regression (training/test/selection and the effect of hyperparameters).
+4c9bc12|🔥 Dataset 1: CCGT (combined cycle plant)
+c83a97c|<b>What is it?</b> 9568 points (hourly averages) from a combined cycle plant running <b>at full load</b>, 2006–2011. Inputs: ambient temperature <b>AT</b>, exhaust vacuum <b>V</b> (affects the steam turbine), ambient pressure <b>AP</b>, relative humidity <b>RH</b>. Output: net electrical power <b>PE</b> [MW]. (Paper: Tüfekci 2014.)
+ea37b95|Correlation matrix
+b7ff0e5|<b>Reading:</b> PE is strongly and negatively correlated with AT (−0.95) and V (−0.87). AT and V are highly correlated (0.84) ⇒ <b>multicollinearity</b> ⇒ that is why PCA/PCR works well here and why linear regression coefficients are sensitive. AP and RH have weaker effects.
+7ca7ec3|Regression results (computed by me, 5×2 CV)
+7809c0c|The Readme says the data come <b>shuffled 5 times</b> for <b>5×2-fold CV</b> (10 measurements for the statistical test). I checked that the 5 sheets are <b>the same 9568 rows</b> in a different order, not new data.
+c9a6789|How do you link it to monitoring?
+cd62a41|The model says “the expected power under these weather conditions”. <b>Residual = measured PE − expected PE</b>; if it stays negative ⇒ degradation (fouling, wear…). This is exactly the <b>baseline + residual + threshold</b> principle (B1/B4) and a data-driven model like the ACC example in B5.
+a83c77e|<b>Critical questions you must answer:</b>
+4b69ff7|The data are <b>full load only</b>: the model is valid <b>only there</b> (it extrapolates if the load changes).
+3f495db|The 5 sheets are not 5 times the data; mixing them between training and test causes <b>data leakage</b>.
+35bf5eb|Hourly averages with the time order lost ⇒ we cannot talk about degradation over time.
+224d64f|There is no variable for machine condition (fouling…), so the model only estimates the “normal expected performance”.
+c0f1d2f|RMSE ≈ 4.3–4.6 MW over a range of ≈ <span id="ccRange"></span> MW (≈ 1%): good, but is it enough to detect a 1% degradation?
+37012a4|✈️ Dataset 2: NASA C-MAPSS (turbofan engines)
+2906c2e|<b>What is it?</b> A simulation of the degradation of aircraft engines (a fleet). 4 datasets:
+0a92494|Name
+8c64bbb|Operating conditions
+6fb5e81|Faults
+2a5c49a|Each file: 26 columns (unit, cycle, 3 settings, 21 sensors); the test set stops before failure and comes with the true RUL file. The data are noisy, and each engine starts with a different initial wear (normal, not a fault).
+3c28168|What is in the MATLAB files (and what for)
+1529edd|File
+e1ea4e2|What it does
+2f79fd0|Reads the txt file
+ff902a3|Names the columns, selects 14 sensors, computes time-to-failure and creates 4 labels (urgent/short/medium/long)
+8ca47bc|Loading + cleaning + plotting + zscore + PCA, and saves <code>Preprocessed_FD001.mat</code>
+5c40d92|Mahalanobis + chi2inv on the first two PCs (long class = normal)
+1ee85bc|fitgmdist (k from 1 to 4 chosen by AIC) + density threshold
+f03cac7|fitcsvm with rbf and OutlierFraction (5% / 1% / 0.1%)
+8f70bf1|Plots the coloured threshold regions
+78589ce|A result from the data (computed by me: train FD001)
+736807b|<b>Critical questions:</b>
+c7162d5|<code>dataCleaning.m</code> has a fixed <code>NumOfUnits = 100</code> and sensors chosen for FD001. For FD002 (260 engines) or FD004 you must change both (different constant sensors).
+4718568|FD002/FD004 have <b>6 operating conditions</b> ⇒ normal data are <b>multimodal</b> ⇒ Hotelling is wrong; you must normalise per condition or use GMM.
+1b03fae|“Normal” = the long class, defined from the RUL (labels) ⇒ <b>semi-supervised</b>.
+61e5f2e|For the test set we use <b>only the last record</b> of each engine, with the μ and σ of the training set.
+dbc4e9d|This is condition detection, not <b>RUL</b> (the goal of the original competition).
+a25b7c6|🧑‍🏫 3 ready exercise recipes
+c5182de|1) DR exercise (the safest, as it is in the core syllabus)
+29b0389|Choose a flow network (like Lab B no. 1, or a small steam plant).
+3d15d83|Set the measurements and σ (from CI/1.96).
+dea2875|Apply Lagrange, compute γ and compare it with χ².
+aa3c08e|<b>The number that makes the point:</b> compare σ before/after DR, and compare a <b>setup with accurate sensors</b> against <b>cheaper sensors + DR</b>.
+eca5648|Try a gross error and show the smearing.
+d3eae7f|<b>You will be asked:</b> why Σ⁻¹? Why are the degrees of freedom = rank? What if there is no redundancy? Why is σ lower after DR? The assumptions (steady state, normal errors)?
+cf0b2ef|2) PCA exercise
+f92f346|CCGT: 4 variables ⇒ PC1 = 61%, PC1+PC2 = 84%. Interpret the loadings: PC1 = temperature/vacuum.
+59d72b6|Or C-MAPSS: 14 variables ⇒ PC1+PC2 = 79%, PC1 = health index.
+1fb160a|Standardize and explain <b>why</b>.
+e9cdebb|Link it to monitoring: Hotelling/χ², or SPE to detect a drifting sensor.
+d43099e|<b>You will be asked:</b> why standardize? How did you choose k? What does a loading mean? What if the variables are uncorrelated? What does PCA give you compared with keeping all variables?
+3abe55d|3) Regression / model selection exercise
+f5e3427|CCGT: split train/test (or 5×2 CV). Models: linear, quadratic, (optional) neural network.
+43f28ef|Compare RMSE, R² and adjusted R² on the test set.
+afaae4c|Try <b>hyperparameters</b> (degree, regularization, number of neurons) and plot train against test.
+e542f66|Analyse the residuals and state the limits of the model.
+ead97ef|<b>You will be asked:</b> why is R² not enough? Why use the test set only once? Where is overfitting in your exercise? What if the data fall outside the training range?
+8faf217|These numbers are computed from the data files you added (Python/numpy) and match the tables in the lecturer’s slides (e.g. loadings and PC1+PC2 variance = 79%). The raw data themselves are not on the site.
+91fa23b|Mean
+7f5b9bf|Min
+d1625c2|Max
+d9cf996|All four
+c6d7d41|Variables
+f3c4d24|Linear RMSE
+27b9b5f|Linear R²
+de72428|Quadratic RMSE
+3608c37|Quadratic R²
+7514e5a|<b>Reading:</b> AT alone explains ${(c.cv.AT_lin[0][1] * 100).toFixed(0)}% of the variance (RMSE ${c.cv.AT_lin[0][0].toFixed(1)}). Adding V, AP and RH improves it to ${c.cv[
+92b0928|][0][0].toFixed(1)}, and the quadratic model gains only ${(c.cv[
+2bd4e8c|][0][0]).toFixed(1)} MW more. Variables were standardized with the statistics of the training fold. The ± values are the deviation across the 10 folds.
+2428bc8|<b>${m.counts.reduce((a, b) => a + b, 0)}</b><span>training records</span>
+d36fbe0|Outlier level
+4ef284b|💡 Examples on the data
+0591a3a|Format of oral exam B – E3 Lab
+6c08fa6|Oral exam <span class="mark">B</span>
+264f641|Taken from Prof. Sorce’s <b>Lecture 6 QA</b> file. Read the format, then pick your topic and prepare 5 slides.
+bd10cea|⏱️ Format (about 30 minutes)
+293baf7|<small>5 minutes</small>Present a topic from the lectures (your choice, ≤ 5 slides)
+68fda3b|<small>10 minutes</small>Questions on the same topic
+992975e|<small>Either</small>10 min exercise presentation + 5 min discussion
+f264442|or 15 min of questions on another topic (chosen by the lecturer)
+c05c264|<b>✅ Confirmed in the last lecture (2/12/2026):</b> the exam is about 30 minutes. You choose a topic from the lessons and may present it in at most 5 slides, the lecturer asks about it, and then either an exercise of your choice that you discuss or another topic chosen by the lecturer. <b>No notes</b> in your hand. Book through the university portal and check the dates there.
+eb48cae|🧠 What exactly does the lecturer want?
+fb6d9f1|<b>First part:</b> “a few small differences from what was done in class are enough, but <b>complete knowledge</b> is expected”.
+c4e4f5d|<b>“What is important to know? Nothing! Everything, regarding the main topics.”</b> Examples are only a way to understand.
+4c10504|<b>Answer “why?” for every sentence you say.</b>
+a09ef1a|<b>Expected question:</b> how would you apply your topic to monitoring?
+fcad316|Knowledge is easy to get today; what matters is that you <b>can select the right information and know its source</b>.
+a1ebba1|<b>“If AI can do it better, why should I hire you?”</b> The answer: <b>awareness and transparency</b> (do you understand what you studied?), <b>designing and developing new procedures</b>, using advanced tools, handling the “right complexity” and uncertainty, and spotting the tool’s mistakes.
+4405d1d|<b>Machine learning / regression:</b> a list of models does not interest him; <b>how they are used</b> and your critical view of the data do (e.g. random data with no correlation ⇒ is PCA useful? No).
+cba5cae|<b>Extrapolation:</b> the advertising/sales example: we ask about 200$ while all the data are between 90 and 150$.
+54d8c71|🎯 Pick the 5-minute topic
+83c650c|<b>Fully prepared:</b> the <a class="btn small yellow" href="b-pick.html">🎯 Pick your topic</a> page has 6 topics, each with 5 slides, an English script, a timed rehearsal, questions and an exercise. The four below are only quick outlines.
+733e2aa|Only 5 slides, so you need a topic <b>you can be questioned on for 10 minutes</b>. Here are 4 suggestions with slide outlines and “why?” questions.
+2197fef|⚖️ Option 1: Data Reconciliation &amp; Gross Error Detection (the strongest: it is mathematical and you have code)
+065667a|<b>The problem:</b> y = x + ε, the measurements do not satisfy the balances.
+a28cc56|<b>Formulation:</b> min (y−x)ᵀΣ⁻¹(y−x) s.t. f(x,u)=0, solved with Lagrange, and S̄ ≤ Σ.
+2576bd2|<b>GED:</b> γ = rᵀV⁻¹r ~ χ²(rank), serial elimination and smearing.
+1dff069|<b>Variable classification</b> and the nonlinear case (SQP / least squares).
+b9bc4a3|<b>Example + monitoring:</b> VDI 2048, smaller CI, cheap sensors + DR, limits of the method.
+21ca710|<b>The “why?” you must know:</b> why Σ⁻¹? Why is the variance lower after DR? Why are the degrees of freedom = rank? Why does smearing happen? What if a measurement is just-determined? Why do we need steady state? How do I use it in monitoring (KPI and efficiency calculations from consistent measurements)?
+9194c59|🔬 Option 2: PCA and its use in monitoring
+a2e4384|<b>Why PCA:</b> many correlated variables, dimensionality reduction.
+88f130b|<b>Steps:</b> center/standardize → covariance → eigen → scores. λ and explained variance.
+bff8e76|<b>Selection and interpretation:</b> number of PCs, loadings, scale sensitivity.
+0e3c10f|<b>Monitoring:</b> SPE/T², sensor validation, C-MAPSS with Hotelling (χ²).
+6833b0c|<b>Limits:</b> linear, no physical meaning, needs correlation and a normal baseline.
+119ded2|<b>Why?</b> Why standardize? Why eigenvectors of the covariance? Why are they orthogonal? How many PCs do you keep? Why can PCA fail? What is the difference between PCA and PCR?
+f7916ae|🤖 Option 3: Data-driven models and model selection (over/underfitting)
+357f93f|<b>Types:</b> classification / regression / clustering.
+ed8c05e|<b>Metrics:</b> R², adjusted R², RMSE, confusion matrix, ROC.
+aeb8d7d|<b>Training/validation/test and CV</b>, and sample selection.
+c142948|<b>ACC or CCGT example</b> + using the residual in monitoring + the risk of extrapolation.
+b0325e6|<b>Why?</b> Why is R² not enough? Why use the test set once? Why start with the simplest model? When is a physical model better than a data-driven one?
+10ebff0|🧭 Option 4: Monitoring strategy and FDD (B1–B2 + B4)
+3431946|<b>Why we monitor:</b> maintenance strategies and P-F.
+77dbf83|<b>Comparable KPIs</b> and the effect of control.
+f294712|<b>Observer + residual model</b> and the FDD phases.
+5eeb3b6|<b>Choosing the detection method:</b> a–d according to knowledge and labels.
+498a0ae|<b>Fault simulation</b> (SOFC), the ten characteristics and their trade-offs.
+77179c5|<b>Why?</b> Why correct the KPI? Why watch the manipulated variable? When do we use supervised vs unsupervised? Why do we need simulation?
+bc6aa04|🛠️ The 10-minute exercise (if you choose it)
+9fe6347|See the <a href="b-data.html"><b>exercise data</b></a> page: CCGT and C-MAPSS data and DR/PCA/Regression recipes with ready numbers. <b>Most important:</b> do not present anything you cannot defend with a “why?”.
+15c1d8d|If the lecturer chooses the 15 minutes of questions: you are asked about a syllabus topic other than yours, so all the B lessons must be understood (start with the oral flash cards).
+81819ee|✂️ Removed from the syllabus: Real-Time Risk Monitoring
+8b8eec1|The old Lecture 6 file had a <b>Lecture 8 (Industry 4.0 / digital twin / risk)</b>. In the last lecture the lecturer said he <b>removed it completely</b> from the syllabus because it was misunderstood in past exams. So you do not need to study it, and do not present anything outside the list of lessons.
+0f0efcb|Also: <b>you are not asked to memorise slides</b>. You are asked to understand and explain in your own words, and to know well the data and the exercise you present. The summary and ready English sentences are on the <a href="english.html">English page</a>, and the full lecture order is in the <a href="roadmap.html">course map</a>.
+c1d40eb|✅ Checklist before the exam
+8e428d6|I booked the exam date on the portal and checked its format (30 min, no notes).
+9ec47a0|I chose the 5-minute topic, prepared 5 slides and tried saying them in exactly 5 minutes.
+f97d5f8|I can answer “why?” for every sentence in them (practise with the <a href="b-cards.html">oral flash cards</a>).
+e8f5add|I prepared a sentence for “how do I apply this to monitoring?”.
+641028c|If I present an exercise: I know the limits of the data (the critical questions on the data page).
+770398d|Quiz B above 80%, and all lessons marked ✅.
+5ea93f9|This page is my summary of Lecture 6 QA and of what the lecturer said in the last lecture; it does not replace them.
+43b84f6|Part B glossary – E3 Lab
+6def4b8|<span class="mark">Part B</span> glossary
+22e7110|Monitoring and diagnostics: FDD, data reconciliation, PCA and data-driven models.
+e8cfe53|<b>🔎 Search for a term</b>
+3d2ca6d|e.g. variance
+0087b73|Each term: its name (press 🔊 to hear it) and a sentence to say in the oral exam. <b id="count" aria-live="polite"></b>
+a818e86|<a class="btn" href="glossary.html">Part A glossary →</a>
+5a0e50f|The definitions are based on the course slides and worded by me for revision. Check anything against the lecturer’s slides.
+e2e9f1f|Part B – E3 study lab
+bb25bf6|Part <span class="mark">B</span>: monitoring and diagnostics
+aecabd9|Data reconciliation, PCA, data-driven models and FDD. This is the part you are examined on orally by Prof. Sorce.
+4376018|Explained in the same style as Part A: understand, play, practise. 😎
+fe21afe|🎓 The exam in two lines
+07f3d06|An oral of about 30 minutes: <b>5 min presenting a topic of your choice</b> + <b>10 min of questions</b>, then either <b>10 min exercise + 5 min discussion</b> or <b>15 min of questions</b> on another topic. The rule: <b>answer “why?” for every sentence</b>.
+19317ed|<a class="btn yellow" href="b-exam.html">Details and plan →</a>
+d4ab564|Format confirmed in the last lecture (2/12): 30 minutes, a topic with 5 slides, and an exercise or another topic, <b>without notes</b>.
+b050f8c|🚀 Your progress in B
+61ccd72|<b id="sLessons">0/8</b><span>lessons done</span>
+b5a01b6|<b id="sQuiz">0%</b><span>best full quiz</span>
+5b25d23|<b id="sCards">0/58</b><span>cards mastered</span>
+87df94f|Pick your stop
+80e1ad4|Pick your topic
+4c2d4dd|6 ready topics: 5 slides, an English script, questions and an exercise. Click and choose.
+1c40a51|<span class="tag orange">Ready</span></a>
+0782e31|1. The exam
+12031a6|The format, what the lecturer wants, and 4 ready 5-slide outlines.
+685444e|<span class="tag">Start here</span></a>
+1d24e40|2. Lessons (8)
+cf8e9d3|B1 → B5 + the Additional files, with check questions after each lesson.
+0025957|<span class="tag teal">Understand</span></a>
+614d864|Part B glossary
+be8d159|All Part B terms: English definition and pronunciation.
+67f2c91|<span class="tag green">New</span></a>
+a7c5481|3. Interactive lab
+d0c7a88|DR, PCA, overfitting, Hotelling on NASA data, and ROC.
+37293ee|<span class="tag violet">Play</span></a>
+7a29b21|4. Exercise data
+c96fd8f|CCGT and C-MAPSS: analysis, numbers, critical questions and exercise recipes.
+276f1e1|<span class="tag orange">The 10 minutes</span></a>
+71951a7|5. Quiz
+3d0c39f|Multiple-choice questions with explanations.
+dc9a40e|<span class="tag green">Test yourself</span></a>
+b4f7bf1|6. Oral questions
+16c2e82|58 “why?” cards: answer out loud in English.
+e1befad|<span class="tag">Like the exam</span></a>
+430e846|Quick summary
+d58ca18|The formulas on one printable page.
+1e90116|<span class="tag teal">Exam eve</span></a>
+28e1cb1|Course map
+26fb445|The order of the 19 lectures, the key items and a study path.
+94db70c|<span class="tag orange">The big picture</span></a>
+680c7b2|English practice
+4633cae|Model answers, terms and pronunciation for every topic.
+ec1fb52|<span class="tag violet">New</span></a>
+0f200a6|🗂️ What is covered?
+9fa8e94|Topic
+4746942|Where to find it
+e299e4d|Monitoring, maintenance, KPI, system design
+29f5117|Lesson 1
+0acc303|ISO 13372, FDD, diagnostic methods
+65676ef|Lesson 2
+06c857f|B2 Lecture 3 + MATLAB code
+96da3f9|DR and GED, VDI 2048
+7fc4f12|Lessons 3–4, lab 1
+fb6a4ad|Strategy, fault simulation, PCA, C-MAPSS
+42bd55a|Lessons 5–7, labs 2 and 4
+c27ea44|Data-driven models, metrics, over/underfitting
+2c5bbef|Lesson 8, labs 3 and 5
+fa90dd9|Exam format
+4beca3a|Exam page
+2f92727|Exercise data and DR references
+5de3a3d|Exercise data, lesson 3
+3370db2|Lecture 8 (Industry 4.0 / real-time risk) was officially removed from the syllabus, so it is not required.
+39e70a0|🗓️ Suggested plan (3 weeks)
+551b434|Week
+48a1e76|What to do
+a00b223|You are ready if
+0bb1bce|Lessons 1–4 + DR lab
+7e7faf6|you can solve the DR example by hand and explain γ and smearing
+83d314b|Lessons 5–8 + PCA/overfitting/Hotelling/ROC labs
+3be1bcd|you can explain PCA and over/underfitting without notes
+fc66d28|Pick the 5-minute topic and your exercise, flash cards + quiz
+539a681|cards marked “Got it”, quiz above 80% and a presentation of exactly 5 minutes
+00cac66|A personal study site that continues Part A. Check anything against the lecturer’s slides.
+1b7c2c6|${BANK_B.length} multiple-choice questions with explanations.

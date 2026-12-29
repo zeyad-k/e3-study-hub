@@ -1,0 +1,357 @@
+ea78b1b|d=−H⁻¹∇f; quadratic convergence, but needs the Hessian.
+aae826f|Approximating the Hessian from successive gradients without computing it directly.
+d881665|A derivative-free method: a simplex that moves by reflection, expansion and contraction.
+75dee63|An algorithm that needs no derivatives.
+b50f187|The stopping criterion (small change in f or x, or a small gradient).
+2446f73|The first-order condition for a minimum of an unconstrained function:
+631eb0b|And the Hessian must be positive (semi)definite for it to be a minimum.
+4a1a406|In the <b>Newton method</b> the search direction is:
+7fd8a43|Steepest descent is −∇f.
+0fb0a67|Which algorithm is <b>derivative-free</b>?
+455e47f|Nelder–Mead relies on function values only.
+b7c96f8|The <b>Wolfe</b> conditions concern:
+430e50b|choosing the step length in a line search (sufficient decrease and curvature)
+6ebd95b|choosing the seed
+56f9f47|choosing the distribution
+a414f2f|computing R²
+d10c7e8|Armijo (sufficient decrease) + curvature.
+c0c5f42|The usual drawback of gradient-based methods:
+276da37|they can get stuck in a local minimum
+f8849d9|they never converge
+b3a899e|they need 1000 variables
+f614233|they use no function
+1b32415|They converge to the nearest local minimum, which may not be the global one.
+0062322|The <b>Hessian</b> is:
+82f8227|the matrix of second derivatives
+0fa0773|the vector of first derivatives
+0c24114|the mean of the function
+04c7ac3|the variance of the function
+249ac29|It describes the curvature of the function.
+f71f1a4|Constrained optimization: Lagrange, penalty and barrier
+5e76ef1|Lecture A5 – Optimization (part 2: constrained)
+b41aa1e|Karim said: <q>I want to minimise the turbine cost!</q> Layla: <q>Nice, but without constraints the answer is “build no turbine at all”, so the cost is zero! We need constraints: power ≥ a minimum, stress ≤ yield stress. Constrained optimization searches for the best point <b>inside the feasible region</b>.</q>
+c298caf|<q>A constraint may be an <b>equality h(x)=0</b> or an <b>inequality g(x)≤0</b>. An inequality is <b>active</b> if the solution is on its limit (g=0), and <b>inactive</b> if the solution is inside (g<0). In your project the mean power constraint gives 76.06 kW, above the 70 kW limit, so it is <b>inactive</b>: the optimum is interior.</q>
+c8732c5|<q>Solution methods: <b>elimination</b>: with an equality we substitute it and reduce the variables. <b>Lagrange multipliers</b>: we merge the constraint into <span class="f">L = f + λ·h</span> and solve ∇L=0. For inequalities we use the <b>KKT conditions</b>. The <b>penalty method</b> (exterior): we add a penalty when we leave the feasible region, as we did: <span class="f">σ·max(0, Pmin−P̄)²</span> with a large σ. The <b>barrier method</b> (interior): we add a barrier that grows near the limit, so we stay inside.</q>
+6581dc3|<q>A warning: with a small σ the solution may leave the feasible region; with a very large one the function becomes hard (ill-conditioned) for the algorithm. We see this in PSO Exercise #4, where we tried σ=10⁶, 10³ and 10.</q>
+abbd1f7|<q>Problems are also classified by type: <b>LP</b> (linear objective and constraints), <b>QP</b> (quadratic objective, linear constraints), <b>NLP</b> (nonlinear), <b>MIP</b> (integer and continuous variables), <b>NSO</b> (nonsmooth).</q>
+8212a31|Constraints define the feasible region. An active constraint = the solution is on its limit. Lagrange/KKT for the analytical solution, penalty/barrier to turn a constrained problem into an approximately unconstrained one.
+ef80ab9|Optimization with equality or inequality constraints.
+bb7bdb0|The set of points satisfying all constraints.
+82274de|An equality constraint.
+a35fcae|An inequality constraint.
+8732a8b|An inequality constraint with the solution on its limit (g=0).
+373275c|A constraint with no effect because the solution is inside the region (g<0).
+61e7a75|Removing a variable by substituting from an equality constraint.
+1241b21|The coefficient that merges a constraint into the Lagrange function L=f+λh.
+00344be|The Karush–Kuhn–Tucker conditions for an optimum with inequalities.
+a4a8f61|Adding a penalty for violating the constraint (exterior).
+6738e1b|Adding a barrier that prevents leaving the region (interior).
+d1ed976|The coefficient that sets the strength of the penalty (e.g. 10⁶ in the PSO exercise).
+260b9a8|Linear objective and constraints.
+d8ec9c7|Quadratic objective and linear constraints.
+03b604d|Nonlinear objective or constraints.
+4ba0524|Some variables are integers.
+ea92465|Non-differentiable functions.
+79fa82d|An inequality constraint is <b>active</b> when:
+c2761b7|the solution is on the limit of the constraint (g=0)
+830fa21|the solution is inside the region, far from the constraint
+2cf289c|the constraint does not exist
+4a50022|the constraint is an equality only
+80f6613|It is inactive when g<0 at the solution.
+abe957e|In your project the optimal mean power is 76.06 kW and the minimum is 70 kW, so the constraint is:
+a149ebc|violated
+78f19e9|undefined
+c569caa|The solution is inside the feasible region; the limit has no effect.
+283539b|What does the <b>penalty method</b> do?
+c6aa42a|Adds a penalty when the solution violates the constraint
+052a19a|Rigidly forbids every point outside the region
+132388a|Removes the objective function
+6c472ee|Increases the number of variables
+fedd7f9|The penalty turns the problem into an approximately unconstrained one.
+0810c61|In the <b>barrier method</b> the solution stays:
+54203dd|inside the feasible region
+a9d60aa|outside it
+d749205|on the limit only
+8b611a7|random
+b88728e|The barrier grows sharply near the limit, so the solution stays interior.
+1d45a2c|The Lagrange function for an equality constraint h=0:
+f861d24|We solve ∇L = 0 together with the constraint.
+808e699|If the penalty coefficient σ is very small, the likely result is:
+2dfcf72|the solution violates the constraint
+068455c|the solution is always feasible
+f2e886c|convergence is always faster
+8a53258|the function stays linear
+ed6e39a|The penalty is weak, so the constraint is not treated seriously.
+f73bcf7|Stochastic optimization: PSO and genetic algorithms + Exercise #4
+7c553c3|Lecture A5 – Stochastic Optimization + Exercise #4 (PSO cantilever)
+bad99da|Layla took Karim to Uncle Mansour’s farm and said: <q>A mountain with many valleys? We will not walk them one by one. We will release a <b>flock of birds</b>! That is <b>Particle Swarm Optimization (PSO)</b>. Each bird (<b>particle</b>) has a position x and a velocity v, remembers the best position it has reached (<b>pbest</b>) and knows the best position reached by the whole swarm (<b>gbest</b>).</q>
+799ef87|<q>The update at each iteration: <span class="f">v ← w·v + c1·r1·(pbest − x) + c2·r2·(gbest − x)</span>, then <span class="f">x ← x + v</span>. Here w is the <b>inertia</b> (keeping the old direction), c1 the <b>cognitive</b> factor (trust in my own experience), c2 the <b>social</b> factor (trust in the swarm), and r1, r2 random numbers in [0,1]. Usually w decreases linearly from 0.9 to 0.4: exploration first, then refinement.</q>
+bf437c6|<q>Among the variants: the <b>topology</b> decides who communicates with whom (global/ring…). In the wider family of <b>evolutionary algorithms</b> there are <b>genetic algorithms (GA)</b>: each solution is a <b>chromosome</b> (genotype: the code, phenotype: the actual solution), and we apply <b>selection</b> (pick the best), <b>crossover</b> (mating) and <b>mutation</b> (random change) to a <b>population</b> over generations.</q>
+79a615b|<q>The advantage: no derivatives needed, and it escapes local minima to a large extent. The drawback: no guarantee of reaching the optimum, many model evaluations, and results that change with the seed. That is why in the exercise we run it 5 independent times and compute the mean and deviation.</q>
+d005120|<b>Exercise #4:</b> minimise the cross-section area of the cantilever A=w·t subject to D≤D0, S≤R and w,t∈[1,10] in. Settings: 30 particles, 100 iterations, c1=1.5, c2=1.8, inertia 0.9→0.4, penalty σ=10⁶. Penalty function: <span class="f">P=σ(P_D²+P_S²)</span>, where <span class="f">P_D=max(0, D/D0−1)</span> and <span class="f">P_S=max(0, S/R−1)</span> (note they are relative, so there are no unit problems). The task: report w, t, A, D, S and the constraint violations, explain the convergence plot and design-space plot, the effect of swarm size (10/30/60), the effect of σ (1000 and 10), and 5 independent runs.
+31ff1b0|PSO: v=w·v+c1r1(pbest−x)+c2r2(gbest−x). GA: selection+crossover+mutation. Randomness ⇒ repeat the run and report the mean and deviation.
+0c2280f|Algorithms that use randomness in the search (PSO, GA).
+e688d27|A swarm of particles moving in the design space, influenced by their personal best and the global best.
+55e6407|A candidate solution with a position and a velocity.
+a6abc83|The best position visited by the particle itself.
+f1c2070|The best position visited by the whole swarm.
+8d4598b|The weight of the previous velocity; large = exploration, small = refinement.
+ec88a8e|The weight of the attraction to pbest.
+7646882|The weight of the attraction to gbest.
+53875b8|Number of particles / number of iterations.
+2915b02|The communication structure between particles (global, ring…).
+d351651|An algorithm inspired by evolution: population + selection + variation.
+37bbf37|An evolutionary algorithm with chromosomes, crossover and mutation.
+8b701e8|The representation of a solution / a component of it.
+918ef4d|The genetic code of the solution / the actual expressed solution.
+f2ab97e|Picking the best / combining two solutions / a small random change.
+cc350b8|The objective value (with penalty) that sets the quality of a solution.
+8d2cac2|Premature convergence to a poor local solution before enough exploration.
+a7bbbf7|The velocity update equation in PSO:
+9513178|Then x ← x+v.
+c78c7fb|When the <b>inertia w</b> decreases from 0.9 to 0.4:
+dc3ec95|the swarm shifts from exploration to refinement
+876d776|the swarm explores more
+4aff79a|the particles stop at once
+f2c73c4|c1 becomes zero
+29448cc|A large w gives momentum and exploration, a small one focuses.
+2a9ec11|c2 in PSO is:
+50d61cd|the social learning factor (attraction to the best position of the swarm)
+031ba79|In a GA, swapping parts of two solutions to produce a new one is:
+3300a93|Mutation is the small random change.
+d7fbc76|The <b>phenotype</b> in a GA is:
+01292a7|the actual solution (real values of the variables)
+ea23fa6|the gene code
+540fb7b|mutation
+2ba2d64|the penalty
+a40352a|genotype = the code, phenotype = what it actually means.
+459543d|Why do we do <b>5 independent runs</b> of PSO?
+59e9c35|Because the result changes with the random seed and we want to measure its stability
+2298323|Because the code is slow
+cc88692|Because MATLAB requires it
+310497e|To increase σ
+86cf4d8|We compute the mean and deviation of the final area and check convergence to a stable design.
+7445edd|In Exercise #4 the penalty function is:
+8e22986|σ·(P_D² + P_S²), where P_D and P_S are the constraint violation ratios
+ac3ee68|P_D=D/D0−1 if D>D0, P_S=S/R−1 if S>R.
+1b49cab|Which statement about PSO is correct?
+5ac2516|It needs no derivatives
+6e7bb97|It needs the Hessian
+128d134|It guarantees the global optimum
+513fa5c|It uses no randomness
+fd24f8f|It relies on function values only and uses random r1, r2.
+4ed20b6|Multi-objective optimization and the recommended workflow
+3174959|Lecture A5 – Multi-objective optimization + Recommended workflow
+73cc6cf|Uncle Mansour said: <q>I want a turbine that is cheap and powerful at the same time!</q> Layla: <q>The two objectives conflict. The cheapest is weak and the strongest is expensive. This is <b>Multi-Objective Optimization (MOO)</b>: there is no single “best” solution, there is a set of trade-offs.</q>
+b660eb7|<q>We say solution A <b>dominates</b> solution B if A is no worse in any objective and better in at least one. Solutions that nothing dominates are <b>Pareto optimal</b>, and their set is the <b>Pareto front</b>. Once we know the front we choose one solution by <b>MCDM – Multi-Criteria Decision Making</b> according to our priorities (weights or rules).</q>
+f3d0dd5|<q>The <b>recommended workflow</b> for a real optimization problem: <b>1) DoE</b> to explore the space cheaply. <b>2) RSM</b> to build a cheap surrogate. <b>3) Stochastic optimization</b> (PSO/GA) on the surrogate for a global search. <b>4) Deterministic optimization</b> (gradient/Newton…) starting from the best point for local refinement. This combines exploration, speed and accuracy.</q>
+5d5cf0b|Karim: <q>And where is the uncertainty?</q> Layla: <q>It comes in the next chapter: robust design.</q>
+374e7f9|When objectives conflict ⇒ Pareto front. The optimum is not single; we choose by a decision (MCDM). The workflow: DoE → RSM → Stochastic → Deterministic.
+56c4f34|Optimising more than one objective at once.
+5d4d3f7|A dominates B if A ≤ B in all objectives and better in at least one.
+1d39279|A solution where no objective can be improved without worsening another.
+3244382|The set of all Pareto optimal solutions.
+4a8e12e|Multi-Criteria Decision Making: choosing one solution from the front by priorities.
+3e81057|Combining the objectives into one with weights.
+86c65e0|A compromise between two conflicting objectives.
+88bd902|A wide (stochastic) search to avoid local minima.
+2a28c61|Refinement near the solution (deterministic).
+fa748f7|Solution A <b>dominates</b> B when:
+24e5b36|A is no worse in any objective and better in at least one
+c161dff|A is better in one objective only and worse in the rest
+7513a24|A is only cheaper
+215f0a7|This is the definition of dominance.
+9430f99|The <b>Pareto front</b> is:
+2ffb677|the set of non-dominated solutions
+5173f95|all possible solutions
+c208100|the cheapest solution only
+40baa7a|solutions that violate the constraints
+a99a025|Every point on it is a different trade-off.
+c64011f|The workflow recommended in the course, in order:
+b94d293|Exploration, cheap surface, global search, local refinement.
+9706a00|Once we have the Pareto front, the next step is:
+30a6e73|MCDM: choosing a solution according to priorities
+d9ebb11|removing the objectives
+3354f25|going back to the DoE
+e140b07|repeating PSO
+6682d31|We pick one point that suits the decision.
+80213e5|Why do we use stochastic optimization before deterministic?
+598c749|For global exploration and to avoid local minima
+4ec56a1|Because it is always more accurate
+b0db9e7|Because it needs derivatives
+e6f2955|Because it is always faster
+8ee2415|Then local refinement with the deterministic method.
+56a8cec|Robust design, MORDO and reliability
+cf49947|Lecture A5 – Robust Design + Reliability analysis
+6dda223|After Karim designed an “ideal” turbine at the nominal values, Layla said: <q>This design is best if the world stands still. But if the wind changes a little, performance may collapse! The better design is the <b>robust</b> one: its performance is not much affected by uncertainty.</q>
+77852e1|<q><b>Robust design analysis</b>: we merge optimization with UQ. Instead of only minimising f at the nominal values, we care about the mean and the variance together. This is called <b>MORDO – Multi-Objective Robust Design Optimization</b>: two goals: minimise the <b>mean</b> of the objective μ_f and its <b>deviation σ_f</b>. We get a Pareto front between “average performance” and “stability”.</q>
+9a241e0|<q>There is another question: <b>what is the probability that the design fails?</b> That is <b>reliability analysis</b>. We define a <b>limit state function g(Z)</b> such that g>0 is safe, g<0 is failure and g=0 is the limit. For example <span class="f">g = R − S</span> (resistance − stress). <b>Failure probability Pf = P(g<0)</b>. If g is Normal with mean μg and deviation σg, the <b>reliability index is β = μg/σg</b> and Pf = Φ(−β), where Φ is the standard normal CDF. The larger β, the smaller Pf (β=3 ⇒ Pf≈0.13%).</q>
+3b4b529|<q>Ways to compute it: Monte Carlo (count the fraction of samples with g<0), or a Taylor approximation around the mean.</q>
+5d647f8|Robust = good performance with little scatter (MORDO: min μ and min σ). Reliability: g=R−S, Pf=P(g<0), β=μg/σg, Pf=Φ(−β) if g is Normal.
+678d6b7|A design whose performance is not very sensitive to uncertainty.
+8278cb5|An analysis combining optimization + UQ.
+b0eb830|Multi-Objective Robust Design Optimization: minimising the mean and standard deviation as two objectives.
+416eab9|μ_f and σ_f under uncertainty.
+dbf16c4|Estimating the probability that the design works within the limits.
+b458c05|A function separating safety (g>0) from failure (g<0).
+cca8f98|β = μg/σg (for a Normal); the larger it is, the safer.
+f9c9366|The difference R−S between resistance and load.
+56de98a|Optimization with a constraint on Pf.
+d60f8cf|The two objectives of <b>MORDO</b> are:
+dc574d1|minimising the mean and minimising the standard deviation of the objective
+911c1f5|maximising the mean and variance
+3f2e690|minimising time and cost
+5d0fc14|minimising the number of variables
+01d26ed|Good average performance and high stability.
+50d8ef9|The <b>limit state function</b> g(Z):
+abc4340|g>0 safe, g<0 failure
+c4e58b5|g>0 failure
+28b4816|g=1 always
+bc853da|g is the variance
+afd3fd5|g=R−S, for example: resistance minus load.
+b414f66|The reliability index for a Normal g:
+57814e9|And Pf=Φ(−β).
+fba2375|If β increases (e.g. from 2 to 4), the failure probability:
+57a195e|decreases
+ab81752|increases
+760e1b7|stays 1
+99600cd|Pf = Φ(−β) falls quickly as β grows.
+137fabb|Why can the optimal design at the nominal values be poor in practice?
+721ea3a|Because performance may collapse with a small change caused by uncertainty
+e8630de|Because it is always more expensive
+81e65d7|Because it does not satisfy the constraints
+84cd55a|Because it does not exist
+a3716a5|A robust solution balances mean and scatter.
+2b26fce|Real UQ applications: micro gas turbine, recuperator and fuel cell
+503c2cd|Lecture A6 – UQ Applications
+722c479|At the end of the theory part, Layla brought Karim real research by the Thermochemical Power Group at the University of Genoa, to see how all this is applied.
+782a0c8|<b>1) Micro gas turbine (Turbec T100):</b> a steady-state Matlab-Simulink model calibrated on experimental data. Assumptions: investment 130 k€ + 1% maintenance, revenue from electricity and heat, fuel cost, 8000 hours/year. Deterministic results: PBP = 1.17 years, Pel = 97 kW, η = 0.34. They used <b>MSPE</b> to find the smallest number of samples, then MC with 1000 samples, giving PBP = 1.18 ± 0.04 years and Pel = 96.05 ± 15.36 kW. They compared MC with RSA: the means were very close and the distributions almost identical ⇒ a similar standard deviation.
+9acd2ae|<b>2) Compact plate-fin recuperator:</b> a study of how design uncertainty affects cost and volume. Inputs (Normal): effectiveness μ=0.835 σ=0.05, cold-side pressure drop μ=0.61 σ=0.05 (%), hot-side μ=1.77 σ=0.1 (%). MC with a million samples: mean cost 1982 €, volume 5.993 dm³, distributions close to Weibull. But MC does not say which input matters most ⇒ <b>sensitivity analysis</b>: cost and volume depend strongly on effectiveness, the hot-side pressure drop has a very small effect and the cold side none. They then applied RSA to commercial recuperators to choose the cheapest (L8.70), the most compact (P25.79T) and the best compromise (S16.12D).
+47dfb9f|<b>3) Pressurised Fuel Cell Hybrid System:</b> they built an RSM with a <b>CCF</b> design (2^k + 2k + n0 points) for seven uncertain factors: hot/cold pressure drop, ejector nozzle diameter, ohmic loss coefficient kohm, CO2 ratio, and compressor and turbine efficiency. The range = ±3σ because a Normal contains 99.73% of its values there. Five outputs: Pnet, ηnet, STCR, ṁWG and Nshaft. ANOVA chose the quadratic model, with adjusted R² 0.9997 and similar (down to 0.9974). Then MC with 10⁶ samples on the surface (10⁻⁵ seconds per run against ~7×10³ seconds for the original model). Most distributions are Gaussian; the STCR looks Weibull.
+becf6a9|The applications combine: MSPE to set N, MC/RSA to propagate uncertainty, sensitivity to find what matters, and DoE+RSM+ANOVA+MC when the model is expensive.
+da9da73|A small gas turbine (such as the Turbec T100, ≈100 kW) producing electricity and heat.
+0be0045|The number of years to recover the investment.
+440c825|A compact heat exchanger that recovers exhaust heat in the micro turbine.
+d4b731b|The efficiency of the heat exchanger (0–1).
+32f953b|Pressure loss in the exchanger (%).
+692fee7|A fuel cell system combined with a gas turbine.
+9ef9e8a|A range containing 99.73% of a Normal.
+b79accf|Adjusted R²; 0.9997 for Pnet in the application.
+ec005a2|The speed of the turbocharger shaft.
+9a068a8|Why did they not run MC directly on the original Simulink model of the fuel cell hybrid?
+c8224d1|Because one run takes ≈7000 seconds and a million runs are impossible
+66963fd|Because it is inaccurate
+292aaa4|Because it takes no inputs
+cc958ca|Because MC does not work with Normal
+4bba98a|They built an RSM and ran MC on it (≈1e-5 s per run).
+be910bc|In the recuperator, which input had the <b>largest</b> effect on cost and volume?
+5227a90|All are equal
+da2edfd|The cold-side pressure drop has no effect and the hot side a small one.
+515d1b6|Why did they choose a ±3σ range in the RSM?
+5319fc4|Because a Normal has about 99.73% of its values in it
+43482a7|Because it is the smallest range
+adee144|Because it is the MATLAB default
+467ff5c|To reduce the number of points
+54cbb5e|It covers almost all likely values.
+32db2ad|The type of CCD used in the fuel cell hybrid:
+f9443ac|2^k+2k+n0 points with α=1.
+40614b0|In the micro gas turbine, comparing MC with RSA showed:
+fe72829|close means and similar distributions ⇒ a similar standard deviation
+e3dbe4d|RSA is completely wrong
+303d3f0|MC could not compute the mean
+c484ef6|the distributions are completely different
+e390271|RSA estimated the mean and deviation well.
+1051fac|Which analysis identifies the most influential input?
+476c32a|MC only
+6d406a9|Optimization only
+bd594dc|MC alone gives the distribution but does not say which input is responsible.
+5326c03|A
+8b5123a|B
+e2f45e1|C
+5cff109|D
+41961e0|E
+c44329a|✅ <b>Correct!</b>
+78ba5bc|❌ <b>Wrong.</b> The correct answer: <b>
+7f4f0a6|Excellent! You understand this chapter 100% 🎉
+ea29b0b|Very good, just review the wrong ones 👍
+dfc550d|Go back and read the story and the terms again 📖
+d16d873|<span>Your score:
+a9000fa|🔁 Redo the questions
+9f37388|Answered
+b08d03e|— correct:
+6eeadc4|📖 The story
+ca71ec8|<b>🎯 Lesson summary:</b>
+1eb7792|💡 Examples for this chapter
+ed52961|📚 Chapter terms (learn them in English – the oral is in English)
+eca6cea|✍️ Test yourself
+42998bb|<span>🏁 Full exam</span><span class='b'></span>
+1effa31|<span>🔎 Glossary</span><span class='b'></span>
+84fd589|Full exam (random questions from all chapters)
+e7cc346|Each press of the button gives you 20 different questions
+d75dd04|Start a new exam
+4762cce|Glossary of all terms (
+edfe275|terms)
+b2e7f87|Type any word
+a185c12|Search…
+ac0f037|Chapter
+2e8f3cf|<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:999;background:#ffd23f;color:#1d1a2f;border:3px solid #1d1a2f;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #1d1a2f">🏠 E3 Lab</a>
+d7108d7|English practice for the oral – E3 Lab
+5ac0508|<span class="mark">English</span> practice for the oral
+6113162|Every topic of the course: terms → a model answer → you speak → you compare. The exam is in English, with no paper in front of you.
+767bb0c|🧭 How to practise (5 minutes per topic)
+b673ba2|<b>Recall the idea</b> of the topic. If you do not understand it, go back to the lesson itself.
+8c1425a|<b>Learn the terms</b> (the table). These are the words you will be judged on.
+05a3ee8|<b>Say your answer out loud</b> without looking (the model answer is blurred), and record it on your phone if you can.
+13a1d03|<b>Write it</b> in the box and press “Check”: it tells you which key words you used.
+8be98ca|<b>Reveal the model answer</b>, listen to it (🔊 button) and compare pronunciation and order.
+bd74ae2|<b>Pick an example</b> from “🌍 Examples” (industrial or back-end) and add it at the end of your answer.
+26a3498|<b>Fill the gaps</b>, then answer the short oral questions and compare.
+c0ebb49|Prof. Sorce’s rule: <b>understand what you say, do not memorise it.</b> The model answers here show an order and a vocabulary; say them in your own words. There are no notes in the exam.
+d00b9d9|🚀 Your progress
+11fdef2|All
+deedf7c|Part A
+780a68f|Part B (oral)
+9e21a15|Not done yet
+92236ab|🗣️ Ready phrases that save you in the oral
+27c3e84|What you want to do
+7ffbf7e|Say
+cd78f52|Start the presentation
+a1f8f71|Take time to think
+d865221|You did not hear the question
+9e223b6|Explain why (the most important!)
+0aa0bb0|Compare
+381aca2|State the limits of the method
+94600ba|You are not sure
+90bd853|Link to monitoring
+8998487|Use an example
+8c2cadd|Conclude
+b3f19a5|Avoid too many “I think maybe perhaps”. A short clear sentence followed by “because” is better than a long unclear paragraph.
+7bf6c2e|🔊 Pronunciation of hard words
+052218b|Press 🔊 and listen. This is the browser’s American English voice, and the respelling is approximate.
+d70084b|The practice follows the lecture topics, and the model answers are written by me for revision, not the lecturer’s text.
+86cb5d6|This browser does not support speech.
+8a406ce|⏹️ Stop
+44694cb|Industrial / famous
+67808b9|Back-end
+48f91a5|From your project
+f307c2f|🔊 Listen
+f055157|<span class="tag green">✅ Done</span>
+bbc7219|Arabic
+642011f|🎤 Your turn: say the answer out loud, then write it
+7564d75|Question: explain this topic in 5 sentences in English, as you would in the presentation.
+99bf25f|✔️ Check key words
+8f808d8|👁️ Show / hide the model answer
+0592a72|🌍 Examples you can add to your answer
+53eb447|The lecturer likes it when you give an example. Pick one, add it at the end of your answer with <b>“For example, ...”</b> and practise saying it out loud. There are famous industrial examples, back-end examples and examples from your project.
+c8ff6ac|🧩 Complete the sentence
+157541c|❓ Short oral questions (answer first, then reveal)
+cb16e98|↩️ Mark as not done
+23ed23b|✅ I finished this topic
+921cae4|You got <b>${got.length}</b> of <b>${t.kw.length}</b> key words${got.length === t.kw.length ?
+6407a12|🎉 Nothing left!
+5cb41b7|All topics are done. Review them the day before the exam.
+4048416|Arabic
+b1dfa23|Part A glossary – E3 Lab
+a058237|<span class="mark">Part A</span> glossary
+ca26784|Robust design under uncertainty: probability, Monte Carlo, RSA, DOE and optimization.
+a958648|<a class="btn" href="b-glossary.html">Part B glossary →</a>

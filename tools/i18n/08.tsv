@@ -1,0 +1,446 @@
+2443e95|Deterministic is fast but gets stuck; stochastic explores and costs more
+035c397|Multi-objective optimization (Pareto) and robust design, PSO exercise
+c9b4c54|Improving the mean and the variance together
+337e10d|Presentation of projects A–F and the submission and grading rules
+3aabdad|Understanding the tools, not programming from scratch
+ec243ff|<a href="practice.html">Problems</a> · <a href="project.html">Your project</a>
+525cb17|🅱️ Part B: monitoring and diagnostics (28/10 → 2/12)
+d863111|B1: introduction to monitoring, maintenance strategies, KPIs
+af41948|Comparison with the expected value, reference conditions, and the controller can hide degradation
+8ddefc6|<a href="b-lessons.html">Part B lessons</a>
+6093689|B1+B2: industrial methods, ISO 13372, FDD stages
+27e6f30|fault ≠ failure, and detection / identification / diagnosis
+047b9e0|B2+B3: properties of a diagnosis system, classifiers, false alarms, introduction to DR
+20d0be2|Speed of detection against false alarms (always a trade-off)
+10fcf77|B3: data reconciliation and gross error detection
+2b78d4c|Correcting measurements with balances, the χ² test and smearing
+f1484b8|<a href="b-lab.html">Part B lab</a> · <a href="b-lessons.html">Part B lessons</a>
+6a66faf|B4: fault simulation, statistical models, PCA theory
+2ffb7f8|Standardize → covariance → eigen → choosing the number of PCs
+bc668bf|PCA exercise on degrading turbine engine data (C-MAPSS)
+e1868c5|Correlation analysis and Hotelling T² for detection
+2c68e14|<a href="b-lab.html">Part B lab</a> · <a href="b-data.html">Exercise data</a>
+0213a12|Over/underfitting, metrics and the train/validation/test split
+26f6e8d|<a href="b-lessons.html">Part B lessons</a> · <a href="b-quiz.html">Part B quiz</a>
+e89d5ff|ML exercise (another lecturer): regression and checking overfitting
+3ffc331|Choosing the model on validation, not on training
+c6c2808|<a href="b-lab.html">Part B lab</a>
+087749a|Last lecture, Q&A and the exam format
+12f81bc|Knowledge + experience + data, and every project starts with “why?” questions
+c751cd2|<a href="b-exam.html">Exam</a>
+78bb533|The lecture on <b>real-time risk management (Industry 4.0)</b> was officially removed from the syllabus, so it is not required. The lecturer removed it because it was misunderstood in earlier exams.
+56c11c8|⭐ The key items (if you only have one hour)
+a54f091|🅰️ Part A: 8 ideas
+20d688c|<b>Uncertainty</b> ≠ error: the inputs really do vary.
+dd87d4c|<b>Distributions</b>: Uniform / Normal / Weibull and how to fit them to data.
+4af0388|<b>Monte Carlo</b> is the reference (most accurate, most expensive).
+f28f98a|<b>MSPE</b>: how many samples are enough?
+4d7df02|<b>RSA</b>: very cheap but neglects curvature.
+d3aad9b|<b>DOE + response surface</b>: a cheap surrogate surface, checked with R² and new data.
+a4d7d26|<b>Optimization</b>: deterministic vs stochastic, and constraints by penalty.
+57b244e|<b>Pareto + robust</b>: there is no single solution, and the optimum must be robust.
+c6b88c2|<a class="btn small pink" href="summary.html">Part A summary</a> <a class="btn small" href="english.html#a1">Part A English</a>
+3e1ffbd|🅱️ Part B: 8 ideas
+ae29933|<b>Monitoring</b> = measurement + comparison with the expected + decision.
+6da5034|<b>Comparable KPIs</b> (reference conditions) and watch out for the controller.
+1dda707|<b>FDD</b>: detection → identification → diagnosis, with a residual and a threshold.
+50596e0|<b>False alarms</b>: the biggest operational problem.
+12dce8a|<b>Data reconciliation</b>: reduces uncertainty with balances, and χ² detects gross errors.
+f6621ba|<b>PCA</b>: dimension reduction and anomaly detection with Mahalanobis.
+b617626|<b>Data-driven models</b>: validation, over/underfitting and the danger of extrapolation.
+98b7b58|<b>Knowledge + experience + data</b>, and AI is a tool you must criticise.
+c534e27|<a class="btn small teal" href="b-summary.html">Part B summary</a> <a class="btn small" href="english.html#b1">Part B English</a>
+ecbea9b|🎓 The exam and the project (as confirmed in the lectures)
+4b3a83d|🅰️ Part A: project + oral
+ffb9639|<b>Your project:</b> Assignment E (heat exchanger), of type D/E/F: you fit the data, then DOE, then Monte Carlo as reference, then compare which lighter method (RSA or response surface) can be a reliable substitute. Details on the <a href="project.html"><b>project page</b></a>.
+9e98ef5|<b>Submission:</b> a group presentation + <b>all the code</b>, <b>at least 5 working days</b> before the oral (otherwise you move to a later date).
+7ba486f|<b>Repeatability condition:</b> fix the random seed and write it in the code or presentation.
+fb9a8de|<b>Your topics are ready:</b> <a href="a-pick.html">🎯 Choose an oral A topic</a> (7 topics with industrial and back-end examples).
+119ebde|<b>The oral:</b> individual, and they will ask about your work <b>and the course theory</b> (even optimization algorithms you did not use).
+e776d72|<b>Spirit of the grading:</b> critical analysis of the results, not just showing them, and explaining “why is the result like this?” with physics.
+ccf28d3|All group members are responsible for everything submitted. AI is allowed as a tool, but you must understand and justify.
+a53b563|🅱️ Part B: the oral (format confirmed on 2/12)
+735a771|<small>Choice</small>a topic from the lectures (≤ 5 slides)
+f2466bb|<small>Questions</small>the lecturer asks in depth about your topic
+25e7c36|<small>Either</small>an exercise of your choice (you discuss it)
+b1c38fe|or another topic from the lecturer
+905bc53|The exam is about <b>30 minutes</b>, booked on the university portal (before the break, according to the lecturer).
+eb3c1f9|<b>Your topics are ready:</b> <a href="b-pick.html">🎯 Choose your topic</a> (6 topics with slides, script, questions and an exercise).
+8a291aa|<b>No notes allowed.</b> You must understand and explain, not memorise and read.
+6c9eff5|<b>The exercise is free</b> (e.g. reconciliation, PCA or regression), provided it relates to Part B topics, preferably close to your experience. Real data (such as NASA) is better than fully artificial data.
+273a0fa|You may reduce the samples or descriptors with any technique explained (PCA, clustering...).
+fa6e597|Never present something you <b>do not understand</b> or that is <b>not in the syllabus</b>. New topics outside the list count against you.
+79ddc92|The exam format was confirmed by the lecturer in the last lecture (2/12). Check dates and booking on the portal.
+6d32e97|🧠 What the lecturer stressed beyond the slides
+61793e3|<b>Knowledge + experience + data:</b> without data you cannot verify, and without experience you cannot interpret. “A great model that means nothing” is easy to build.
+3d6040f|<b>Choosing operating conditions:</b> which cases do we work on? From them we build train and test. Example: two pumps running in parallel change the behaviour of the system.
+4858fc6|<b>Training period:</b> short = accurate but may cause false alarms by extrapolation. Long = stronger but hides the effects of maintenance (such as cleaning the condenser).
+bbc4ac4|<b>Complexity is not a value in itself:</b> you may trust a simpler model more, and sometimes old hardware forces simplicity.
+038c633|<b>AI:</b> a tool to be managed. If it does everything better than you, the reason to hire you is that you understand, criticise and invent new procedures.
+910d5d0|<b>The engineer’s challenge:</b> you are asked to do an open exercise without step-by-step instructions. This is harder than a well-defined one.
+8818473|🔁 Suggested study order (from now)
+e995cce|<b>Project:</b> <a href="project.html">project page</a> → make sure you can explain every figure. <a href="slides.html">Presentation practice</a>.
+9419d41|<b>Part A theory:</b> <a href="summary.html">summary</a> → <a href="quiz.html">quiz</a> → <a href="cards.html">oral cards</a>.
+10b8942|<b>Part B:</b> <a href="b-lessons.html">lessons</a> → <a href="b-lab.html">lab</a> → choose your 5-slide topic and exercise from the <a href="b-exam.html">exam page</a>.
+fbe3f19|<b>English:</b> <a href="english.html">practice</a> every other day: two topics a day, out loud.
+669aedd|<b>Last two days:</b> summaries + <a href="b-cards.html">Part B cards</a> + review your recorded answers.
+96f65ab|The map follows the order and content of the lectures. Dates are indicative for revision; the official ones are always on the university portal.
+e511fd0|Presentation practice – E3 Lab
+b97f838|Presentation rehearsal
+56f29ea|The first time, read with the text. The second time, <b>hide the text</b> and tell it from memory with only the key numbers.
+6f2129c|<b id="tSlide">0:00</b><span>Slide time / target <i id="tTarget"></i></span>
+0f89472|<b id="tTotal">0:00</b><span>Total (target ≈ 15:00)</span>
+4e3df07|▶️ Start timer
+83a94be|⟲ Reset
+01ae91a|🙈 Hide text
+606348c|🔊 Hear the pronunciation
+12f5d27|The keyboard arrows change slides. The “Finished” button appears on the last slide.
+4969d6e|What is a surrogate model?
+bdcc929|A cheap equation that imitates the original model, built from a small number of its evaluations.
+ddab91e|What does C_min mean?
+f9dfd34|The smaller heat capacity rate of the two streams; it sets the maximum heat that can be transferred.
+2b4c6f3|A Normal can give a negative flow. Is that not a problem?
+9b2ba0e|The probability of m_hot < 0.1 is only about 0.0009%, and we also apply the lower limit 0.1.
+46899d1|What does admissible mean?
+c296733|Inside the limits of Table 2, respecting m ≥ 0.1 kg/s and T ≥ 25°C.
+094b7e5|Why is LHS better than simple random sampling?
+99bce49|It guarantees coverage of every part of each input’s range, without clumps or gaps in the projection onto each axis.
+add735d|What does the negative x1² coefficient mean?
+18e4368|The curve is concave: the larger m_hot, the smaller the increase of Q.
+75be8eb|Why did we fix the third input?
+8b9102a|Because Q depends on 3 variables, and a 3D plot shows only two variables and the output.
+7254246|Why 20,000?
+8e55665|The number required in the assignment. The standard error of the mean is about 9/√20000 ≈ 0.064 kW.
+c6f1d30|Why are some samples outside the box?
+aafbf1d|Because m_hot is Normal and has tails, while the DOE limits are only 0.35 to 1.20.
+364c770|Why is S for m_hot less than 1?
+7f712a2|More m_hot raises C_min, but at the same time NTU and ε fall, so the net effect is below 1.
+92e8050|Why did a relatively large step come out best?
+2f1f684|The difference is very small. The larger step shifted the numerical derivative slightly in a direction that reduced the σ error; it does not mean it is always more accurate.
+5107b33|If the inputs were correlated, how would RSA change?
+ebbf70c|We add the covariance terms to the mean and variance formulas. In MC we generate correlated samples.
+89e2590|With more time, what would you improve?
+0125d85|Test the surface on independent points, add DOE points near the kink or build two surfaces, and collect more data for m_cold and T.
+6730a63|<b>Key numbers:</b> <span class="ltr">${s.keys}</span>
+59417da|💡 An example you can say
+7b5c08f|❓ They may ask: ${s.q[0]}
+5320370|🏁 Finished, save my time
+3f77a61|🎉 Your time ${fmt(totalSec)}
+22a5701|⏸️ Pause
+ac23f48|👀 Show text
+e78bf11|Quick summary – E3 Lab
+8132252|The summary on one page
+763a9c6|🖨️ Print / save PDF
+1599e3c|🎬 The project in 30 seconds
+abc944f|⚙️ The model
+a553db5|At the mean: <span class="ltr">C_r = 0.676, NTU = 2.58, ε = 0.801, Q = 71.6 kW</span>
+ebcc4e0|📥 Inputs
+3f8d9ad|DOE limits
+e31f270|🔢 The numbers by task
+0933606|Result
+1aa69f1|LHS, 20 points, all admissible, Q from 39.9 to 99.9 kW
+6b68275|R²: linear 0.9647, bilinear 0.9801, quadratic 0.9980 ✔
+e4337c7|MC with 20,000
+ceeb3a2|📐 Formulas to memorise
+aa5f85c|⚖️ Final comparison
+5b1a72e|The reference, full distribution, no approximation of the model
+49fbce6|20,000 evaluations
+5378b8d|Only 20 evaluations, and gives the full distribution
+9107430|Valid inside the limits, and does not represent the kink
+3991d6e|7 evaluations, excellent mean
+95875f2|μ and σ only, and assumes independent inputs, small scatter and a nearly linear model
+4b920e6|<b>Recommendation:</b> the model here is cheap ⇒ direct MC is best. If it were expensive ⇒ a surface or RSA, the surface being better if the tails matter.
+b2a6b19|🪤 The lecturer’s traps
+8c69634|A high R² is <b>not</b> evidence of accuracy outside the fitting points.
+c14d954|The highest sensitivity (T) is <b>not</b> the largest source of variance (m_hot).
+ae97b11|Q at the mean inputs (71.6) is <b>not</b> the mean of Q (70.2), because the model is nonlinear.
+a098eeb|The difference in σ error between δ steps is small (−5.83% to −5.43%), so the error comes from Taylor truncation, not from the step.
+03d22b4|The surface is only about 2–3 times faster here, because the model itself is cheap.
+2f2c6d6|The code did not use <code>fitdist</code> or <code>lhsdesign</code> (no Statistics Toolbox), so the LHS pairing may differ from MATLAB.
+4704512|🔥 The device and the problem
+be1bb67|📊 Task 1: the shape of the data
+d241191|🧩 Tasks 2 and 3: experiments and the surrogate equation
+f990d39|🎚️ Tasks 5 and 6: sensitivity and RSA
+b92d819|The basics
+67bd2e9|Easy
+2967560|“How does this appear in your project?”
+86266c7|Choose it if you want to start from the basics. Any oral question comes back to distributions and uncertainty, so you must master it even if you choose another topic.
+e2b58e1|Expect definition questions (PDF vs CDF, aleatory vs epistemic). Answer with an example, not a dry definition.
+aa7f91b|Real inputs vary. We describe them with distributions (Uniform, Gaussian, Weibull), fit them to data by maximum likelihood, then pass them through the model.
+f753533|Density / cumulative
+b63021e|Aleatory / epistemic
+cbe8154|Moving together
+dd60d9a|The independence assumption
+98665d3|Small exercise: distributions and correlation
+d377867|Take a data column (m_hot) and draw a histogram.
+5d2cccb|Fit Normal, Gamma and Lognormal and compare the log-likelihoods.
+e82205b|Compute the covariance between two inputs (Excel is enough).
+9508ef7|Explain why you chose the distribution and what the limits of the data are.
+0fcf2b3|Lessons
+6d1b669|Quiz
+4bc37e6|The course story
+2a5b4c0|Saying “the probability at a value = such and such” for a continuous variable.
+9911a0d|Saying “the best by log-likelihood is the true one”.
+33babc0|Forgetting the assumption of independent inputs.
+8931d96|Confusing covariance with correlation.
+24a3908|The project reference
+b0030d2|Easy / medium
+f1fef9c|“How many samples did you use and why?”
+70aff2b|A core topic of the whole project (Monte Carlo is the reference). If you can explain it, the rest of the project follows easily.
+059fd21|They will ask “why 20,000?” and “why does the result change each time?”. You must know the standard error σ/√N and the effect of the seed.
+42b9420|We draw samples from the input distributions, evaluate the model and compute output statistics. The sufficient number is set by an MSPE analysis: stability of the result against computing time.
+a1b4848|N evaluations
+f151123|Variance of the replications
+3de687d|A reference, not the truth
+9f9c0c5|Small exercise: MSPE for the cantilever or the heat exchanger
+823bd0b|Run MC for N = 10, 100, 1000, 10000 and repeat each 10 times.
+8c8309b|Compute the variance of the mean across replications for each N.
+d8e1e0a|Plot the variance against N (log) and the time.
+2cd91ee|Choose N and justify it.
+aef0fb2|Compare with a 20,000 reference.
+1fe617b|Lab (Monte Carlo)
+51b599e|Problems
+2043f56|Forgetting the seed.
+b48f3c5|Saying “more samples is always better” without mentioning the cost.
+0e453ed|Confusing the standard error of the mean with the σ of the model.
+6900c61|Saying MC is “100% right”.
+c7ff19f|Many theory questions
+e384bd8|“How did this come out in your project?”
+a578810|A clean mathematical topic (derivatives and Taylor). Good if you like equations. It is also a core part of your project, so you will really be asked about it.
+4ac24e3|You must know why the mean is second order and the variance first order, why σ is below the reference, and the effect of the perturbation step.
+319ebea|Without thousands of evaluations: we evaluate the model at the mean and a few perturbed points, compute the derivatives and get the mean and variance with Taylor. Very cheap, but it neglects curvature and interactions.
+c1194a1|Order of approximation
+2cfc3f5|Perturbation step
+f3351ab|Assumptions
+d31417f|Two moments only
+8f31131|Dimensionless
+cdebb78|Small exercise: RSA by hand on a simple function
+d5cfaeb|Take g(z) = z₁·z₂ or any function of two variables.
+087b3bf|Compute g′ and g″ numerically with δ = 1%.
+356429b|Apply μ ≈ g + ½Σg″σ² and σ² ≈ Σ(g′σ)².
+6abfa1e|Compare with a small MC and explain the difference (curvature).
+b2ca65d|Lab (RSA)
+26f7a86|Saying the step is the main cause of the error.
+29e8349|Confusing high sensitivity with the largest contribution to variance.
+9138d8e|Forgetting the condition of independent inputs.
+a196b4d|Saying RSA gives a full distribution.
+3eb3d68|The heart of the project
+6ddb714|“How did you use it in your project?”
+a2ee8a5|The most important topic in your project (LHS + response surface). Choose it if you want to talk about your actual work with numbers.
+85d6dae|Expect “why LHS and not CCD or full factorial?” and “why is R² not enough?”. Prepare an answer with numbers.
+04c3cae|DOE chooses the evaluation points to get the most information from the fewest runs. On these points we fit a response surface (polynomial) as a cheap surrogate.
+6991ee3|Free number
+3fadf37|Independent points
+a94f499|Comparing coefficients
+debc82a|Range
+dfc266f|If the model is expensive
+daed9e3|Small exercise: fit a surface to a known function
+946314e|Take Q(m_hot, m_cold, T) from the heat exchanger model.
+30195e4|Generate 20 LHS points within the ranges.
+e226383|Fit linear, bilinear and quadratic with b = X\\y (MATLAB).
+7a7a444|Compute R² and adjusted R², and compare on 100 new points.
+5e924bc|Run MC on the surface and compare with the reference.
+1c8b41b|Lab (response surface)
+5be81c7|Saying “a high R² means the surface is accurate everywhere”.
+454b15f|Using the surface outside the range.
+4b29bb0|Saying LHS is guaranteed to cover the tails.
+0d823cc|Forgetting that the model is cheap, so direct MC is better.
+f71d3c6|The last two lectures
+c737d22|“What if you wanted to improve the exchanger?”
+978fd77|Choose it if you like algorithms and logic. It matters even if you do not choose it, because the lecturer said theory questions will cover algorithms you did not use in your project.
+6742c73|Your project (type E) has no optimization, so expect theory questions. You must distinguish deterministic from stochastic and know the penalty.
+fe3491a|We search for inputs that minimise an objective. Deterministic methods are fast but need a smooth function and may stick in a local minimum. Stochastic ones (GA, PSO) explore more without derivatives. Constraints by penalty.
+e08ca26|Selection
+0a04183|Trust region
+ac7d8a0|Constraints
+581f449|Small exercise: PSO on a simple function
+1731db2|Take a two-variable function with more than one minimum (such as Rastrigin).
+f34d245|Run gradient descent from 5 different starting points.
+71ddda5|Run PSO with 20 particles, 100 iterations and 5 seeds.
+b34245b|Compare results and cost, and explain the variation.
+8800b71|Saying “PSO is always better”.
+4fb82ba|Forgetting that the result depends on the seed.
+f876e7b|Forgetting to mention the constraints and how they are handled.
+e5d8764|Mixing up cognitive and social.
+68efc43|The last theory lecture
+954339d|“How would you design a robust exchanger?”
+c5fc319|Choose it if you want a conceptual topic linking the whole course (UQ + optimisation). Good if the lecturer asks “what is the point of all this?”.
+81f9660|You must distinguish the optimum at the design point from the robust optimum, and be able to explain Pareto with an example.
+2badfea|When many objectives conflict there is no single solution, there is a Pareto front. Robust design improves the mean and variance together, not only the performance at the nominal point.
+ac9ae1e|Front
+8d9115a|Mean + variance
+19fba43|Fragility
+e9fc1ff|A loop inside a loop
+ef1ac63|Small exercise: a Pareto front between Q and area
+7a1cd69|Use the heat exchanger model and vary the area A from 1 to 3 m².
+c0ede46|For each A compute Q (mean) and σ(Q) with RSA (7 evaluations).
+344db70|Plot mean Q against cost (∝ A), and σ against A.
+3d061c9|Identify the non-dominated points and discuss the choice.
+54f9e00|Lab
+ab0ee87|Saying “the optimum” without saying for which objective.
+1f508da|Forgetting that the robust design may perform worse nominally.
+46e8448|Forgetting the computing cost.
+aa5c72d|Saying Pareto gives you the right answer.
+cd2b89d|What you will be judged on
+db6abbf|“The final recommendation”
+4867036|This is your project, so you must master it 100% even if you choose another topic. The lecturer will ask each person about it and will not accept “I do not know who did this”.
+93bbe74|Every number and figure must be justified with a “why”. Prepare the numbers, assumptions and recommendation.
+250a7d3|We compare 3 methods for computing the uncertainty of Q: Monte Carlo (reference), MC on a response surface and RSA, in accuracy and cost.
+0c0c3c3|Recommendation
+fac7db5|5% lower
+0c82ac9|Expensive model
+c2601c9|Preparation: tell the project in 5 minutes
+e076404|Slide 1: the model and the inputs (30 seconds).
+f5ea659|Slide 2: the workflow (6 tasks) in 60 seconds.
+4928984|Slide 3: the results table (3 methods) in 90 seconds.
+e318454|Slide 4: the sensitivities and why m_hot (60 seconds).
+88cd5de|Slide 5: the recommendation and limits (60 seconds), saying “why” for every number.
+f108f9c|Project page
+c159d49|Presentation practice
+b8db01c|Summary
+dd7c792|Memorising numbers without knowing why.
+ff55d30|Saying “I did not do this part”.
+9cfef7c|Forgetting the assumptions and recommendation.
+c63087f|Saying a high R² means accuracy everywhere.
+771b62e|Monitoring
+b428928|The strategy that repairs when the measured condition says so (not by time):
+0c6c2be|Preventive is time-based, and breakdown comes after the failure.
+9c9655b|The P-F interval is…
+45de6d2|the time between when a fault can be detected and the actual failure
+237da17|the time between two maintenance actions
+e3f1e94|the response time of the sensor
+ba926e9|You must measure faster than it.
+a00c67f|A storage tank inspected at intervals (API 653) is an example of…
+98e80a0|CEMS for emissions is an example of continuous monitoring.
+b74b117|Why are KPIs corrected to reference conditions?
+a46a589|To compare different operating conditions fairly
+f2d041b|To reduce noise
+d5a92b4|To remove outliers
+4344e82|The first rule: make them comparable.
+7eeaae9|The residual in a monitoring model =
+1917107|measured reading − model reading
+2592b10|model reading ÷ measured
+b9295cf|the threshold
+999cdb1|And if it exceeds the limit ⇒ something is wrong.
+47cadc3|The advantage of a physics-based model over a data-driven one?
+5660448|It generalises beyond the data range and comes with physical interpretation
+e975fc7|It is always faster to build
+b94fb79|It needs no knowledge
+96023d1|A data-driven model needs data and generalises within the range.
+88bde09|According to ISO 13372, a failure is…
+ce011a2|the event of termination of the ability to perform
+0c8d9ca|a state of degradation
+619f38d|a type of alarm
+779ce9f|You want to know “which fault exactly?”. This is the stage of…
+debe7ad|Detection: is there a fault? Diagnosis: its cause.
+31f6197|Prognostics tries to determine…
+b4db28f|the remaining useful life (RUL)
+051e483|whether there is a fault now
+1cf854c|the type of sensor
+bf2ec7f|After diagnosis.
+afdfe60|The fault type “stuck valve”:
+5312a13|The fault type “fouling changing the heat transfer coefficient”:
+bf77842|A parameter of the model changes.
+e1a0095|You have data with fault labels (known faults). The suitable method:
+172e85c|comparison with past cases (supervised)
+8237a67|unsupervised early warning
+f0e4226|tracking the degradation mechanism without data
+5ea8aa6|c in the list of four methods.
+e34f516|Isolability means…
+fe271fa|the ability to distinguish residual patterns of different faults
+ded9ffb|speed of detection
+b128aa3|low computation
+c75c48c|We check it in identification.
+28c5e62|ISO: the baseline is…
+6f908b5|descriptors representing normal behaviour in the various operating conditions
+ddbbf1d|the first reading after maintenance
+267b71f|the alarm limit
+8ecba8d|And we review it after major repairs.
+417b0e4|Why does DR reduce uncertainty?
+480ec68|Because the balance equations add information (redundancy)
+a018edd|Because it removes noise
+a198355|Because it increases the number of measurements
+d102185|In the example x1 = x2 + x3, y = (101, 52, 45) and σ=(2,1,1): r =
+2bb06e6|Same example: the measurement adjusted the most is…
+3891e0d|x1 (the largest σ)
+ebd5c6f|The adjustment ∝ Σ; the least accurate is adjusted the most.
+9a2d832|The global test γ = rᵀV⁻¹r follows…
+608b41c|χ² with degrees of freedom = rank(F)
+005ca55|a standard normal
+934da11|If γ exceeds the χ² limit at 95%…
+3979b26|there is probably a gross error (but we do not know where)
+4bddb15|there is no error
+b2c86d3|all measurements are wrong
+21fe33f|We need serial elimination or a test per measurement.
+1c9c431|Serial elimination means…
+a523b6c|removing measurements one at a time and seeing which reduces γ most
+b3a35a7|deleting all measurements
+dc30fa6|repeating the measurement
+6381bba|A method to locate the gross error.
+fe77242|An unmeasured variable that can be computed from the balances is called…
+df858be|Unobservable if it cannot be computed.
+843d16a|The projection matrix P in variable classification does…
+61426f2|it removes the unmeasured variables from the equations (P·A_u = 0)
+6933f1b|it computes χ²
+c1f1fe1|it rotates the axes
+4ab57c4|From the QR of A_u.
+94abd21|What requires SQP in the VDI 2048 exercise?
+5577860|The nonlinear constraints (energy balances)
+1d47efa|A single measurement
+86ce48d|The Lagrange solution
+4d44069|We linearise and solve a QP at each iteration.
+52d5884|The Tong & Crowe (1995) paper proposed…
+1dd3e5e|gross error tests using PCA on the residuals
+7e3cd4f|new sensors
+21d1da5|an ANN model
+f5e68c0|Sharper than univariate and chi-square tests for small errors.
+36e6f0c|The eigenvalue λᵢ in PCA =
+a3f6896|the variance of PC number i
+6900da0|the number of variables
+f3e5876|the mean of the scores
+c294789|λ = latent in MATLAB.
+1ef13de|Explained variance of the first k PCs =
+c80a382|Why are the PCs orthogonal?
+e48a268|Because they are eigenvectors of a symmetric covariance matrix
+082c548|Because we impose it
+5478496|Because we apply scaling
+1ccca6f|So the scores are uncorrelated.
+f34520f|What happens if a variable has a large unit and we do not standardise?
+b5cffc1|It dominates PC1 without being the most important
+6cc6498|Nothing
+e2a1473|PCA fails
+58c2c7e|The variables are all completely independent:
+680a166|PCA will not summarise anything (all λ are similar)
+1ef6fff|PC1 will take 100%
+7652344|PCA becomes more accurate
+98f4d3c|There is no redundancy.
+f25f55d|The main advantage of PCA in monitoring:
+d3af034|reducing dimensions while keeping the variance and ignoring noise
+d30b178|identifying the cause of the fault
+deedb61|it needs no normal data
+2c93143|And it needs a normal baseline.
+272fcc6|A high SPE indicates…
+136840b|a change in the correlation structure between measurements (e.g. a drifting sensor)
+108fe03|all measurements increased
+8432b43|too few PCs
+d2da945|PCR (Principal Component Regression) overcomes…
+283c628|lack of data
+7d2a8ff|By removing the weak PCs before regression.
+3fbb7fc|The Mahalanobis distance is better than the Euclidean one because it…
+7469323|accounts for variance and correlation
+0acd0d7|needs no data
+5fb2941|In C-MAPSS the test set ends…
+0f72cf9|before failure with an unknown RUL (the true one is in a separate file)
+58bc779|at failure
+734f14c|in the middle
+c57bb97|And in train it runs to failure.
+d666e78|The “urgent” class means an RUL…
+a327ae4|above 200
+ed1024e|Why are FD002 and FD004 harder for Hotelling?
+83854d5|They have 6 operating conditions ⇒ the normal distribution is multimodal
+617590e|They are fewer
+13d7870|They have more sensors
+9a39de7|Hotelling assumes unimodal data. Use a GMM or normalise per condition.
+22388d8|The thresholds in Hotelling came from…
+00ff493|chi2inv(1−p, 2) because we are in a space of two PCs
+5cd896b|a t table

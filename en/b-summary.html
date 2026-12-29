@@ -1,0 +1,78 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Part B summary – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/en/lesson-examples.js"></script>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">⚡</span><h1><span class="mark">Part B</span> on one page</h1><p>All the formulas and sentences you must remember. Print it from the browser (Ctrl+P).</p><button class="btn teal noprint" onclick="print()">🖨️ Print</button></div>
+
+<div class="grid">
+<div class="card pink"><h3>🧭 Monitoring</h3>
+<ul><li>fault (state) → detected before → failure (event)</li><li>Maintenance: breakdown / preventive / condition-based</li><li>P-F interval: measure faster than it</li><li>KPI: <b>correct to reference conditions</b></li><li>Control can hide degradation ⇒ watch the manipulated variable</li><li><code>r = y_meas − y_model</code></li><li>DOE controls, monitoring observes</li></ul></div>
+
+<div class="card teal"><h3>🏷️ FDD</h3>
+<ul><li>Detection → Identification → Diagnosis (→ Prognosis)</li><li>Based on redundancy</li><li>Failures: gross parameter / structural / sensor-actuator</li><li>Methods: quantitative / qualitative / process-history</li><li>Choose by: a model? labelled data? unlabelled data?</li><li><code>NDR = residual / threshold</code></li></ul></div>
+
+<div class="card yellow"><h3>⚖️ Data Reconciliation</h3>
+<div class="eq">y = x + ε
+min (y−x)ᵀΣ⁻¹(y−x)  s.t. f(x,u)=0
+x̂ = y − ΣFᵀ(FΣFᵀ)⁻¹Fy
+S̄ = Σ − ΣFᵀ(FΣFᵀ)⁻¹FΣ  ≤ Σ
+r = Fy ,  V = FΣFᵀ
+γ = rᵀV⁻¹r ~ χ²(rank F)</div>
+<ul><li>γ &gt; χ²₀.₉₅ ⇒ gross error likely</li><li>Location: serial elimination</li><li>smearing</li><li>Nonlinear ⇒ SQP / LM</li><li>σ = CI/1.96</li></ul></div>
+
+<div class="card violet"><h3>🧮 χ² values (95%)</h3>
+<div class="scroll"><table><tr><th>dof</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Limit</th><td>3.84</td><td>5.99</td><td>7.81</td><td>9.49</td><td>11.07</td></tr></table></div>
+<p>3-stream example: r=4, V=6 ⇒ γ=2.67 &lt; 3.84 ✔. x̂ = (98.33, 52.67, 45.67).</p>
+<p>VDI 2048: 11 measurements, 4 balances ⇒ 4 dof.</p>
+<p><b>Hotelling (2 dof):</b> 5% → 5.99, 1% → 9.21, 0.1% → 13.82</p></div>
+
+<div class="card green"><h3>🔬 PCA</h3>
+<div class="eq">B = X − mean(X)  (+ ÷std)
+C = BᵀB/(n−1);  C V = V D
+T = B V_k          (scores)
+explained = Σλ₁..ₖ / Σλ₁..ₚ
+MATLAB: [coeff,score,latent]=pca(X)</div>
+<ul><li>PCs are orthogonal and have no physical meaning</li><li>Scale sensitive ⇒ standardize</li><li>Useful with correlation, linear only</li><li>SPE ⇒ change in correlation (sensor drift)</li><li>PCR ⇒ multicollinearity</li></ul></div>
+
+<div class="card pink"><h3>✈️ C-MAPSS (FD001)</h3>
+<ul><li>14 useful sensors, zscore (training μ,σ)</li><li>PC1 = 64%, PC2 = 15% ⇒ 79%</li><li>labels: urgent 0–50, short 51–125, medium 126–200, long ≥ 201</li><li>Hotelling: long = normal, χ² (2 dof)</li><li>GMM (multimodal, AIC) / OCSVM (non-parametric)</li><li>This is not RUL: semi-supervised anomaly detection</li></ul></div>
+
+<div class="card yellow"><h3>🤖 ML: metrics</h3>
+<div class="eq">TPR = TP/(TP+FN)      FPR = FP/(FP+TN)
+Precision = TP/(TP+FP)
+F1 = 2PR/(P+R)
+R² = 1−SSE/SST
+R²adj = 1 − [SSE/(n−m)]/[SST/(n−1)]
+RMSE = √(SSE/(n−m))
+silhouette s = (b−a)/max(a,b)</div>
+<ul><li>ROC: AUC 1 = perfect, 0.5 = random</li><li>FN expensive ⇒ lower the threshold</li></ul></div>
+
+<div class="card teal"><h3>📉 Fitting</h3>
+<div class="scroll"><table><tr><th></th><th>Under</th><th>Over</th></tr><tr><td>bias</td><td>high</td><td>low</td></tr><tr><td>variance</td><td>low</td><td>high</td></tr><tr><td>train / test</td><td>High / high</td><td>low / high</td></tr></table></div>
+<ul><li>train: fits the weights</li><li>validation: tunes hyperparameters</li><li>test: once</li><li>k-fold CV, LOO (k=n)</li><li>Start with the simplest; no model is best for everything</li></ul></div>
+
+<div class="card violet"><h3>🎓 For the exam</h3>
+<ul><li><b>Answer “why?” for every sentence</b></li><li>5 minutes of presentation (≤5 slides) + 10 of questions, then 10+5 exercise or 15 of questions <i>(confirm the format)</i></li><li>Prepare: “how would I apply it to monitoring?”</li><li>Criticise the data: extrapolation, enough information?, leakage</li><li>Do not present what you do not understand</li></ul></div>
+</div>
+<footer>A personal study site. Check anything against the lecturer’s slides.</footer>
+<h2>💡 Examples for revision</h2>
+<div id="egs"></div>
+<script>
+const EGT=["🧭 Monitoring: idea and design","🏷️ Terminology and FDD","⚖️ Data reconciliation: theory","🧮 Practical DR","🗺️ Strategy and statistics","🔬 PCA","✈️ C-MAPSS","🤖 Data-Driven Models"];
+document.getElementById("egs").innerHTML=LESSON_EG_B.map((l,i)=>lessonEgHTML(l.slice(0,2),EGT[i])).join("");
+lessonEgBind(document);
+</script>
+</main>
+</body>
+</html>

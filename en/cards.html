@@ -1,0 +1,98 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oral questions – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/en/a-topics.js"></script>
+<script src="../assets/en/b-examples.js"></script>
+<script src="../assets/en/card-examples.js"></script>
+<style>
+  .flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+  .flash .en{font-size:21px;font-weight:700;display:block}
+  .ans{border-top:3px dashed var(--ink);margin-top:16px;padding-top:12px}
+  .egbox{margin-top:14px;border:3px solid var(--ink);border-radius:14px;padding:8px 14px;background:var(--card);text-align:start;box-shadow:4px 4px 0 var(--shadow)}
+  .egbox p{margin:6px 0}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🃏</span><h1>Oral flash cards</h1><p><b>Answer out loud in English first</b>, then flip the card and compare. Be honest with yourself 😄</p></div>
+<div class="row" style="justify-content:center">
+  <button class="btn teal" id="all">All cards</button><button class="btn pink" id="todo">Only the ones left</button><button class="btn" id="mix">🔀 Shuffle</button><button class="btn small" id="wipe">Clear ratings</button>
+</div>
+<p style="text-align:center"><b id="info"></b></p><div class="bar"><i id="prog"></i></div>
+<div class="card yellow flash" id="card" tabindex="0"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="no">😅 Not yet</button><button class="btn yellow" id="flip">🔄 Flip</button><button class="btn green" id="yes">😎 Got it</button></div>
+</main>
+<script>
+/* [English question, Arabic answer, English answer to say] */
+const C = [
+['What is the goal of your assignment?','We compare 3 methods for estimating the mean and σ of Q in accuracy and cost.','To compare Monte Carlo, a response surface and RSA for estimating the uncertainty of Q.'],
+['What is uncertainty quantification?','Knowing how the uncertainty of the inputs travels to the output.','Propagating the uncertainty of the inputs to the output.'],
+['Explain the effectiveness–NTU method.','ε = actual heat ÷ maximum, and it depends on NTU and C_r. Q = ε·C_min·ΔT_max.','Effectiveness is the actual over the maximum heat transfer; it depends on NTU and the capacity ratio.'],
+['What does NTU represent physically?','The size of the exchanger (UA) relative to the capacity of the weaker stream.','The size of the exchanger relative to the minimum capacity rate.'],
+['Why is there a kink in the model?','At C_r = 1 the stream that is C_min switches, so the derivative changes abruptly.','The minimum-capacity stream switches, so the slope changes.'],
+['What is maximum likelihood estimation?','Choosing the parameters that maximise the probability of the observed data (or the sum of log densities).','We choose the parameters that maximise the sum of the log densities of the data.'],
+['Why did you choose the Normal distribution?','The highest log-likelihood (151.4), and it suits a nearly symmetric histogram.','It has the largest log-likelihood and matches the nearly symmetric histogram.'],
+['What are the limits of that fit?','One year of data, daily values assumed independent and identically distributed, with no formal goodness-of-fit test.','One year of data, assumed independent and identically distributed; no formal goodness-of-fit test.'],
+['What is a design of experiments?','A planned choice of input points to get the most information with the fewest evaluations.','A planned choice of input points to get the most information with few evaluations.'],
+['How does Latin hypercube sampling work?','Each range is split into N equally probable bins, one point per bin, with random pairing.','Each range is split into N intervals, each used exactly once, randomly paired.'],
+['LHS versus full factorial?','Factorial: all combinations, growing exponentially. LHS: we choose the number of points and get more levels per input, but it does not guarantee the corners.','Factorial grows exponentially; LHS has any number of runs and many levels, but may miss corners.'],
+['What is an inscribed central composite design?','Factorial points inside, axial points on the limits, and a centre. It estimates curvature without leaving the limits.','A CCD scaled so the axial points lie on the bounds and the factorial points inside.'],
+['What is a response surface?','A simple function (a polynomial here) that approximates the model over a given range.','A cheap approximation of the model, valid inside the design space.'],
+['How are the coefficients found?','By least squares: minimise the sum of squared residuals. In MATLAB: X\\y.','By least squares, minimising the sum of squared residuals.'],
+['Why use coded variables?','All inputs on the same scale: coefficients are comparable and the computation is numerically stable.','Same scale: comparable coefficients and better numerical conditioning.'],
+['Define R-squared and its weakness.','1 − SSE/SST. It never decreases when terms are added, and it does not measure accuracy on new points.','Fraction of explained variance; it never decreases with more terms.'],
+['Why quadratic and not bilinear?','R² rose from 0.980 to 0.998, adjusted R² from 0.971 to 0.996, and m_hot shows clear curvature.','The improvement is significant and there is clear curvature in the hot flow.'],
+['How would you validate the surface?','On independent points not used in the fit. In Task 4: RMSE = 0.97 kW and corr = 0.9975 on 20,000 samples.','On independent points; Task 4 gives an RMSE of 0.97 kW.'],
+['How does Monte Carlo simulation work?','Samples from the input distributions, model evaluations, and statistics on the outputs.','Sample the inputs, evaluate the model, and compute statistics of the output.'],
+['How do you know 20,000 samples are enough?','The standard error of the mean ≈ 9/√20000 ≈ 0.064 kW, much smaller than the surface difference (0.69).','The standard error of the mean is about 0.06 kilowatts.'],
+['Why must both methods use the same samples?','To isolate the surface error from random noise.','To isolate the surrogate error from sampling noise.'],
+['When is a surrogate really useful?','When one evaluation is expensive and we need thousands (UQ or optimization).','When each model run is expensive and many evaluations are needed.'],
+['What is a local sensitivity coefficient?','S = (Z/Y)·∂Y/∂Z at a point: the relative change of the output per relative change of the input.','The relative change of the output per relative change of an input, at one point.'],
+['Local versus global sensitivity?','Local: a derivative at a point. Global: over the whole range with the input distributions (e.g. Sobol indices).','Local uses derivatives at one point; global covers the whole input distribution.'],
+['Why does the hot flow dominate the variance?','The product (derivative × σ) is largest for it: 7.46 against 3.81 for temperature and 1.51 for the cold stream.','Its derivative times standard deviation is the largest.'],
+['Derive the RSA mean and variance.','Taylor around the mean and take the expectation: E[g] ≈ g + ½Σg″σ². For the variance the linear term is enough: Σg′²σ².','Expand in a Taylor series about the mean and take the expectation and variance.'],
+['Why is the RSA sigma about 5% low?','The first-order formula neglects the contribution of curvature and interactions to the variance.','The first-order variance neglects curvature and interaction terms.'],
+['Does the step size matter here?','Very little: the σ error is between −5.83% and −5.43%. We chose 0.1 as closest to the reference.','Very little; the error is dominated by the truncation of the series.'],
+['What assumptions does your study make?','Independent inputs, m_cold and T normal, A fixed, U fixed = 1.2, cold inlet 25°C.','Independent inputs, fixed area, constant overall coefficient and cold inlet temperature.'],
+['Which method would you recommend?','Here direct MC, because the model is cheap. If it were expensive: the surface if I need the distribution, and RSA if I need μ and σ quickly.','Direct Monte Carlo here; a surrogate or RSA for expensive models.']
+];
+let order = C.map((_, i) => i), pos = 0, flipped = false;
+const $ = id => document.getElementById(id);
+const known = () => Store.get('cards', {});
+function draw() {
+  const k = known(), n = C.filter((_, i) => k[i]).length;
+  $('prog').style.width = n / C.length * 100 + '%';
+  if (!order.length) { $('card').innerHTML = '<h2>🎉 No cards left!</h2><p>Click “All cards” to review.</p>'; $('info').textContent = `You got ${n} of ${C.length}`; return; }
+  pos = (pos + order.length) % order.length;
+  const i = order[pos], c = C[i];
+  $('info').textContent = `Card ${pos + 1} / ${order.length} · got ${n} of ${C.length}`;
+  $('card').innerHTML = `<div>${k[i] ? '<span class="tag green">Got it</span>' : '<span class="tag pink">Not yet</span>'}</div>
+    <span class="en ltr">${c[0]}</span>` + (flipped ? `<div class="ans"><p>${c[1]}</p><div class="say">${c[2]}</div>${cardEgHTML(CARD_EG_A[i])}</div>` : '<p style="color:var(--muted)">Click the card to see the answer</p>');
+  cardEgBind();
+}
+function flip() { flipped = !flipped; draw(); }
+function rate(v) {
+  if (!order.length) return;
+  const k = known(); k[order[pos]] = v; Store.set('cards', k);
+  if (v) confetti(14);
+  pos++; flipped = false; draw();
+}
+$('card').onclick = flip; $('flip').onclick = flip;
+$('card').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+$('yes').onclick = () => rate(true); $('no').onclick = () => rate(false);
+$('all').onclick = () => { order = C.map((_, i) => i); pos = 0; flipped = false; draw(); };
+$('todo').onclick = () => { const k = known(); order = C.map((_, i) => i).filter(i => !k[i]); pos = 0; flipped = false; draw(); };
+$('mix').onclick = () => { order = shuffle(order); pos = 0; flipped = false; draw(); };
+$('wipe').onclick = () => { if (confirm('Clear the rating of all cards?')) { Store.set('cards', {}); draw(); } };
+draw();
+</script>
+</body>
+</html>

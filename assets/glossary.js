@@ -1,6 +1,15 @@
 /* Renders window.GLOSSARY: search box, lecture filter, pronunciation. Used by glossary.html and b-glossary.html. */
 (function () {
   const G = window.GLOSSARY;
+  /* The English version shows only the English definition and the formulas of each term. */
+  const EN = document.documentElement.getAttribute('data-copy') === 'en';
+  if (EN) {
+    const names = { a1: 'A1 · Probability', a2: 'A2 · Uncertainty and ANOVA', a3: 'A3 · Monte Carlo', a4: 'A4 · Approximate methods',
+      a5d: 'A5 · DOE and response surfaces', a5o: 'A5 · Optimization', a5r: 'A5–A6 · Robust design', e: '🔥 Your project (E)',
+      b1: 'B1 · Monitoring and maintenance', b2: 'B1 · FDD and industrial methods', dr: 'B2 · Data reconciliation',
+      st: 'B3 · Statistics and fault simulation', pca: 'B3 · PCA and exercise', dd: 'B4 · Data-driven models' };
+    G.groups = G.groups.map(([id]) => [id, names[id]]);
+  }
   const terms = G.rows.trim().split('\n').map(line => {
     const [g, en, ar, ex, def] = line.split('|');
     return { g, en, ar, ex, def };
@@ -17,10 +26,13 @@
   const count = document.getElementById('count');
   let group = 'all';
 
+  // the two formulas that carry Arabic words, for the English copy
+  const enFormula = f => f.replace('(z − مركز) / نصف المدى', '(z − centre) / half-range').replace('/ الكل', '/ total');
+
   function card(t) {
     return `<div class="term"><div class="head"><b class="en" lang="en">${t.en}</b>
       <button class="btn small noprint" data-say="${t.en.replace(/"/g, '&quot;')}" title="اسمع النطق" aria-label="اسمع النطق">🔊</button></div>
-      <div class="arname">${t.ar}</div><p>${t.ex}</p><div class="def" lang="en">${t.def}</div></div>`;
+      ${EN ? (t.ex.match(/<code>.*?<\/code>/g) || []).map(f => `<p>${enFormula(f)}</p>`).join('') :`<div class="arname">${t.ar}</div><p>${t.ex}</p>`}<div class="def" lang="en">${t.def}</div></div>`;
   }
 
   function render() {

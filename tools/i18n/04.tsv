@@ -1,0 +1,299 @@
+9479410|Here direct MC, because the model is cheap. If it were expensive: the surface if I need the distribution, and RSA if I need μ and σ quickly.
+4e5f034|A story of wind and uncertainty – AMMADOS
+cb50549|🌬️ A story of wind and uncertainty — the AMMADOS course (Part A)
+909446b|Course map: model, uncertainty and optimization
+f7dfe23|Lecture A0 – Course introduction
+c8e8299|In a small valley near Genoa called <b>“Wind Valley”</b>, <span class="who">Karim</span>, the new student, arrived for his first day of work at Uncle Mansour’s family wind farm. He was welcomed by <span class="who">Eng. Layla</span>, the experienced engineer, who told him: <q>Your course (AMMADOS) means advanced methods of monitoring and design. In Part A we learn only two things: how to compute uncertainty, and how to choose the best design.</q>
+992a43f|She said: <q>Imagine we have a wind turbine. We want to know how many kilowatts it will produce and how many euros it will earn. I write an equation (this is called a <b>model</b>), feed it the wind speed, the air density and the electricity price, and it gives me the revenue. Running that equation on a computer is called a <b>simulation</b>.</q>
+1af4cb4|Karim asked: <q>Why not just use the average wind speed and be done?</q> Layla laughed: <q>The wind is not constant, the electricity price changes and the air density changes with the weather. These inputs are <b>uncertain</b>. If you put one number for each input you get one number for the revenue, and that is a comfortable lie. The right thing is to get a <b>probability distribution</b> of the revenue. That is the job of <b>Uncertainty Quantification (UQ)</b>.</q>
+1cca54c|She added: <q>Once we know the uncertainty, we want to choose the best size of the turbine: blade area and generator rating. That is the job of <b>optimization</b>: there is an <b>objective function</b> we want to maximise or minimise, <b>design variables</b> we play with, and <b>constraints</b> we must respect.</q>
+319c996|<b>The map of the journey, in order:</b> probability and statistics → types of uncertainty, sensitivity analysis and ANOVA → Monte Carlo → approximate methods (Taylor and PCE) → design of experiments (DoE) and response surfaces (RSM) → optimization (unconstrained, constrained, stochastic PSO/GA, multi-objective) → robust design and reliability → real applications → and finally your project, Assignment C (wind turbine, dataset C-3).
+461439b|The whole course is one chain: a <b>model</b> computes → its inputs carry <b>uncertainty</b> → we measure the effect of the uncertainty (UQ) → we choose a design that is better and safer (optimization).
+a9efff7|Equations or code representing a real system (e.g. turbine power = ½·Cp·ρ·A·v³).
+9e98382|Running the model on a computer with given inputs to get outputs.
+a0cd26d|The inputs of the model (wind speed, ρ, price) and its outputs (power, revenue).
+ed55b01|The same inputs always give the same outputs; there is no randomness.
+b85c40f|There is randomness: the same conditions may give different results, which we describe with probabilities.
+093d84c|A lack of certainty about the value of an input or about the correctness of the model itself.
+613eb08|The science of measuring the effect of input uncertainty on the outputs (mean, standard deviation, distribution…).
+30c4919|A variable that we choose and control (blade area A, rated power P_rated).
+0633afb|The function we try to minimise or maximise (e.g. minus the yearly profit).
+dce7605|A condition that must be satisfied (e.g. mean power ≥ 70 kW).
+1d5f852|Searching for the design variable values that give the best objective while respecting the constraints.
+a6f9d1d|We treat the model as a black box: we give it inputs and receive outputs without changing its inside.
+ed963fd|A fast and simple substitute model that imitates the slow original one (like a response surface, RSM).
+0b67bbe|Computing time on the processor; important because Monte Carlo runs the model thousands of times.
+9efc746|What is the main difference between a <b>deterministic</b> model and a <b>stochastic</b> model?
+04c4314|In a deterministic model the same inputs always give the same outputs, while a stochastic one has randomness
+9da8457|A deterministic model is always more accurate than a stochastic one
+98298e8|A stochastic model uses no equations at all
+c7de178|A deterministic model accepts only one input
+21fe5fa|A deterministic model has no random element; if you repeat the run with the same inputs you get the same number.
+98700b5|Why can’t we compute the turbine revenue with the mean wind speed alone?
+fbae5f1|Because the inputs are uncertain and the model is nonlinear, so the mean output ≠ the output at the mean input
+a54397f|Because the mean is hard to compute
+6b2412c|Because the wind speed is constant
+dd2b42c|Because the model has no equations
+ef64bb8|Power is proportional to v³ (nonlinear), so the mean computed with the distribution is larger than the value at the mean speed (this is called Jensen
+1b1b9c9|s inequality, and we will see it in the project).
+f42af47|In the turbine optimization problem, the <b>blade area A</b> is:
+39f32ee|We choose A and change it to improve performance, so it is a design variable.
+6119e94|The condition “mean power must be ≥ 70 kW” is called:
+3ef54ff|A constraint
+bb73606|A constraint is a condition the solution must satisfy, while the objective function is what we improve.
+572a5b4|What is the purpose of a <b>surrogate model</b>?
+228c3e0|To imitate the original model with a much faster computation
+d223643|To increase the input uncertainty
+ed95773|To remove the constraints
+a902362|To magically turn the problem into a deterministic one
+0a433e2|When the original model is expensive (like a Simulink model that takes ~7000 seconds), we build a simple substitute (polynomial) and run it millions of times.
+b5024f8|Probability from zero: sample space, event and random variable
+66d1372|Lecture A1 – Introduction to Probability and Statistics (part 1)
+538c837|Uncle Mansour came asking: <q>Will there be strong wind tomorrow?</q> Layla said: <q>I will not say yes or no; I will tell you the <b>probability</b>. Probability is a number between 0 (impossible) and 1 (certain).</q>
+a06826a|Karim asked: <q>Where does that number come from?</q> Layla: <q>There are two schools. The <b>frequentist</b> one: if you repeat the experiment a very large number of times, the probability is the proportion in which the event happened. The <b>Bayesian</b> one: probability is my degree of belief in the event, and I update it when new data arrive.</q>
+7f69ba3|Then she built the concepts in order: <q>Start with the <b>sample space Ω</b>: the set of all possible outcomes. If I measure wind speed, Ω = all positive numbers. An <b>event</b> is a subset of Ω, for example “speed above 12 m/s”. To measure probability properly we need a <b>σ-algebra (σ-field)</b>: a family of events whose probability we allow ourselves to compute, closed under unions and complements. The triple (Ω, σ-field, P) is the <b>probability space</b>.</q>
+ed356b0|<q>A <b>random variable X</b> is a function that turns the outcome of the experiment into a number. If the number is discrete (number of windy days) we describe it with a <b>PMF</b> (Probability Mass Function), which gives the probability of each value. If it is continuous (wind speed) we describe it with a <b>PDF</b> (Probability Density Function) f(x), where probability is the area under the curve. In both cases there is a <b>CDF</b> F(x) = P(X ≤ x), which grows from 0 to 1.</q>
+1c4157e|Karim noticed: <q>So the value of the PDF itself can exceed 1?</q> <span class="who">Layla:</span> <q>Yes! The PDF is a density, not a probability. Probability is the area, and the total area = 1.</q>
+a5a9b8d|Probability ∈ [0,1]. A random variable is described by a PDF (continuous) or a PMF (discrete), and the CDF is the accumulated area. Probability = area under the PDF.
+20ef6ed|A number between 0 and 1 measuring the chance that an event happens.
+2a6d7ac|Probability = the expected proportion of occurrences if we repeat the experiment infinitely many times.
+875d0a8|Probability = a degree of belief, updated with new data.
+ec63964|The set of all possible outcomes of the experiment.
+2c897f6|A subset of the sample space (one outcome or more).
+094d076|A family of events closed under complements and countable unions; probability is defined on it.
+f9b740b|The triple (Ω, σ-field, P): the outcome space + the allowed events + the probability function.
+088c282|A function that turns the outcome of a random experiment into a real number.
+f4e511f|Discrete (countable values) or continuous (any value in an interval).
+3ef532e|Probability Mass Function: the probability of each value of a discrete variable.
+41baf57|Probability Density Function: the density of a continuous variable. P(a≤X≤b)=∫f dx and its total area is 1.
+92d5b88|Cumulative Distribution Function: F(x)=P(X≤x), a non-decreasing function from 0 to 1.
+de3e2bf|P(A)≥0, P(Ω)=1, and the probability of a union of disjoint events = the sum of their probabilities.
+9a15b74|The <b>CDF</b> F(x) is:
+6ecef9d|the derivative of the PDF
+abf58d5|The CDF is the probability that X is less than or equal to x. The PDF is the derivative of the CDF (not the reverse).
+5827dee|Which statement about the <b>PDF</b> of a continuous variable is correct?
+68a6fcf|Its value may exceed 1, but the area under it = 1
+beca971|Its value is always between 0 and 1
+7722408|It is the probability that X equals x exactly
+4a0b946|It must be symmetric around zero
+acfe7c4|The PDF is a density; it can be large over a narrow interval. The actual probability is the area.
+553f308|The number of strong-wind days in a month (0, 1, 2, …) is described by:
+f1c258a|The values are discrete and countable, so we use a Probability Mass Function.
+8b2079e|The <b>frequentist</b> interpretation of probability says that:
+09041d1|probability is the long-run relative frequency of the event
+fa75669|probability is a personal belief updated with data
+17c13cf|probability is always 0.5
+fae21be|probability is decided by the σ-field only
+8b82309|The Bayesian interpretation is the one about degree of belief.
+5644fe5|A <b>probability space</b> consists of:
+6045b76|Ω, a σ-field and the probability function P
+48d9155|the mean and standard deviation only
+3b82bc7|the PDF and CDF only
+0ebe276|independent and dependent variables
+bbe94e1|Which of these is <b>not</b> an axiom of probability?
+a1a308e|P(A) ≤ 0 for any event
+35ea91c|The probability of a union of disjoint events = the sum of their probabilities
+8c07010|Probability must be ≥ 0, not ≤ 0.
+ca2097d|Distributions: Uniform, Normal, Weibull and Gamma; mean and variance
+541af94|Lecture A1 – Introduction to Probability and Statistics (part 2)
+d5a4ec3|In the second week Layla brought 365 numbers: the daily wind speed over a full year. She said: <q>These numbers are a <b>sample</b> from a random phenomenon. The first thing we do is summarise them in a few numbers.</q>
+0514c3d|<q>First the <b>expected value (mean)</b> E[X], the “centre of mass” of the distribution. Then the <b>variance</b> Var[X] = E[(X−μ)²], the mean squared distance from the mean, and its square root, the <b>standard deviation σ</b>, in the same unit as X. The larger σ, the more variable the wind.</q>
+b7e7af4|Then she introduced the <b>famous family of distributions</b>: <q><b>Uniform</b>: all values in [a,b] are equally likely. <b>Normal (Gaussian)</b>: the symmetric bell, set by μ and σ, with the <b>68-95-99.7</b> rule: 68% of values within ±1σ, 95% within ±2σ and 99.7% within ±3σ. <b>Weibull</b>: like a bell but skewed, set by scale and shape, the most common for wind speed because it is always positive. <b>Gamma</b>: also a positive skewed distribution, with shape and scale.</q>
+10af482|Karim asked: <q>I saw a Normal distribution for the density ρ and for the electricity price too. Are negative numbers not a problem?</q> Layla: <q>Good question. A Normal can theoretically give negative values even if the probability is tiny. That is why your project has limits: ρ ≥ 0.90 and p ≥ 0.01. An important lesson: <b>the right distribution must respect the nature of the physical quantity</b>.</q>
+03f9a76|Finally she told him about <b>MLE (Maximum Likelihood Estimation)</b>: <q>If you have data and want to know which distribution and which parameters represent it best, you look for the parameters that make the probability of your data <b>as high as possible</b>. We work with the log to turn products into sums, and minimise <b>NLogL = −log-likelihood</b>. Lower NLogL = better fit.</q>
+3c53b00|The mean describes the centre and σ the spread. Normal for symmetric values, Weibull and Gamma for positive skewed ones. MLE chooses the parameters that maximise the probability of the data, and we compare distributions by NLogL (lower is better).
+d7257d4|A set of observations (e.g. 365 wind speeds) drawn from a random phenomenon.
+4816b70|All the possible values the sample is drawn from.
+b799cfa|The probability-weighted mean: ∫x f(x)dx. It represents the centre of the distribution.
+d5d120b|The sample mean (sum of values ÷ their number), an estimate of μ.
+aaeb22b|E[(X−μ)²]: the mean squared deviation from the mean.
+246f87d|The square root of the variance, in the same unit as the variable.
+082d1b6|All values in [a,b] are equally likely. Mean (a+b)/2 and variance (b−a)²/12.
+08fd930|The symmetric bell distribution, extending from −∞ to +∞.
+00be740|For a Normal: 68% of values within ±1σ, 95% within ±2σ and 99.7% within ±3σ.
+8f222c0|A positive skewed distribution with scale (a) and shape (b) parameters; common for wind speed. With b=2 it is Rayleigh.
+705d223|A positive skewed distribution with shape and scale parameters; suited to positive values such as revenue.
+391880b|If log(X) is Normal, then X is Lognormal; positive and right-skewed.
+b6ff899|Choosing the distribution parameters that maximise the probability of the observed data.
+7e8b409|The product of the densities at the data points / its logarithm (turns the product into a sum).
+36c8c4c|Negative log-likelihood = −LL. We minimise it; lower = better fit.
+189a12c|How well the assumed distribution matches the data (by plot and by NLogL).
+1667bad|For a <b>Normal</b> distribution, about what percentage of values falls within ±2σ of the mean?
+712e5ab|The 68-95-99.7 rule: ±1σ→68%, ±2σ→95%, ±3σ→99.7%.
+37b375e|Which distribution is in theory <b>not</b> suitable for an always-positive quantity such as wind speed, if we want no negative values?
+61e1cbb|The Normal extends over all real numbers, so it gives a (small) probability to negative values.
+0685629|With <b>MLE</b>, how is the best distribution chosen?
+e073c31|The lowest negative log-likelihood (or the highest log-likelihood)
+6b6e23f|The highest NLogL
+8564ce9|The largest σ
+1523f9a|Always the smallest number of parameters
+0730a56|NLogL = −LL, so the lowest value = highest probability of the data = best fit (if the number of parameters is equal).
+2110e6d|The mean of a <b>Uniform</b> distribution on [2, 10] is:
+fd4c2ef|The <b>variance</b> measures:
+51eb09a|the mean squared deviation from the mean
+64305d9|the largest value in the sample
+0a98363|the centre of the distribution
+9e63026|the probability of an event
+9f46a9f|Var = E[(X−μ)²], and its square root is the standard deviation.
+1468ee2|If wind speed follows a <b>Weibull</b> (scale a=7.9, shape b=2.6), what do the two parameters set?
+54c1279|a sets the scale of the values, and b sets the shape of the tail and the skew
+5a92f55|a is exactly the mean and b the standard deviation
+9112f2a|a is the minimum and b the maximum
+aa24098|a and b are probabilities
+c1e27b2|scale = size, shape = form. The mean and standard deviation depend on a and b but are not the same as them.
+e1713cc|Which of these distributions is called <b>Gaussian</b>?
+69f230a|Variables together: covariance, correlation and Bayes’ rule
+38c5f53|Lecture A1 – Introduction to Probability and Statistics (part 3)
+d6a7a73|Uncle Mansour noticed that when the wind is stronger the air is colder and denser. He asked: <q>Are the two related?</q> Layla opened the notebook: <q>When we talk about more than one random variable we use a <b>random vector</b> Z = (Z1, Z2, …). Its full description is the <b>joint PDF</b>: the joint probability density.</q>
+bf34be6|<q>I measure the relation with the <b>covariance</b>: Cov(X,Y)=E[(X−μx)(Y−μy)]. Positive means they rise together, negative means one rises while the other falls. But its unit is odd, so we divide by σxσy and get the <b>Pearson correlation ρ</b> between −1 and +1.</q>
+f290904|Karim: <q>If ρ = 0, are they independent?</q> Layla: <q>No! <b>Independence</b> is stronger: P(A∩B)=P(A)P(B). Independence implies ρ=0 but the reverse is not always true. ρ=0 only means there is no <b>linear</b> relation.</q>
+40e7206|Then the exciting part: <q>Suppose you have a sensor that raises a “storm wind” alarm. You want to know: if the alarm goes off, what is the probability that there really is a storm? That is <b>conditional probability</b> P(A|B)=P(A∩B)/P(B). With it comes <b>Bayes
+f37255b|theorem</b>: <span class="f">P(A|B) = P(B|A)·P(A) / P(B)</span>. I start from a <b>prior</b> belief P(A) and update it with the data (<b>likelihood</b>) to get a new belief, the <b>posterior</b>.</q>
+47a02c4|<q>And so you understand why a UQ analysis can be <b>forward</b> (from inputs to outputs) or <b>backward</b> (from outputs to estimating the inputs); the reverse direction (calibration) often uses Bayesian thinking.</q>
+4ab6436|Covariance and Pearson ρ measure the linear relation. Independence ⇒ ρ=0 but the reverse is wrong. Bayes: posterior ∝ likelihood × prior.
+2db7edb|A set of random variables treated as a vector Z=(Z1,…,Zn).
+0942ace|The joint distribution of the variables together.
+de19685|The distribution of one variable after “integrating out” (ignoring) the others.
+04789d3|E[(X−μx)(Y−μy)]: how much the two variables change together. Its unit is unit of X × unit of Y.
+ea9b4de|A matrix with the variances on the diagonal and the covariances off it.
+c2338d1|ρ = Cov(X,Y)/(σxσy) ∈ [−1,1]. It measures the linear relation only.
+8bfe794|Two events are independent if P(A∩B)=P(A)·P(B). (For variables: the joint PDF = the product of the marginals.)
+a525008|ρ=0. It does not necessarily mean independent.
+a9f1d33|The probability of A given that B happened: P(A∩B)/P(B).
+12b8d8f|The initial belief before seeing the data.
+035d43d|The probability of the data if the hypothesis is true.
+81b010a|The belief updated after seeing the data.
+1478b51|Events that cannot happen together (A∩B=∅); not the same as independence!
+fdb1e64|If <b>Pearson ρ = 0</b> between X and Y, we can say:
+19485be|there is no linear relation, but they are not necessarily independent
+cc87203|they are certainly independent
+2007213|they are identical
+8362885|the covariance is infinite
+a2a3c76|We can have Y=X² with ρ≈0 (when X is symmetric around zero) although they are strongly related.
+a54b08b|The Pearson correlation coefficient is always:
+70685ca|between −1 and +1
+e98fbe0|between 0 and 1
+a9081dd|any real number
+1756608|between 0 and 100
+6843809|ρ = Cov/(σxσy), confined to [−1,1].
+133e91c|theorem</b> says:
+c73fa09|If A and B are <b>independent</b>, then P(A∩B) equals:
+dc3d326|This is the definition of independence.
+04c6942|A negative <b>covariance</b> between density ρ and wind speed v means:
+9d6ab9b|when one increases, the other decreases on average
+a6c431d|the two variables are independent
+99f7437|the correlation is +1
+cfe36fe|the variance is negative
+46f29dd|A negative sign = opposite movement on average.
+0194dc3|The <b>posterior</b> in Bayesian statistics is:
+6f64dd6|the belief updated after seeing the data
+3270167|the belief before the data
+c1d9756|the probability of the data only
+3ce9272|the variance
+fd6ce17|Prior → (data/likelihood) → Posterior.
+53f5d1a|Verification, validation and the types of errors and uncertainty
+87beaef|Lecture A2 – Uncertainty, Sensitivity and Analysis of Variance (part 1)
+ec0a774|Karim computed the turbine revenue and got 176 euro/day. Delighted, he went to Uncle Mansour, who asked: <q>Are you sure the code is right? And that the equation itself represents the real turbine?</q> Karim was confused. Layla smiled: <q>Two different questions! <b>Verification</b> means: are we solving the equations <b>right</b>? (the code has no bugs, the numerical solution is accurate). <b>Validation</b> means: are we solving the <b>right equations</b>? (the model matches reality; we compare it with real measurements).</q>
+1f901ad|She continued: <q>Errors are of two kinds. <b>Acknowledged errors</b> are those we know about: round-off, discretisation of time or space, incomplete convergence, simplified equations. <b>Unacknowledged errors</b> are those we have not noticed: a bug in the code, wrong use of the model, a wrong unit.</q>
+4daf562|Then to the heart of the matter: <q>Uncertainty is of two kinds: <b>aleatory uncertainty</b>, real randomness in nature (the wind speed differs every day), which does not shrink however much data we collect, so it is called <b>irreducible</b>. And <b>epistemic uncertainty</b>, a lack of knowledge (we do not know a coefficient precisely), which shrinks with more information, so it is called <b>reducible</b>.</q>
+bc8bb67|Karim asked: <q>What is the point of computing uncertainty at all?</q> Layla listed the reasons: <q>We know how much to trust the result, we avoid a fragile design, we know which input deserves a better measurement, we compare honestly with experimental measurements, and we take decisions (like warranties and insurance) based on failure probabilities.</q>
+dc98cda|Verification = solving the equations right, validation = the right equations. Aleatory uncertainty cannot be reduced; epistemic uncertainty is reduced with knowledge.
+29bde43|Is the model implemented correctly? (code and numerical solution).
+11816d3|Does the model represent reality? (comparison with measurements).
+524d705|A known and expected error: round-off, discretisation, simplifications.
+a0b6b23|An unknown error: a bug or wrong use.
+8caf96d|An error caused by representing numbers with a finite number of digits in the computer.
+32e716c|An error from turning the continuous problem into a discrete one (grid/steps).
+51a692d|Natural randomness that cannot be reduced (irreducible / stochastic variability).
+59c23f7|A lack of knowledge, reduced with more information (reducible).
+09204b8|Uncertainty in the values of parameters and inputs (e.g. ρ, p and Cp).
+f9224b4|Uncertainty about whether the form of the model itself is right.
+39a41c4|Uncertainty caused by the accuracy of the measuring instruments.
+f16ebac|Uncertainty in the inputs / the uncertainty in the outputs after it has travelled through the model.
+d4927e9|The ability of a design to keep its performance despite uncertainty.
+6afd7e0|What does <b>verification</b> mean?
+93bc189|Are we solving the equations right? (code and numerical solution)
+409aeaf|Do the equations represent reality?
+3582bdb|Were the data collected correctly?
+5f5601b|Is the design cheaper?
+f8b7754|Comparing model results with real measurements from an operating turbine is:
+a01eea5|Validation checks whether the model matches reality.
+94992bc|The naturally varying daily wind speed is an example of:
+73fcf04|Natural randomness that does not shrink with more measurements (but is described more precisely).
+aea19d6|Not knowing the coefficient Cp precisely (we could measure it better) is:
+39b700c|A lack of knowledge that can be reduced with more measurements.
+a245d34|A bug in the code that computes wrong units is classed as:
+2698fed|An unintended and unknown error.
+2464e74|Which of these is an <b>acknowledged error</b>?
+32493bd|The error of rounding to a finite number of digits (round-off)
+902feab|Writing an equation wrongly by mistake
+828084f|Using psi instead of kPa by mistake
+5f03ac2|Deleting a line of code by mistake
+42088d5|Round-off is a known, expected error, not a human mistake.
+23922ee|Sensitivity analysis: which input moves the result?
+fa79fd3|Lecture A2 – Uncertainty, Sensitivity and Analysis of Variance (part 2)
+ce3c439|Layla asked Karim: <q>You have 3 uncertain inputs: wind speed v, air density ρ and price p. If you have the budget to measure only one better, which do you measure?</q> Karim: <q>I don’t know!</q> She said: <q>This is where <b>sensitivity analysis</b> comes in: we measure how much the output Y is affected when we change an input Z a little.</q>
+bbc3202|<q>The simplest tool is the <b>partial derivative</b> ∂Y/∂Z. But the inputs have different units (m/s, kg/m³, EUR/kWh), so their derivatives cannot be compared. The solution is the <b>non-dimensional sensitivity</b>: <span class="f">S = (Z/Y)·∂Y/∂Z</span>. It means: if you change Z by 1%, the output changes by S%. That way we compare the <b>relative effect</b> fairly.</q>
+f9bfb22|In our turbine: power P = ½·Cp·ρ·A·v³. So the sensitivity to v = <b>3</b> (because it is the exponent), and to ρ = <b>1</b>. A 1% increase in speed raises power by 3%. The revenue R = 24·p·P, so its sensitivity to p = 1 and to P (hence to ρ) = 1. But if the power is capped at P_rated, the sensitivity to v and ρ = <b>0</b> because the output is constant.</q>
+ad24c10|Then came the trap Layla warned about: <q><b>High sensitivity ≠ high uncertainty!</b> The output may be very sensitive to an input that is itself almost constant (small σ), so it contributes little uncertainty. And the reverse: an input with moderate sensitivity but very large uncertainty. So sensitivity alone is not enough; we must include the uncertainty (σ), and here ANOVA and UQ methods come in.</q>
+3050e32|The lecture has an example: <span class="f">M = 5·Z1² + 3·Z2³</span>. The sensitivity may look higher for Z2, but if Z2 is almost constant, it is Z1 that produces the variance.
+f9f4e55|S = (Z/Y)·∂Y/∂Z makes the comparison fair between inputs with different units. But we must distinguish high sensitivity from high uncertainty.
+81830db|Studying how the output changes when the inputs change.
+d7589e5|Sensitivity at a particular point (with derivatives), not over the whole range.
+9e76712|Sensitivity over the whole range of the inputs (e.g. ANOVA / sampling).
+a04192b|The rate of change of Y with respect to Z while the other inputs are fixed.
+80fc09b|S=(Z/Y)∂Y/∂Z: the relative change of Y for a 1% relative change of Z; dimensionless.
+0f08742|Estimating the derivative by (f(z+h)−f(z−h))/(2h).
+5f2ac90|Ranking the inputs by |S| to find the most important.
+9fcb152|A sensitive but almost constant input does not cause much uncertainty in the output.
+bc58bbd|A simple first analysis to find the inputs worth focusing on.
+bf93fa7|A constraint is active if the solution is on its limit (equality), and inactive if the solution is inside the feasible region.
+89d0872|The <b>non-dimensional sensitivity</b> is computed with:
+829e196|S = ∂Y/∂Z only
+71fc20b|We multiply the derivative by Z/Y to get rid of the units.
+7615c61|In P = ½·Cp·ρ·A·v³ (without the cap), the sensitivity to <b>v</b> is:
+6e311a0|P ∝ v³, so S = (v/P)·3·P/v = 3.
+dc8fd92|If the turbine has reached P_rated (power is capped), the sensitivity of power to wind speed v becomes:
+14c2fac|undefined
+e9cb033|The output is constant = P_rated, so the derivative is zero.
+72ce2cf|Which statement is correct?
+dff4c3c|High sensitivity does not necessarily mean high uncertainty in the output
+73829b4|The most sensitive input is always the most uncertain
+ac6e078|Sensitivity equals variance
+93c1b7c|Sensitivity does not depend on the model
+45e04a0|You must take the σ of the input into account; a sensitive but almost constant input creates little uncertainty.
+f932247|If S=−2 for an input Z, this means:
+6ea7204|increasing Z by 1% decreases Y by about 2%
+cf2c4d9|increasing Z by 1% increases Y by 2%
+4801151|Y is not affected
+4c332f4|Z decreases by 2%
+49cdead|The negative sign = opposite effect, and the value 2 = the size of the relative effect.
+ace5142|Why do we need the <b>non-dimensional</b> form of sensitivity?
+d7ae11f|So that inputs with different units can be compared fairly
+e77ab4a|To get rid of σ
+e9c1fd7|To improve numerical accuracy
+1261192|So that the outputs become zero
+d2bdfcc|Raw derivatives have different units, so comparing them makes no sense.
+f7ca53a|ANOVA: analysis of variance and the F-test
+8349ebc|Lecture A2 – Uncertainty, Sensitivity and Analysis of Variance (part 3)
+2f07c34|Layla put in front of Karim 3 groups of turbine power measurements, each collected at a different site. She said: <q>A question: are the mean powers at the three sites <b>really different</b>, or is the difference just random noise?</q>
+359f276|<q>The tool for this is <b>ANOVA – Analysis of Variance</b>. The idea is clever: we split the total variation into two parts. <b>SST</b> (Total Sum of Squares): the sum of squared differences between each value and the overall mean. It splits into <b>SSB</b> (between groups), the variation caused by the groups differing from each other, and <b>SSW</b> (within groups), the variation inside each group (noise). And the sacred equation: <span class="f">SST = SSB + SSW</span>.</q>
+0c54779|<q>We divide each by its <b>degrees of freedom (DF)</b>: DFB = k−1 (k is the number of groups) and DFW = N−k (N is the total number of measurements). This gives the <b>mean squares</b>: MSB = SSB/DFB and MSW = SSW/DFW. Then we compute the <b>statistic F = MSB / MSW</b>.</q>
+da72e31|<q>The <b>null hypothesis H0</b>: all group means are equal. If F is very large (above the critical value in the <b>F-table</b> at a <b>significance level α</b> such as 0.05) we reject H0 and say the difference is real, not chance. If F is small, we cannot reject H0.</q>
+d427b15|Karim said: <q>This is like sensitivity, but statistical!</q> Layla: <q>Exactly. In design we also use ANOVA to judge whether a linear response surface is enough or a quadratic one is needed, as happened in the fuel cell hybrid application (we will get to it).</q>
+a966fb5|SST = SSB + SSW. F = MSB/MSW. If F is above the critical value (or p<α) we reject the null hypothesis: the differences between groups are real.
+6d40cf3|Analysis of Variance: a test that splits the total variation into variation between groups and within them.
+54d5957|Total Sum of Squares: the sum of squared deviations of all values from the overall mean.
+fc35e95|Sum of Squares Between: variation due to different group means.
+c7c92c2|Sum of Squares Within: variation inside the groups (noise/error).
+df1b728|The basic equation of ANOVA.
+c34bc6a|The number of free values: DFB=k−1, DFW=N−k, DFT=N−1.
+5e70d3d|Sum of squares ÷ degrees of freedom.
+132ad11|F = MSB/MSW. Large ⇒ the differences between groups exceed the noise.
+43abf1a|The assumption that all means are equal (no effect).
+c2ef067|The probability of rejecting H0 when it is true (type I error), usually 0.05.
+2769e70|The critical value of F beyond which we reject H0.
+374c3bc|The probability of getting an F this large or larger if H0 is true; if below α we reject H0.
+78dc107|The variable changed in the experiment / the values it takes.
+1c71479|The basic equation in ANOVA is:
+1c73218|Total variation = between-group variation + within-group variation.

@@ -49,6 +49,7 @@ details .body{padding:6px 12px}
 footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
 </style>
 <style>@media (max-width:700px){table{display:block;overflow-x:auto}img{max-width:100%!important;height:auto}pre,.eq,.f{white-space:pre-wrap;overflow-wrap:anywhere}body{overflow-wrap:anywhere}}</style>
+<script src="assets/lang.js"></script>
 </head>
 <body>
 <header>
@@ -238,6 +239,8 @@ footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
   function set(m){b.classList.remove('only-en','only-ar');if(m==='en')b.classList.add('only-en');if(m==='ar')b.classList.add('only-ar');
     for(var k in bt)bt[k].classList.toggle('on',k===m);try{localStorage.setItem('lang',m)}catch(e){}}
   bt.both.onclick=function(){set('both')};bt.en.onclick=function(){set('en')};bt.ar.onclick=function(){set('ar')};
+  // English copy of the site: show the English blocks only and hide this page's own language bar
+  if(document.documentElement.getAttribute('data-copy')==='en'){b.classList.add('only-en');document.querySelector('.langs').style.display='none';return}
   var s='both';try{s=localStorage.getItem('lang')||'both'}catch(e){}set(s);
 })();
 </script>

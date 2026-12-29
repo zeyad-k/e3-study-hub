@@ -1,0 +1,103 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>E3 study lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero">
+  <span class="mascot">🔥💧</span>
+  <h1><span class="mark">E3</span> study lab</h1>
+  <p>A heat exchanger, three uncertain inputs, and three ways to find out how much heat we will get.<br>Understand, play, practise, and walk into the oral with confidence. 😎</p>
+</div>
+
+<div class="card yellow">
+  <div class="row" style="justify-content:space-between">
+    <h3>⏳ Countdown to the oral</h3>
+    <label>Your date: <input type="date" id="examDate"></label>
+  </div>
+  <p id="countdown" style="font-size:20px;font-weight:700;margin:4px 0">Enter the exam date and I will count the days for you. (Saved on your device only)</p>
+</div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between"><h3>🚀 Your progress</h3><b id="pct">0%</b></div>
+  <div class="bar"><i id="overall"></i></div>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><b id="sLessons">0/6</b><span>lessons done</span></div>
+    <div class="stat"><b id="sQuiz">0%</b><span>best full quiz score</span></div>
+    <div class="stat"><b id="sCards">0/30</b><span>cards known</span></div>
+    <div class="stat"><b id="sPractice">0/12</b><span>problem types solved</span></div>
+    <div class="stat"><b id="sSlides">—</b><span>last rehearsal time</span></div>
+  </div>
+</div>
+
+<h2>Pick your stop</h2>
+<div class="grid">
+  <a class="card tile pink" href="lessons.html"><span class="ico">📚</span><h3>1. Lessons</h3><p>6 lessons from zero with simple analogies, with check questions after each one.</p><span class="tag">Start here</span></a>
+  <a class="card tile yellow" href="glossary.html"><span class="ico">📔</span><h3>Part A glossary</h3><p>All Part A terms: meaning, an example sentence and pronunciation.</p><span class="tag orange">New</span></a>
+  <a class="card tile teal" href="lab.html"><span class="ico">🧪</span><h3>2. Interactive lab</h3><p>Move the inputs, watch Q change, and run Monte Carlo yourself.</p><span class="tag teal">Play and understand</span></a>
+  <a class="card tile violet" href="slides.html"><span class="ico">🎤</span><h3>3. Presentation practice</h3><p>The 13 slides: the meaning, what to say, pronunciation and a timer.</p><span class="tag violet">Rehearsal</span></a>
+  <a class="card tile yellow" href="quiz.html"><span class="ico">🎯</span><h3>4. Quiz</h3><p>Multiple choice questions with explanations, and you can redo the ones you got wrong.</p><span class="tag orange">Test yourself</span></a>
+  <a class="card tile green" href="cards.html"><span class="ico">🃏</span><h3>5. Oral questions</h3><p>30 cards: answer out loud, flip the card and rate yourself.</p><span class="tag green">Like the exam</span></a>
+  <a class="card tile pink" href="practice.html"><span class="ico">🧮</span><h3>6. Problems</h3><p>12 problem types with new numbers each time, with solution steps.</p><span class="tag pink">Pen and calculator</span></a>
+  <a class="card tile teal" href="summary.html"><span class="ico">⚡</span><h3>Quick summary</h3><p>All formulas and numbers on one printable page.</p><span class="tag teal">Exam eve</span></a>
+  <a class="card tile violet" href="guide.html"><span class="ico">📖</span><h3>Detailed explanation</h3><p>An explanation of every task and of the code.</p><span class="tag violet">Go deeper</span></a>
+  <a class="card tile yellow" href="course.html"><span class="ico">🗺️</span><h3>The story of the whole course</h3><p>All of Part A as a story with questions, for the theory questions in the oral.</p><span class="tag orange">Syllabus</span></a>
+  <a class="card tile pink" href="b-index.html"><span class="ico">🅱️</span><h3>Part B (oral)</h3><p>DR, PCA, data-driven and FDD: lessons, lab, data, quiz and cards.</p><span class="tag pink">New</span></a>
+  <a class="card tile yellow" href="a-pick.html"><span class="ico">🎯</span><h3>Choose an oral A topic</h3><p>7 ready topics with industrial and back-end examples, questions and an exercise.</p><span class="tag orange">New</span></a>
+  <a class="card tile teal" href="roadmap.html"><span class="ico">🧭</span><h3>Course map</h3><p>The 19 lectures in order, the key items, and the exam and project rules.</p><span class="tag teal">Start here</span></a>
+  <a class="card tile yellow" href="project.html"><span class="ico">📝</span><h3>The project and oral A</h3><p>The 6 tasks and your numbers, submission rules and likely questions.</p><span class="tag orange">New</span></a>
+  <a class="card tile violet" href="english.html"><span class="ico">🇬🇧</span><h3>English practice</h3><p>13 topics: terms, model answer, gap filling and pronunciation.</p><span class="tag violet">New</span></a>
+</div>
+
+<h2>🗓️ Suggested plan (5 weeks)</h2>
+<div class="card">
+  <div class="scroll"><table>
+    <tr><th>Week</th><th>What to do</th><th>You are ready if</th></tr>
+    <tr><td>1</td><td>The six lessons + the lab</td><td>Tell the project in two minutes without notes</td></tr>
+    <tr><td>2</td><td>Problems + quiz</td><td>Compute Q by hand, and score above 80% in the quiz</td></tr>
+    <tr><td>3</td><td>Presentation practice (with the text, then without it)</td><td>The whole presentation within 15 minutes</td></tr>
+    <tr><td>4</td><td>The course story (theory questions)</td><td>Explain each concept with an example</td></tr>
+    <tr><td>5</td><td>Oral cards + a full rehearsal with a classmate</td><td>All cards marked “known”</td></tr>
+  </table></div>
+</div>
+
+<footer>A personal study site. Check any information against the course files and the code.</footer>
+</main>
+<script>
+const dateEl = document.getElementById('examDate');
+function showCountdown() {
+  const v = dateEl.value; Store.set('examDate', v);
+  if (!v) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((new Date(v + 'T00:00:00') - today) / 86400000);
+  document.getElementById('countdown').textContent =
+    days > 1 ? `${days} days left. A small step every day 💪` : days === 1 ? 'Tomorrow! Review the summary and sleep well 😴' : days === 0 ? 'Today is your day! Good luck 🍀' : 'This date has passed. Set a new one.';
+}
+dateEl.value = Store.get('examDate', '');
+dateEl.onchange = showCountdown; showCountdown();
+
+const lessons = Object.keys(Store.get('lessons', {})).length;
+const quiz = Store.get('quizBest', 0);
+const cards = Object.values(Store.get('cards', {})).filter(Boolean).length;
+const practice = Object.keys(Store.get('practice', {})).length;
+const t = Store.get('slideTime', null);
+document.getElementById('sLessons').textContent = lessons + '/6';
+document.getElementById('sQuiz').textContent = quiz + '%';
+document.getElementById('sCards').textContent = cards + '/30';
+document.getElementById('sPractice').textContent = practice + '/12';
+if (t) document.getElementById('sSlides').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+const pct = Math.round(25 * (lessons / 6 + quiz / 100 + cards / 30 + practice / 12));
+document.getElementById('pct').textContent = pct + '%';
+setTimeout(() => document.getElementById('overall').style.width = pct + '%', 100);
+</script>
+</body>
+</html>

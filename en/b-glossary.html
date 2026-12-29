@@ -1,0 +1,47 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Part B glossary – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/b-glossary.js"></script>
+<style>
+  #q{width:100%;font:600 18px Cairo,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:6px 14px}
+  .terms-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .term{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--shadow);padding:10px 14px;min-width:0;overflow-wrap:anywhere}
+  .term .head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;direction:ltr}
+  .term .en{font-size:18px;line-height:1.45;text-align:left}
+  .term .head .btn{flex:0 0 auto}
+  .term .arname{font-weight:700;color:var(--muted)}
+  .term p{margin:6px 0}
+  .term .def{direction:ltr;text-align:left;font-size:15px;background:var(--soft-violet);border-radius:10px;padding:6px 10px}
+  h2 small{color:var(--muted);font-size:.6em}
+  @media print{.terms-grid{grid-template-columns:1fr 1fr;gap:6px}.term{box-shadow:none;break-inside:avoid;border-width:1px}}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">📔🅱️</span><h1><span class="mark">Part B</span> glossary</h1>
+<p>Monitoring and diagnostics: FDD, data reconciliation, PCA and data-driven models.</p></div>
+
+<div class="card yellow noprint">
+  <label for="q"><b>🔎 Search for a term</b></label>
+  <input id="q" type="search" autocomplete="off" placeholder="e.g. variance">
+  <div class="row" id="filters" style="margin-top:12px"></div>
+  <p class="tip">Each term: its name (press 🔊 to hear it) and a sentence to say in the oral exam. <b id="count" aria-live="polite"></b></p>
+</div>
+
+<div id="list"></div>
+
+<p class="row noprint" style="justify-content:center;margin-top:24px"><a class="btn" href="glossary.html">Part A glossary →</a></p>
+<footer>The definitions are based on the course slides and worded by me for revision. Check anything against the lecturer’s slides.</footer>
+</main>
+<script src="../assets/en/glossary.js"></script>
+</body>
+</html>

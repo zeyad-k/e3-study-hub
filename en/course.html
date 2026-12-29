@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A story of wind and uncertainty – AMMADOS</title>
+<style>
+:root{
+  --bg:#f6f4ee; --card:#ffffff; --ink:#1d2433; --muted:#5b6578; --line:#e3dfd3;
+  --accent:#0f766e; --accent2:#b45309; --ok:#15803d; --okbg:#dcfce7; --bad:#b91c1c; --badbg:#fee2e2;
+  --term:#eef6f5; --story:#fff9ec; --storyline:#f1d9a6; --code:#f1f5f9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141c; --card:#1a2030; --ink:#e8ecf4; --muted:#9aa5bb; --line:#2a3246;
+    --accent:#34d399; --accent2:#fbbf24; --ok:#4ade80; --okbg:#10321f; --bad:#f87171; --badbg:#3a1616;
+    --term:#16262b; --story:#2a2414; --storyline:#5a4a1e; --code:#222a3b;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.95;font-size:17px}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;flex:1;min-width:200px}
+.bar{flex:2;min-width:160px;height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.score{font-size:14px;color:var(--muted);white-space:nowrap}
+.layout{display:flex;gap:20px;max-width:1280px;margin:0 auto;padding:16px}
+nav.side{width:260px;flex:none;position:sticky;top:64px;align-self:flex-start;max-height:calc(100vh - 80px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+nav.side a{display:flex;justify-content:space-between;gap:6px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.6}
+nav.side a:hover{background:var(--term)}
+nav.side a .b{font-size:12px;color:var(--muted);white-space:nowrap}
+nav.side a.done .b{color:var(--ok);font-weight:700}
+main{flex:1;min-width:0}
+section.ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:26px}
+.chhead{display:flex;gap:14px;align-items:center;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:12px}
+.chhead .em{font-size:42px;line-height:1}
+.chhead h2{margin:0;font-size:24px}
+.chhead .lec{color:var(--muted);font-size:13px}
+.story{background:var(--story);border:1px solid var(--storyline);border-radius:14px;padding:6px 20px;margin:12px 0}
+.story p{margin:10px 0}
+.story .who{font-weight:700;color:var(--accent2)}
+.story q{quotes:"«" "»"}
+.lesson{border-right:5px solid var(--accent);background:var(--term);padding:8px 14px;border-radius:8px;margin:12px 0}
+h3{margin:22px 0 8px;font-size:19px;color:var(--accent)}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.term{background:var(--term);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.8}
+.term .en{display:block;direction:ltr;text-align:left;font-weight:700;color:var(--accent);font-family:Consolas,"Courier New",monospace;font-size:14.5px}
+.f,code{direction:ltr;unicode-bidi:embed;display:inline-block;font-family:Consolas,"Courier New",monospace;background:var(--code);padding:0 6px;border-radius:6px;font-size:.92em}
+.fb{display:block;direction:ltr;text-align:left;font-family:Consolas,"Courier New",monospace;background:var(--code);padding:6px 12px;border-radius:8px;margin:8px 0;overflow-x:auto;font-size:15px}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--card)}
+.q .qt{font-weight:700;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:16px;line-height:1.7;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.dim{opacity:.7}
+.exp{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--term);font-size:15.5px}
+.exp.good{border-right:5px solid var(--ok)}
+.exp.wrong{border-right:5px solid var(--bad)}
+.sum{padding:10px 14px;border-radius:12px;background:var(--term);margin-top:10px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button.btn{font:inherit;font-size:15px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:6px 16px;cursor:pointer}
+@media (prefers-color-scheme: dark){button.btn{color:#062}}
+button.btn.alt{background:var(--accent2)}
+#gloss input{width:100%;font:inherit;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+table.t{border-collapse:collapse;margin:10px 0;direction:ltr;font-size:15px}
+table.t td,table.t th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.warn{border-right:5px solid var(--accent2);background:var(--story);padding:8px 14px;border-radius:8px;margin:12px 0}
+.egs{display:grid;gap:10px}
+.eg{border:1px solid var(--line);border-right:5px solid var(--accent2);border-radius:12px;padding:8px 14px;background:var(--card)}
+.eg p{margin:6px 0}
+.egtag{display:inline-block;background:var(--term);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;color:var(--accent)}
+.egen{direction:ltr;text-align:left;background:var(--code);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15.5px;line-height:1.7}
+@media (max-width:900px){nav.side{display:none}.layout{padding:10px}section.ch{padding:14px 14px}body{font-size:16px}}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>🌬️ A story of wind and uncertainty — the AMMADOS course (Part A)</h1>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="score" id="pscore">0 / 0</div>
+</header>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<script src="../assets/en/course-examples.js"></script>
+<script>
+const CHAPTERS=[];
+CHAPTERS.push({
+id:"c0",num:0,em:"🗺️",title:"Course map: model, uncertainty and optimization",lec:"Lecture A0 – Course introduction",
+story:[
+`In a small valley near Genoa called <b>“Wind Valley”</b>, <span class="who">Karim</span>, the new student, arrived for his first day of work at Uncle Mansour’s family wind farm. He was welcomed by <span class="who">Eng. Layla</span>, the experienced engineer, who told him: <q>Your course (AMMADOS) means advanced methods of monitoring and design. In Part A we learn only two things: how to compute uncertainty, and how to choose the best design.</q>`,
+`She said: <q>Imagine we have a wind turbine. We want to know how many kilowatts it will produce and how many euros it will earn. I write an equation (this is called a <b>model</b>), feed it the wind speed, the air density and the electricity price, and it gives me the revenue. Running that equation on a computer is called a <b>simulation</b>.</q>`,
+`Karim asked: <q>Why not just use the average wind speed and be done?</q> Layla laughed: <q>The wind is not constant, the electricity price changes and the air density changes with the weather. These inputs are <b>uncertain</b>. If you put one number for each input you get one number for the revenue, and that is a comfortable lie. The right thing is to get a <b>probability distribution</b> of the revenue. That is the job of <b>Uncertainty Quantification (UQ)</b>.</q>`,
+`She added: <q>Once we know the uncertainty, we want to choose the best size of the turbine: blade area and generator rating. That is the job of <b>optimization</b>: there is an <b>objective function</b> we want to maximise or minimise, <b>design variables</b> we play with, and <b>constraints</b> we must respect.</q>`,
+`<b>The map of the journey, in order:</b> probability and statistics → types of uncertainty, sensitivity analysis and ANOVA → Monte Carlo → approximate methods (Taylor and PCE) → design of experiments (DoE) and response surfaces (RSM) → optimization (unconstrained, constrained, stochastic PSO/GA, multi-objective) → robust design and reliability → real applications → and finally your project, Assignment C (wind turbine, dataset C-3).`
+],
+lesson:"The whole course is one chain: a <b>model</b> computes → its inputs carry <b>uncertainty</b> → we measure the effect of the uncertainty (UQ) → we choose a design that is better and safer (optimization).",
+terms:[
+["Model","Equations or code representing a real system (e.g. turbine power = ½·Cp·ρ·A·v³)."],
+["Simulation","Running the model on a computer with given inputs to get outputs."],
+["Input / Output","The inputs of the model (wind speed, ρ, price) and its outputs (power, revenue)."],
+["Deterministic","The same inputs always give the same outputs; there is no randomness."],
+["Stochastic / Random","There is randomness: the same conditions may give different results, which we describe with probabilities."],
+["Uncertainty","A lack of certainty about the value of an input or about the correctness of the model itself."],
+["Uncertainty Quantification (UQ)","The science of measuring the effect of input uncertainty on the outputs (mean, standard deviation, distribution…)."],
+["Design variable","A variable that we choose and control (blade area A, rated power P_rated)."],
+["Objective function","The function we try to minimise or maximise (e.g. minus the yearly profit)."],
+["Constraint","A condition that must be satisfied (e.g. mean power ≥ 70 kW)."],
+["Optimization","Searching for the design variable values that give the best objective while respecting the constraints."],
+["Black box","We treat the model as a black box: we give it inputs and receive outputs without changing its inside."],
+["Surrogate model / Metamodel","A fast and simple substitute model that imitates the slow original one (like a response surface, RSM)."],
+["CPU time","Computing time on the processor; important because Monte Carlo runs the model thousands of times."]
+],
+mcq:[
+{q:"What is the main difference between a <b>deterministic</b> model and a <b>stochastic</b> model?",o:["In a deterministic model the same inputs always give the same outputs, while a stochastic one has randomness","A deterministic model is always more accurate than a stochastic one","A stochastic model uses no equations at all","A deterministic model accepts only one input"],a:0,e:"A deterministic model has no random element; if you repeat the run with the same inputs you get the same number."},
+{q:"Why can’t we compute the turbine revenue with the mean wind speed alone?",o:["Because the inputs are uncertain and the model is nonlinear, so the mean output ≠ the output at the mean input","Because the mean is hard to compute","Because the wind speed is constant","Because the model has no equations"],a:0,e:"Power is proportional to v³ (nonlinear), so the mean computed with the distribution is larger than the value at the mean speed (this is called Jensen's inequality, and we will see it in the project)."},
+{q:"In the turbine optimization problem, the <b>blade area A</b> is:",o:["Design variable","Constraint","Random output","Surrogate model"],a:0,e:"We choose A and change it to improve performance, so it is a design variable."},
+{q:"The condition “mean power must be ≥ 70 kW” is called:",o:["A constraint","Objective function","Design variable","Probability density"],a:0,e:"A constraint is a condition the solution must satisfy, while the objective function is what we improve."},
+{q:"What is the purpose of a <b>surrogate model</b>?",o:["To imitate the original model with a much faster computation","To increase the input uncertainty","To remove the constraints","To magically turn the problem into a deterministic one"],a:0,e:"When the original model is expensive (like a Simulink model that takes ~7000 seconds), we build a simple substitute (polynomial) and run it millions of times."}
+]
+});
+
+CHAPTERS.push({
+id:"c1",num:1,em:"🎲",title:"Probability from zero: sample space, event and random variable",lec:"Lecture A1 – Introduction to Probability and Statistics (part 1)",
+story:[
+`Uncle Mansour came asking: <q>Will there be strong wind tomorrow?</q> Layla said: <q>I will not say yes or no; I will tell you the <b>probability</b>. Probability is a number between 0 (impossible) and 1 (certain).</q>`,
+`Karim asked: <q>Where does that number come from?</q> Layla: <q>There are two schools. The <b>frequentist</b> one: if you repeat the experiment a very large number of times, the probability is the proportion in which the event happened. The <b>Bayesian</b> one: probability is my degree of belief in the event, and I update it when new data arrive.</q>`,
+`Then she built the concepts in order: <q>Start with the <b>sample space Ω</b>: the set of all possible outcomes. If I measure wind speed, Ω = all positive numbers. An <b>event</b> is a subset of Ω, for example “speed above 12 m/s”. To measure probability properly we need a <b>σ-algebra (σ-field)</b>: a family of events whose probability we allow ourselves to compute, closed under unions and complements. The triple (Ω, σ-field, P) is the <b>probability space</b>.</q>`,
+`<q>A <b>random variable X</b> is a function that turns the outcome of the experiment into a number. If the number is discrete (number of windy days) we describe it with a <b>PMF</b> (Probability Mass Function), which gives the probability of each value. If it is continuous (wind speed) we describe it with a <b>PDF</b> (Probability Density Function) f(x), where probability is the area under the curve. In both cases there is a <b>CDF</b> F(x) = P(X ≤ x), which grows from 0 to 1.</q>`,
+`Karim noticed: <q>So the value of the PDF itself can exceed 1?</q> <span class="who">Layla:</span> <q>Yes! The PDF is a density, not a probability. Probability is the area, and the total area = 1.</q>`
+],
+lesson:"Probability ∈ [0,1]. A random variable is described by a PDF (continuous) or a PMF (discrete), and the CDF is the accumulated area. Probability = area under the PDF.",
+terms:[
+["Probability","A number between 0 and 1 measuring the chance that an event happens."],
+["Frequentist interpretation","Probability = the expected proportion of occurrences if we repeat the experiment infinitely many times."],
+["Bayesian interpretation","Probability = a degree of belief, updated with new data."],
+["Sample space (Ω)","The set of all possible outcomes of the experiment."],
+["Event","A subset of the sample space (one outcome or more)."],
+["σ-algebra (σ-field)","A family of events closed under complements and countable unions; probability is defined on it."],
+["Probability space","The triple (Ω, σ-field, P): the outcome space + the allowed events + the probability function."],
+["Random variable (RV)","A function that turns the outcome of a random experiment into a real number."],
+["Discrete / Continuous RV","Discrete (countable values) or continuous (any value in an interval)."],
+["PMF","Probability Mass Function: the probability of each value of a discrete variable."],
+["PDF f(x)","Probability Density Function: the density of a continuous variable. P(a≤X≤b)=∫f dx and its total area is 1."],
+["CDF F(x)","Cumulative Distribution Function: F(x)=P(X≤x), a non-decreasing function from 0 to 1."],
+["Axioms of probability","P(A)≥0, P(Ω)=1, and the probability of a union of disjoint events = the sum of their probabilities."]
+],
+mcq:[
+{q:"The <b>CDF</b> F(x) is:",o:["P(X ≤ x)","P(X = x)","the derivative of the PDF","1 − PDF"],a:0,e:"The CDF is the probability that X is less than or equal to x. The PDF is the derivative of the CDF (not the reverse)."},
+{q:"Which statement about the <b>PDF</b> of a continuous variable is correct?",o:["Its value may exceed 1, but the area under it = 1","Its value is always between 0 and 1","It is the probability that X equals x exactly","It must be symmetric around zero"],a:0,e:"The PDF is a density; it can be large over a narrow interval. The actual probability is the area."},
+{q:"The number of strong-wind days in a month (0, 1, 2, …) is described by:",o:["PMF","PDF","Covariance","Hessian"],a:0,e:"The values are discrete and countable, so we use a Probability Mass Function."},
+{q:"The <b>frequentist</b> interpretation of probability says that:",o:["probability is the long-run relative frequency of the event","probability is a personal belief updated with data","probability is always 0.5","probability is decided by the σ-field only"],a:0,e:"The Bayesian interpretation is the one about degree of belief."},
+{q:"A <b>probability space</b> consists of:",o:["Ω, a σ-field and the probability function P","the mean and standard deviation only","the PDF and CDF only","independent and dependent variables"],a:0,e:"(Ω, F, P)."},
+{q:"Which of these is <b>not</b> an axiom of probability?",o:["P(A) ≤ 0 for any event","P(Ω) = 1","P(A) ≥ 0","The probability of a union of disjoint events = the sum of their probabilities"],a:0,e:"Probability must be ≥ 0, not ≤ 0."}
+]
+});
+
+CHAPTERS.push({
+id:"c2",num:2,em:"📊",title:"Distributions: Uniform, Normal, Weibull and Gamma; mean and variance",lec:"Lecture A1 – Introduction to Probability and Statistics (part 2)",
+story:[
+`In the second week Layla brought 365 numbers: the daily wind speed over a full year. She said: <q>These numbers are a <b>sample</b> from a random phenomenon. The first thing we do is summarise them in a few numbers.</q>`,
+`<q>First the <b>expected value (mean)</b> E[X], the “centre of mass” of the distribution. Then the <b>variance</b> Var[X] = E[(X−μ)²], the mean squared distance from the mean, and its square root, the <b>standard deviation σ</b>, in the same unit as X. The larger σ, the more variable the wind.</q>`,
+`Then she introduced the <b>famous family of distributions</b>: <q><b>Uniform</b>: all values in [a,b] are equally likely. <b>Normal (Gaussian)</b>: the symmetric bell, set by μ and σ, with the <b>68-95-99.7</b> rule: 68% of values within ±1σ, 95% within ±2σ and 99.7% within ±3σ. <b>Weibull</b>: like a bell but skewed, set by scale and shape, the most common for wind speed because it is always positive. <b>Gamma</b>: also a positive skewed distribution, with shape and scale.</q>`,
+`Karim asked: <q>I saw a Normal distribution for the density ρ and for the electricity price too. Are negative numbers not a problem?</q> Layla: <q>Good question. A Normal can theoretically give negative values even if the probability is tiny. That is why your project has limits: ρ ≥ 0.90 and p ≥ 0.01. An important lesson: <b>the right distribution must respect the nature of the physical quantity</b>.</q>`,
+`Finally she told him about <b>MLE (Maximum Likelihood Estimation)</b>: <q>If you have data and want to know which distribution and which parameters represent it best, you look for the parameters that make the probability of your data <b>as high as possible</b>. We work with the log to turn products into sums, and minimise <b>NLogL = −log-likelihood</b>. Lower NLogL = better fit.</q>`
+],
+lesson:"The mean describes the centre and σ the spread. Normal for symmetric values, Weibull and Gamma for positive skewed ones. MLE chooses the parameters that maximise the probability of the data, and we compare distributions by NLogL (lower is better).",
+terms:[
+["Sample","A set of observations (e.g. 365 wind speeds) drawn from a random phenomenon."],
+["Population","All the possible values the sample is drawn from."],
+["Expected value E[X] / Mean μ","The probability-weighted mean: ∫x f(x)dx. It represents the centre of the distribution."],
+["Sample mean","The sample mean (sum of values ÷ their number), an estimate of μ."],
+["Variance Var[X] (σ²)","E[(X−μ)²]: the mean squared deviation from the mean."],
+["Standard deviation σ","The square root of the variance, in the same unit as the variable."],
+["Uniform distribution U(a,b)","All values in [a,b] are equally likely. Mean (a+b)/2 and variance (b−a)²/12."],
+["Normal distribution N(μ,σ)","The symmetric bell distribution, extending from −∞ to +∞."],
+["68–95–99.7 rule","For a Normal: 68% of values within ±1σ, 95% within ±2σ and 99.7% within ±3σ."],
+["Weibull distribution","A positive skewed distribution with scale (a) and shape (b) parameters; common for wind speed. With b=2 it is Rayleigh."],
+["Gamma distribution","A positive skewed distribution with shape and scale parameters; suited to positive values such as revenue."],
+["Lognormal distribution","If log(X) is Normal, then X is Lognormal; positive and right-skewed."],
+["Maximum Likelihood Estimation (MLE)","Choosing the distribution parameters that maximise the probability of the observed data."],
+["Likelihood / Log-likelihood","The product of the densities at the data points / its logarithm (turns the product into a sum)."],
+["NLogL","Negative log-likelihood = −LL. We minimise it; lower = better fit."],
+["Goodness of fit","How well the assumed distribution matches the data (by plot and by NLogL)."]
+],
+mcq:[
+{q:"For a <b>Normal</b> distribution, about what percentage of values falls within ±2σ of the mean?",o:["95%","68%","99.7%","50%"],a:0,e:"The 68-95-99.7 rule: ±1σ→68%, ±2σ→95%, ±3σ→99.7%."},
+{q:"Which distribution is in theory <b>not</b> suitable for an always-positive quantity such as wind speed, if we want no negative values?",o:["Normal","Weibull","Gamma","Lognormal"],a:0,e:"The Normal extends over all real numbers, so it gives a (small) probability to negative values."},
+{q:"With <b>MLE</b>, how is the best distribution chosen?",o:["The lowest negative log-likelihood (or the highest log-likelihood)","The highest NLogL","The largest σ","Always the smallest number of parameters"],a:0,e:"NLogL = −LL, so the lowest value = highest probability of the data = best fit (if the number of parameters is equal)."},
+{q:"The mean of a <b>Uniform</b> distribution on [2, 10] is:",o:["6","5","8","12"],a:0,e:"(a+b)/2 = (2+10)/2 = 6."},
+{q:"The <b>variance</b> measures:",o:["the mean squared deviation from the mean","the largest value in the sample","the centre of the distribution","the probability of an event"],a:0,e:"Var = E[(X−μ)²], and its square root is the standard deviation."},
+{q:"If wind speed follows a <b>Weibull</b> (scale a=7.9, shape b=2.6), what do the two parameters set?",o:["a sets the scale of the values, and b sets the shape of the tail and the skew","a is exactly the mean and b the standard deviation","a is the minimum and b the maximum","a and b are probabilities"],a:0,e:"scale = size, shape = form. The mean and standard deviation depend on a and b but are not the same as them."},
+{q:"Which of these distributions is called <b>Gaussian</b>?",o:["Normal","Uniform","Weibull","Gamma"],a:0,e:"Gaussian = Normal."}
+]
+});
+
+CHAPTERS.push({
+id:"c3",num:3,em:"🔗",title:"Variables together: covariance, correlation and Bayes’ rule",lec:"Lecture A1 – Introduction to Probability and Statistics (part 3)",
+story:[
+`Uncle Mansour noticed that when the wind is stronger the air is colder and denser. He asked: <q>Are the two related?</q> Layla opened the notebook: <q>When we talk about more than one random variable we use a <b>random vector</b> Z = (Z1, Z2, …). Its full description is the <b>joint PDF</b>: the joint probability density.</q>`,
+`<q>I measure the relation with the <b>covariance</b>: Cov(X,Y)=E[(X−μx)(Y−μy)]. Positive means they rise together, negative means one rises while the other falls. But its unit is odd, so we divide by σxσy and get the <b>Pearson correlation ρ</b> between −1 and +1.</q>`,
+`Karim: <q>If ρ = 0, are they independent?</q> Layla: <q>No! <b>Independence</b> is stronger: P(A∩B)=P(A)P(B). Independence implies ρ=0 but the reverse is not always true. ρ=0 only means there is no <b>linear</b> relation.</q>`,
+`Then the exciting part: <q>Suppose you have a sensor that raises a “storm wind” alarm. You want to know: if the alarm goes off, what is the probability that there really is a storm? That is <b>conditional probability</b> P(A|B)=P(A∩B)/P(B). With it comes <b>Bayes' theorem</b>: <span class="f">P(A|B) = P(B|A)·P(A) / P(B)</span>. I start from a <b>prior</b> belief P(A) and update it with the data (<b>likelihood</b>) to get a new belief, the <b>posterior</b>.</q>`,
+`<q>And so you understand why a UQ analysis can be <b>forward</b> (from inputs to outputs) or <b>backward</b> (from outputs to estimating the inputs); the reverse direction (calibration) often uses Bayesian thinking.</q>`
+],
+lesson:"Covariance and Pearson ρ measure the linear relation. Independence ⇒ ρ=0 but the reverse is wrong. Bayes: posterior ∝ likelihood × prior.",
+terms:[
+["Random vector","A set of random variables treated as a vector Z=(Z1,…,Zn)."],
+["Joint distribution / Joint PDF","The joint distribution of the variables together."],
+["Marginal distribution","The distribution of one variable after “integrating out” (ignoring) the others."],
+["Covariance Cov(X,Y)","E[(X−μx)(Y−μy)]: how much the two variables change together. Its unit is unit of X × unit of Y."],
+["Covariance matrix","A matrix with the variances on the diagonal and the covariances off it."],
+["Pearson correlation coefficient ρ","ρ = Cov(X,Y)/(σxσy) ∈ [−1,1]. It measures the linear relation only."],
+["Independence","Two events are independent if P(A∩B)=P(A)·P(B). (For variables: the joint PDF = the product of the marginals.)"],
+["Uncorrelated","ρ=0. It does not necessarily mean independent."],
+["Conditional probability P(A|B)","The probability of A given that B happened: P(A∩B)/P(B)."],
+["Bayes' theorem","P(A|B)=P(B|A)P(A)/P(B)."],
+["Prior","The initial belief before seeing the data."],
+["Likelihood","The probability of the data if the hypothesis is true."],
+["Posterior","The belief updated after seeing the data."],
+["Mutually exclusive events","Events that cannot happen together (A∩B=∅); not the same as independence!"]
+],
+mcq:[
+{q:"If <b>Pearson ρ = 0</b> between X and Y, we can say:",o:["there is no linear relation, but they are not necessarily independent","they are certainly independent","they are identical","the covariance is infinite"],a:0,e:"We can have Y=X² with ρ≈0 (when X is symmetric around zero) although they are strongly related."},
+{q:"The Pearson correlation coefficient is always:",o:["between −1 and +1","between 0 and 1","any real number","between 0 and 100"],a:0,e:"ρ = Cov/(σxσy), confined to [−1,1]."},
+{q:"<b>Bayes' theorem</b> says:",o:["P(A|B) = P(B|A)·P(A) / P(B)","P(A|B) = P(A)+P(B)","P(A|B) = P(A)·P(B)","P(A|B) = P(B|A)/P(A)"],a:0,e:"Posterior = likelihood × prior ÷ evidence."},
+{q:"If A and B are <b>independent</b>, then P(A∩B) equals:",o:["P(A)·P(B)","P(A)+P(B)","P(A|B)/P(B)","0"],a:0,e:"This is the definition of independence."},
+{q:"A negative <b>covariance</b> between density ρ and wind speed v means:",o:["when one increases, the other decreases on average","the two variables are independent","the correlation is +1","the variance is negative"],a:0,e:"A negative sign = opposite movement on average."},
+{q:"The <b>posterior</b> in Bayesian statistics is:",o:["the belief updated after seeing the data","the belief before the data","the probability of the data only","the variance"],a:0,e:"Prior → (data/likelihood) → Posterior."}
+]
+});
+
+CHAPTERS.push({
+id:"c4",num:4,em:"🧪",title:"Verification, validation and the types of errors and uncertainty",lec:"Lecture A2 – Uncertainty, Sensitivity and Analysis of Variance (part 1)",
+story:[
+`Karim computed the turbine revenue and got 176 euro/day. Delighted, he went to Uncle Mansour, who asked: <q>Are you sure the code is right? And that the equation itself represents the real turbine?</q> Karim was confused. Layla smiled: <q>Two different questions! <b>Verification</b> means: are we solving the equations <b>right</b>? (the code has no bugs, the numerical solution is accurate). <b>Validation</b> means: are we solving the <b>right equations</b>? (the model matches reality; we compare it with real measurements).</q>`,
+`She continued: <q>Errors are of two kinds. <b>Acknowledged errors</b> are those we know about: round-off, discretisation of time or space, incomplete convergence, simplified equations. <b>Unacknowledged errors</b> are those we have not noticed: a bug in the code, wrong use of the model, a wrong unit.</q>`,
+`Then to the heart of the matter: <q>Uncertainty is of two kinds: <b>aleatory uncertainty</b>, real randomness in nature (the wind speed differs every day), which does not shrink however much data we collect, so it is called <b>irreducible</b>. And <b>epistemic uncertainty</b>, a lack of knowledge (we do not know a coefficient precisely), which shrinks with more information, so it is called <b>reducible</b>.</q>`,
+`Karim asked: <q>What is the point of computing uncertainty at all?</q> Layla listed the reasons: <q>We know how much to trust the result, we avoid a fragile design, we know which input deserves a better measurement, we compare honestly with experimental measurements, and we take decisions (like warranties and insurance) based on failure probabilities.</q>`
+],
+lesson:"Verification = solving the equations right, validation = the right equations. Aleatory uncertainty cannot be reduced; epistemic uncertainty is reduced with knowledge.",
+terms:[
+["Verification","Is the model implemented correctly? (code and numerical solution)."],
+["Validation","Does the model represent reality? (comparison with measurements)."],
+["Acknowledged error","A known and expected error: round-off, discretisation, simplifications."],
+["Unacknowledged error","An unknown error: a bug or wrong use."],
+["Round-off error","An error caused by representing numbers with a finite number of digits in the computer."],
+["Discretization error","An error from turning the continuous problem into a discrete one (grid/steps)."],
+["Aleatory uncertainty","Natural randomness that cannot be reduced (irreducible / stochastic variability)."],
+["Epistemic uncertainty","A lack of knowledge, reduced with more information (reducible)."],
+["Parametric uncertainty","Uncertainty in the values of parameters and inputs (e.g. ρ, p and Cp)."],
+["Model-form uncertainty","Uncertainty about whether the form of the model itself is right."],
+["Measurement uncertainty","Uncertainty caused by the accuracy of the measuring instruments."],
+["Input / Output uncertainty","Uncertainty in the inputs / the uncertainty in the outputs after it has travelled through the model."],
+["Robustness","The ability of a design to keep its performance despite uncertainty."]
+],
+mcq:[
+{q:"What does <b>verification</b> mean?",o:["Are we solving the equations right? (code and numerical solution)","Do the equations represent reality?","Were the data collected correctly?","Is the design cheaper?"],a:0,e:"Verification = solving the equations right; Validation = solving the right equations."},
+{q:"Comparing model results with real measurements from an operating turbine is:",o:["Validation","Verification","Sensitivity","Optimization"],a:0,e:"Validation checks whether the model matches reality."},
+{q:"The naturally varying daily wind speed is an example of:",o:["Aleatory uncertainty","Epistemic uncertainty","Unacknowledged error","Verification"],a:0,e:"Natural randomness that does not shrink with more measurements (but is described more precisely)."},
+{q:"Not knowing the coefficient Cp precisely (we could measure it better) is:",o:["Epistemic uncertainty","Aleatory uncertainty","Random walk","Round-off"],a:0,e:"A lack of knowledge that can be reduced with more measurements."},
+{q:"A bug in the code that computes wrong units is classed as:",o:["Unacknowledged error","Acknowledged error","Aleatory uncertainty","Discretization error"],a:0,e:"An unintended and unknown error."},
+{q:"Which of these is an <b>acknowledged error</b>?",o:["The error of rounding to a finite number of digits (round-off)","Writing an equation wrongly by mistake","Using psi instead of kPa by mistake","Deleting a line of code by mistake"],a:0,e:"Round-off is a known, expected error, not a human mistake."}
+]
+});
+
+CHAPTERS.push({
+id:"c5",num:5,em:"⚖️",title:"Sensitivity analysis: which input moves the result?",lec:"Lecture A2 – Uncertainty, Sensitivity and Analysis of Variance (part 2)",
+story:[
+`Layla asked Karim: <q>You have 3 uncertain inputs: wind speed v, air density ρ and price p. If you have the budget to measure only one better, which do you measure?</q> Karim: <q>I don’t know!</q> She said: <q>This is where <b>sensitivity analysis</b> comes in: we measure how much the output Y is affected when we change an input Z a little.</q>`,
+`<q>The simplest tool is the <b>partial derivative</b> ∂Y/∂Z. But the inputs have different units (m/s, kg/m³, EUR/kWh), so their derivatives cannot be compared. The solution is the <b>non-dimensional sensitivity</b>: <span class="f">S = (Z/Y)·∂Y/∂Z</span>. It means: if you change Z by 1%, the output changes by S%. That way we compare the <b>relative effect</b> fairly.</q>`,
+`In our turbine: power P = ½·Cp·ρ·A·v³. So the sensitivity to v = <b>3</b> (because it is the exponent), and to ρ = <b>1</b>. A 1% increase in speed raises power by 3%. The revenue R = 24·p·P, so its sensitivity to p = 1 and to P (hence to ρ) = 1. But if the power is capped at P_rated, the sensitivity to v and ρ = <b>0</b> because the output is constant.</q>`,
+`Then came the trap Layla warned about: <q><b>High sensitivity ≠ high uncertainty!</b> The output may be very sensitive to an input that is itself almost constant (small σ), so it contributes little uncertainty. And the reverse: an input with moderate sensitivity but very large uncertainty. So sensitivity alone is not enough; we must include the uncertainty (σ), and here ANOVA and UQ methods come in.</q>`,
+`The lecture has an example: <span class="f">M = 5·Z1² + 3·Z2³</span>. The sensitivity may look higher for Z2, but if Z2 is almost constant, it is Z1 that produces the variance.`
+],
+lesson:"S = (Z/Y)·∂Y/∂Z makes the comparison fair between inputs with different units. But we must distinguish high sensitivity from high uncertainty.",
+terms:[
+["Sensitivity analysis","Studying how the output changes when the inputs change."],
+["Local sensitivity","Sensitivity at a particular point (with derivatives), not over the whole range."],
+["Global sensitivity","Sensitivity over the whole range of the inputs (e.g. ANOVA / sampling)."],
+["Partial derivative ∂Y/∂Z","The rate of change of Y with respect to Z while the other inputs are fixed."],
+["Non-dimensional sensitivity S","S=(Z/Y)∂Y/∂Z: the relative change of Y for a 1% relative change of Z; dimensionless."],
+["Central difference","Estimating the derivative by (f(z+h)−f(z−h))/(2h)."],
+["Sensitivity ranking","Ranking the inputs by |S| to find the most important."],
+["High sensitivity ≠ high uncertainty","A sensitive but almost constant input does not cause much uncertainty in the output."],
+["Screening","A simple first analysis to find the inputs worth focusing on."],
+["Active / Inactive constraint","A constraint is active if the solution is on its limit (equality), and inactive if the solution is inside the feasible region."]
+],
+mcq:[
+{q:"The <b>non-dimensional sensitivity</b> is computed with:",o:["S = (Z/Y)·∂Y/∂Z","S = ∂Y/∂Z only","S = Y/Z","S = Z·Y"],a:0,e:"We multiply the derivative by Z/Y to get rid of the units."},
+{q:"In P = ½·Cp·ρ·A·v³ (without the cap), the sensitivity to <b>v</b> is:",o:["3","1","0.5","0"],a:0,e:"P ∝ v³, so S = (v/P)·3·P/v = 3."},
+{q:"If the turbine has reached P_rated (power is capped), the sensitivity of power to wind speed v becomes:",o:["0","3","1","undefined"],a:0,e:"The output is constant = P_rated, so the derivative is zero."},
+{q:"Which statement is correct?",o:["High sensitivity does not necessarily mean high uncertainty in the output","The most sensitive input is always the most uncertain","Sensitivity equals variance","Sensitivity does not depend on the model"],a:0,e:"You must take the σ of the input into account; a sensitive but almost constant input creates little uncertainty."},
+{q:"If S=−2 for an input Z, this means:",o:["increasing Z by 1% decreases Y by about 2%","increasing Z by 1% increases Y by 2%","Y is not affected","Z decreases by 2%"],a:0,e:"The negative sign = opposite effect, and the value 2 = the size of the relative effect."},
+{q:"Why do we need the <b>non-dimensional</b> form of sensitivity?",o:["So that inputs with different units can be compared fairly","To get rid of σ","To improve numerical accuracy","So that the outputs become zero"],a:0,e:"Raw derivatives have different units, so comparing them makes no sense."}
+]
+});
+
+CHAPTERS.push({
+id:"c6",num:6,em:"🧮",title:"ANOVA: analysis of variance and the F-test",lec:"Lecture A2 – Uncertainty, Sensitivity and Analysis of Variance (part 3)",
+story:[
+`Layla put in front of Karim 3 groups of turbine power measurements, each collected at a different site. She said: <q>A question: are the mean powers at the three sites <b>really different</b>, or is the difference just random noise?</q>`,
+`<q>The tool for this is <b>ANOVA – Analysis of Variance</b>. The idea is clever: we split the total variation into two parts. <b>SST</b> (Total Sum of Squares): the sum of squared differences between each value and the overall mean. It splits into <b>SSB</b> (between groups), the variation caused by the groups differing from each other, and <b>SSW</b> (within groups), the variation inside each group (noise). And the sacred equation: <span class="f">SST = SSB + SSW</span>.</q>`,
+`<q>We divide each by its <b>degrees of freedom (DF)</b>: DFB = k−1 (k is the number of groups) and DFW = N−k (N is the total number of measurements). This gives the <b>mean squares</b>: MSB = SSB/DFB and MSW = SSW/DFW. Then we compute the <b>statistic F = MSB / MSW</b>.</q>`,
+`<q>The <b>null hypothesis H0</b>: all group means are equal. If F is very large (above the critical value in the <b>F-table</b> at a <b>significance level α</b> such as 0.05) we reject H0 and say the difference is real, not chance. If F is small, we cannot reject H0.</q>`,
+`Karim said: <q>This is like sensitivity, but statistical!</q> Layla: <q>Exactly. In design we also use ANOVA to judge whether a linear response surface is enough or a quadratic one is needed, as happened in the fuel cell hybrid application (we will get to it).</q>`
+],
+lesson:"SST = SSB + SSW. F = MSB/MSW. If F is above the critical value (or p<α) we reject the null hypothesis: the differences between groups are real.",
+terms:[
+["ANOVA","Analysis of Variance: a test that splits the total variation into variation between groups and within them."],
+["SST","Total Sum of Squares: the sum of squared deviations of all values from the overall mean."],
+["SSB","Sum of Squares Between: variation due to different group means."],
+["SSW","Sum of Squares Within: variation inside the groups (noise/error)."],
+["SST = SSB + SSW","The basic equation of ANOVA."],
+["Degrees of freedom (DF)","The number of free values: DFB=k−1, DFW=N−k, DFT=N−1."],
+["Mean square (MS)","Sum of squares ÷ degrees of freedom."],
+["F statistic","F = MSB/MSW. Large ⇒ the differences between groups exceed the noise."],
+["Null hypothesis H0","The assumption that all means are equal (no effect)."],
+["Significance level α","The probability of rejecting H0 when it is true (type I error), usually 0.05."],
+["F-table / critical value","The critical value of F beyond which we reject H0."],
+["p-value","The probability of getting an F this large or larger if H0 is true; if below α we reject H0."],
+["Factor / Level","The variable changed in the experiment / the values it takes."]
+],
+mcq:[
+{q:"The basic equation in ANOVA is:",o:["SST = SSB + SSW","SST = SSB × SSW","SSB = SST + SSW","SSW = SST + SSB"],a:0,e:"Total variation = between-group variation + within-group variation."},
+{q:"The <b>F</b> statistic is computed as:",o:["MSB / MSW","SSB / SSW directly, without dividing by DF","MSW / MSB","SST / N"],a:0,e:"F=(SSB/(k−1))/(SSW/(N−k))."},
+{q:"You have 4 groups with 10 measurements each (total N=40). The <b>between</b> degrees of freedom are:",o:["3","4","36","39"],a:0,e:"DFB = k−1 = 3, and DFW = N−k = 36."},
+{q:"If the computed F is <b>larger</b> than the critical value in the F-table at α=0.05, what do we do?",o:["Reject H0 and say the means differ significantly","Accept H0","Repeat the measurements from scratch","Increase α to 1"],a:0,e:"Large F = differences between groups exceed the noise."},
+{q:"What is the <b>null hypothesis H0</b> in ANOVA?",o:["All group means are equal","All groups are different","The variance = zero","N = k"],a:0,e:"H0: μ1=μ2=…=μk."},
+{q:"A significance level α=0.05 means roughly:",o:["a 5% chance of rejecting H0 when it is true","a 95% chance that H0 is wrong","a 5% chance the data are wrong","the probability of F = 0.05"],a:0,e:"α is the type I error rate."}
+]
+});
+
+CHAPTERS.push({
+id:"c7",num:7,em:"🎰",title:"Measuring uncertainty: forward/backward and the Monte Carlo method",lec:"Lecture A3 – Uncertainty Quantification and Monte Carlo Simulation (part 1)",
+story:[
+`Layla told Karim: <q>Now we know the types of uncertainty. Let us measure it. There are two directions: <b>forward UQ</b>: we know the distribution of the inputs and pass it through the model to get the distribution of the outputs. And <b>backward (inverse) UQ</b>: we have output measurements and go the other way, estimating the inputs or model parameters (calibration). In our course we focus on forward.</q>`,
+`<q>Within forward there are two families of methods: <b>intrusive</b>: we change the equations of the model itself (like Galerkin PCE). And <b>non-intrusive</b>: the model is a black box, we give it inputs and receive outputs (like Monte Carlo). There are also <b>sampling methods</b> (we draw samples) and <b>approximate methods</b> (we approximate the model by a plot or a series such as Taylor).</q>`,
+`Karim: <q>Shall we start with the simplest?</q> Layla: <q>The nicest one: <b>Monte Carlo (MC)</b>. The steps: <b>1)</b> choose the distribution of each input. <b>2)</b> draw N random samples of the inputs. <b>3)</b> run the model for each sample to get N outputs. <b>4)</b> compute the mean, standard deviation and histogram of the outputs. As we did: R = 254.3 ± 263.8 euro/day.</q>`,
+`<q>The secret of sampling is <b>inverse transform sampling</b>: draw u from a uniform U(0,1) and compute x = F⁻¹(u), which gives a sample from the distribution whose CDF is F. For a Normal we use <span class="f">randn</span> directly.</q>`,
+`<q>The biggest advantage and drawback: <b>the convergence rate does not depend on the number of inputs</b>, but it is slow: the error decreases as <span class="f">O(N^−1/2)</span>. To halve the error you must multiply N by 4! That is why we keep asking: how many samples are enough? That is the next chapter.</q>`
+],
+lesson:"Forward UQ = inputs → outputs. Monte Carlo is a simple non-intrusive method with an O(N^−1/2) error independent of the number of inputs.",
+terms:[
+["Forward UQ","Propagating input uncertainty through the model to compute output uncertainty."],
+["Backward / Inverse UQ","Inferring the inputs or model parameters from measurements (calibration)."],
+["Intrusive method","A method that changes the equations or code of the model (e.g. Galerkin PCE)."],
+["Non-intrusive method","A method that uses the model as a black box (MC, regression PCE)."],
+["Sampling method","Methods based on random or planned samples."],
+["Approximate method","Methods that approximate the model (Taylor, RSA, PCE) instead of running it many times."],
+["Monte Carlo simulation","Drawing random samples of the inputs, running the model on them and computing output statistics."],
+["Inverse transform sampling","x=F⁻¹(u) with u~U(0,1), to generate samples from any distribution."],
+["Pseudo-random numbers","Numbers that look random but are produced by an algorithm (the rng seed makes them repeatable)."],
+["Seed (rng)","The seed of the generator: the same seed = the same random sequence."],
+["Convergence rate O(N^−1/2)","The MC error decreases with the square root of the number of samples."],
+["Histogram / empirical PDF","Estimating the shape of the distribution from the samples."],
+["Sample size N","The number of MC samples (in your project: 5500 after the MSPE analysis)."],
+["Jensen's inequality","If the function is nonlinear, E[g(Z)] ≠ g(E[Z]) (in your project: 254 against 176.5)."]
+],
+mcq:[
+{q:"What is the difference between <b>intrusive</b> and <b>non-intrusive</b> methods?",o:["Intrusive ones modify the model equations, non-intrusive ones use it as a black box","Intrusive ones need no model","Non-intrusive ones need the equations solved from scratch","There is no difference"],a:0,e:"Monte Carlo is a non-intrusive example; Galerkin PCE an intrusive one."},
+{q:"What does <b>forward UQ</b> do?",o:["Carries input uncertainty to the outputs","Estimates inputs from outputs","Improves the design","Reduces the number of inputs"],a:0,e:"The reverse direction is backward/inverse UQ."},
+{q:"The convergence rate of classical Monte Carlo:",o:["O(N^−1/2)","O(N^−1)","O(N^−2)","O(log N)"],a:0,e:"To halve the error you need 4 times the samples."},
+{q:"In <b>inverse transform sampling</b> the sample x is computed as:",o:["x = F⁻¹(u) with u~U(0,1)","x = F(u)","x = PDF(u)","x = u²"],a:0,e:"We invert the CDF."},
+{q:"Which of the following is an advantage of <b>Monte Carlo</b>?",o:["Its convergence rate does not depend on the number of inputs","It is very fast","It needs changes to the equations","It is accurate with very few samples"],a:0,e:"Its advantage: simple, non-intrusive, with convergence independent of dimension (but slow)."},
+{q:"Why is the mean revenue from MC (254) larger than the revenue at the mean inputs (176.5)?",o:["Because the model is nonlinear (v³) and is affected by high wind values: Jensen","Because of a bug","Because MC inflates numbers","Because the seed is wrong"],a:0,e:"E[g(Z)] ≠ g(E[Z]) for nonlinear functions; there is also the P_rated cap."}
+]
+});
+
+CHAPTERS.push({
+id:"c8",num:8,em:"📏",title:"How many samples are enough? MSPE, quasi-MC and Latin hypercube + Exercise #1",lec:"Lecture A3 (part 2) + Exercise #1 (the cantilever)",
+story:[
+`Karim ran MC with 100 samples and got a mean of 230, with 1000 samples 262, and with 5000 255 (illustrative numbers only). Uncle Mansour: <q>Which number should I believe?</q> Layla: <q>These numbers oscillate because the samples are random. We need to know the <b>smallest number of samples N that makes the error acceptable</b>.</q>`,
+`<q>The tool: <b>MSPE – Mean Square Pure Error</b>. We run MC <b>K times (replications)</b> with the same N and compute the mean of each run x̄_j(N). Then: <span class="f">MSPE(N) = Σⱼ (x̄ⱼ(N) − x̄)² / (K−1)</span>, where x̄ is the overall mean. We repeat for increasing N (500, 1000, …) and plot MSPE against N: the curve goes down. We stop when √MSPE ÷ the estimate is below an acceptable limit (e.g. 2%). That is what we did: n = 5500.</q>`,
+`Karim: <q>Can I speed up the convergence?</q> Layla: <q>Yes, with <b>quasi-Monte Carlo</b>: instead of random numbers we use <b>low-discrepancy sequences</b> (Halton, Sobol) that cover the space evenly, so convergence is about <span class="f">O((log N)^d / N)</span>, faster than N^−1/2. There is also <b>stratified sampling</b>: we split the space into strata and sample from each. The best known is <b>Latin Hypercube Sampling (LHS)</b>: we split the range of each variable into N equally probable intervals, take exactly one sample from each and pair them randomly.</q>`,
+`Then she gave them <b>Exercise #1</b>: a cantilever of length L = 100 in, width w=4 in and thickness t=2 in. Random inputs: <span class="f">R~N(40000,2000)</span> psi (yield stress), <span class="f">E~N(2.9e7, 1.45e6)</span> psi (Young’s modulus), <span class="f">X~N(500,100)</span> lbf (horizontal load), <span class="f">Y~N(1000,100)</span> lbf (vertical load). Outputs: the displacement D and the stress S. The task: a large MC run, the mean and standard deviation of D and S, then an MSPE analysis.`,
+`The equations: <span class="f">D = (4L³ / (E·w·t)) · √((Y/t²)² + (X/w²)²)</span> and <span class="f">S = 600·Y/(w·t²) + 600·X/(w²·t)</span>. Failure happens if D > D0=2.25 in or S > R. <b>Note:</b> in the class scripts MC.m and RSA_cantilever.m the mean of E is written as 2.97e7, while the exercise text and the comment inside the code say 2.9e7; keep the difference in mind if you compare your numbers with someone else’s.`
+],
+lesson:"MSPE decides a sufficient N. Quasi-MC and LHS improve coverage. In the cantilever: 4 random inputs → MC → distributions of D and S.",
+terms:[
+["MSPE","Mean Square Pure Error: Σ(x̄j(N)−x̄)²/(K−1) over K MC runs; it measures how much the estimate oscillates with N."],
+["Replication","A complete independent MC run with the same N, used to measure the oscillation."],
+["MSPE evolution analysis","Plotting MSPE against N to find the smallest number of samples with the required accuracy."],
+["Relative error criterion","√MSPE ÷ estimate ≤ an acceptable ratio (2% in your project)."],
+["Quasi-Monte Carlo (QMC)","MC with regular sequences instead of random ones, converging faster."],
+["Low-discrepancy sequence","A sequence that covers the space evenly: Halton, Sobol."],
+["Halton / Sobol","Examples of low-discrepancy sequences."],
+["Stratified sampling","Splitting the space into strata and sampling from each to improve coverage."],
+["Latin Hypercube Sampling (LHS)","N equally probable intervals per variable and one sample from each."],
+["Cantilever beam","Cantilever: a beam fixed at one end and free at the other; the exercise example."],
+["Yield stress R","Yield stress: if S>R the beam fails."],
+["Young's modulus E","The elastic modulus of the material (psi)."],
+["D0 (displacement limit)","The maximum allowed displacement = 2.25 in."]
+],
+mcq:[
+{q:"What is MSPE?",o:["The mean squared deviation of the MC run means from the overall mean","The sum of all samples","The mean of the systematic errors","The failure probability"],a:0,e:"MSPE=Σ(x̄j(N)−x̄)²/(K−1)."},
+{q:"When we increase N in MC, the MSPE curve:",o:["goes down (less oscillation)","goes up","stays constant","oscillates by chance"],a:0,e:"A more accurate estimate = less oscillation between runs."},
+{q:"The advantage of <b>quasi-Monte Carlo</b> over MC:",o:["Faster convergence (about O((logN)^d/N))","It needs no model","It uses more randomness","It works only with one variable"],a:0,e:"Regular sequences cover the space better than random ones."},
+{q:"In <b>Latin Hypercube Sampling</b> with N samples we take:",o:["exactly one sample from each of N equally probable intervals of each variable","N samples from one interval","samples from the tails only","samples from the start of the interval"],a:0,e:"This guarantees even coverage of the range of each variable."},
+{q:"In the Exercise #1 cantilever, the random variables are:",o:["R, E, X and Y","w and t only","L and D0","D and S"],a:0,e:"w and t are fixed (4 and 2 in) in the first exercise, and L and D0 are constants."},
+{q:"The failure condition of the cantilever:",o:["D > D0 or S > R","D < D0","S < R","X = Y"],a:0,e:"The beam is unsafe if the displacement or the stress exceeds its limit."},
+{q:"How was the number of samples N=5500 in your project decided?",o:["By an MSPE analysis with the criterion √MSPE/estimate ≤ 2%","A random number","The largest possible number","The normal distribution"],a:0,e:"We chose the first N that gives the required accuracy for the mean and standard deviation."}
+]
+});
+
+CHAPTERS.push({
+id:"c9",num:9,em:"✂️",title:"Approximate methods: RSA, Taylor and finite differences + Exercise #2",lec:"Lecture A4 – Approximated Methods for UQ + Numerical differentiation + Exercise #2",
+story:[
+`Uncle Mansour complained: <q>MC runs the model thousands of times. What if one run takes an hour? We would be here for years!</q> Layla: <q>That is why we have <b>approximated methods</b>. Instead of running the model many times, we approximate it with a simple function around the mean of the inputs and compute the statistics directly from formulas. The best known is <b>RSA – Response Surface Approximation</b> (or Taylor-based).</q>`,
+`<q>The idea: the <b>Taylor series</b> of Y=g(Z) around the mean μ. First order: <span class="f">μ_Y ≈ g(μ)</span>. Adding the second order: <span class="f">μ_Y ≈ g(μ) + ½ Σ (∂²g/∂Zᵢ²)·νᵢ</span>, where νᵢ=σᵢ² is the input variance. For the variance, to first order: <span class="f">ν_Y ≈ Σ (∂g/∂Zᵢ)²·νᵢ</span> (assuming independent inputs). So each input contributes its sensitivity² × its variance.</q>`,
+`Karim: <q>And where do we get the derivatives if the model is code, not an equation?</q> Layla: <q><b>Finite differences</b>: we approximate the derivative with a small change of the input. <b>Forward</b>: <span class="f">(f(x+h)−f(x))/h</span> with accuracy <span class="f">O(h)</span>. <b>Backward</b>: <span class="f">(f(x)−f(x−h))/h</span> with accuracy <span class="f">O(h)</span>. <b>Central</b>: <span class="f">(f(x+h)−f(x−h))/(2h)</span> with accuracy <span class="f">O(h²)</span> (better). Fourth order: <span class="f">(f(x−2h)−8f(x−h)+8f(x+h)−f(x+2h))/(12h)</span> with accuracy <span class="f">O(h⁴)</span>, which is what the RSA_cantilever.m code uses. And the central second derivative: <span class="f">(f(x+h)−2f(x)+f(x−h))/h²</span>.</q>`,
+`<q>Choosing the <b>perturbation step h</b> is an art: too small gives <b>round-off error</b>, too large gives <b>truncation error</b> because Taylor is no longer adequate. In the lecture example, <span class="f">δ=1 with 1/Z2</span> gives a crazy result because the step goes beyond the valid region of the function. That is why in Exercise #2 we tried δ0 = 0.01, 0.1, 1 and 10 (as a fraction of the mean) and compared with MC. The class script RSA_cantilever.m uses step = 0.1 (10% of the mean) and comments that a step of 1 causes problems in the first derivative.</q>`,
+`<q>The advantage: very few model runs (e.g. 2 or 4 per input). The drawback: accuracy drops if the model is strongly nonlinear or the uncertainty is large, because Taylor assumes the function is nearly linear around the mean. And when the output distribution is not Normal (like the revenue of our turbine with the P_rated cap), it only describes the mean and variance.</q>`
+],
+lesson:"RSA = Taylor + finite-difference derivatives. Output variance = Σ(∂g/∂Z)²·ν. Choose a moderate h: not too small (round-off) and not too large (truncation).",
+terms:[
+["Approximated methods","Methods that compute output statistics by approximating the model with a simple function (Taylor, PCE)."],
+["Response Surface Approximation (RSA)","A Taylor approximation around the mean using the derivatives of the model."],
+["Taylor series","g(Z)≈g(μ)+g′(μ)(Z−μ)+½g″(μ)(Z−μ)²+…"],
+["First-order mean","μ_Y ≈ g(μ)."],
+["Second-order mean","μ_Y ≈ g(μ)+½Σ g″·ν_Z."],
+["Variance propagation","ν_Y ≈ Σ (∂g/∂Zᵢ)² νᵢ (independent inputs)."],
+["Finite differences","Estimating derivatives with a small change of the input."],
+["Forward difference","(f(x+h)−f(x))/h, accuracy O(h)."],
+["Backward difference","(f(x)−f(x−h))/h, accuracy O(h)."],
+["Central difference","(f(x+h)−f(x−h))/2h, accuracy O(h²)."],
+["4th-order central difference","(f(x−2h)−8f(x−h)+8f(x+h)−f(x+2h))/12h, accuracy O(h⁴)."],
+["Truncation error","Error from neglecting the higher Taylor terms; it grows with h."],
+["Round-off error","The computer’s rounding error; it grows when h becomes very small."],
+["Perturbation step (δ, h)","The size of the small change of the input used to compute the derivative (as a fraction of the mean)."],
+["Linearity assumption","RSA assumes the model is nearly linear around the mean."]
+],
+mcq:[
+{q:"First-order <b>variance propagation</b> says:",o:["ν_Y ≈ Σ (∂g/∂Zᵢ)²·νᵢ","ν_Y = Σ νᵢ","ν_Y = g(μ)","ν_Y = Σ ∂g/∂Zᵢ"],a:0,e:"Each input contributes the square of its sensitivity × its variance (for independent inputs)."},
+{q:"Which of these is the most accurate formula for the first derivative with step h?",o:["4th-order central","forward","backward","All have the same accuracy"],a:0,e:"4th-order central is O(h⁴), ordinary central O(h²), and forward/backward O(h)."},
+{q:"If the step h is very small (e.g. 1e-14), the problem is:",o:["Round-off error","truncation error because Taylor is not adequate","fast convergence","accuracy always improves"],a:0,e:"Subtracting two very close numbers loses the significant digits."},
+{q:"If h is very large (like δ=1 for 1/Z2), the main problem is:",o:["truncation error (the Taylor approximation is not valid)","Round-off","the code is slow","a negative probability"],a:0,e:"A large step leaves the region where the function is nearly linear."},
+{q:"The right number of model runs for RSA compared with MC:",o:["Very few (about 2–4 per input)","Millions","The same as MC","No runs needed"],a:0,e:"We only need evaluations around the mean to compute the derivatives."},
+{q:"For which function will RSA be <b>inaccurate</b>?",o:["A strongly nonlinear one with large input uncertainty","A linear one","Inputs with very small uncertainty","A constant function"],a:0,e:"Taylor assumes near linearity around the mean."},
+{q:"The second-order mean μ_Y ≈ g(μ) + ½Σ g''ν corrects what?",o:["The linearity bias (the difference between E[g(Z)] and g(E[Z]))","Round-off","Sampling","Failure"],a:0,e:"The second term corrects for the curvature of the function (related to Jensen)."}
+]
+});
+
+CHAPTERS.push({
+id:"c10",num:10,em:"🌀",title:"Polynomial Chaos Expansion: representation with orthogonal polynomials",lec:"Lecture A4 – Approximated Methods for UQ (part 2)",
+story:[
+`Layla opened a more powerful door for Karim: <q>Taylor relies on one point (the mean). But there is a method that covers the <b>whole distribution</b>: <b>Polynomial Chaos Expansion – PCE</b>. We write the output as a sum of polynomials in the random inputs: <span class="f">Y ≈ Σ cᵢ·Ψᵢ(Z)</span>.</q>`,
+`<q>The polynomials Ψᵢ form an <b>orthonormal basis</b>: orthogonal and normalised with respect to the input distribution. Each distribution has its own polynomials (the Askey scheme): <b>Hermite</b> for Normal, <b>Legendre</b> for Uniform, <b>Laguerre</b> for Gamma. The beauty is that once we know the coefficients cᵢ we get the statistics for free: <span class="f">mean = c₀</span> and <span class="f">variance = Σᵢ≥₁ cᵢ²</span>.</q>`,
+`Karim: <q>How do we get the coefficients?</q> <q>Two ways. <b>Intrusive (Galerkin projection)</b>: we substitute the representation into the original model equations and solve new equations for the coefficients; this needs code changes. And <b>non-intrusive</b>: we run the model on samples (or chosen points) and do a <b>regression</b> to compute cᵢ by least squares.</q>`,
+`<q>An important point: with polynomial degree p and d inputs, the number of terms <span class="f">(p+d)! / (p!·d!)</span> can grow quickly (curse of dimensionality). So we choose a small p (2 or 3).</q>`
+],
+lesson:"PCE represents the output as a sum of orthogonal terms. Mean = c0, variance = Σc². Galerkin = intrusive, regression = non-intrusive.",
+terms:[
+["Polynomial Chaos Expansion (PCE)","Representing the output Y as a sum cᵢΨᵢ(Z), where the Ψ are orthogonal polynomials."],
+["Orthonormal basis","A set of orthogonal functions with norm = 1 with respect to the input distribution."],
+["Hermite polynomials","The suitable basis for a Normal distribution."],
+["Legendre polynomials","The suitable basis for a Uniform distribution."],
+["Laguerre polynomials","The suitable basis for a Gamma distribution."],
+["Askey scheme / Wiener-Askey","The table linking each distribution to its polynomials."],
+["PCE mean","c₀ (the constant term coefficient)."],
+["PCE variance","The sum of squares of the other coefficients Σ_{i≥1} cᵢ²."],
+["Galerkin projection (intrusive)","Projecting the model equations onto the basis to solve for the PCE coefficients; needs model changes."],
+["Regression-based PCE (non-intrusive)","Estimating the coefficients by least squares from model runs."],
+["Truncation order p","The highest degree kept in the PCE."],
+["Curse of dimensionality","The number of terms grows quickly with the number of variables and the degree."]
+],
+mcq:[
+{q:"In <b>PCE</b> with an orthonormal basis, the output mean equals:",o:["c₀","Σcᵢ","c₁","always zero"],a:0,e:"The other terms have zero mean because of orthogonality."},
+{q:"The output variance in PCE:",o:["the sum of the squared coefficients from i=1 upwards","the sum of the coefficients","c₀²","the product of the coefficients"],a:0,e:"Var = Σ_{i≥1} cᵢ² if the basis is orthonormal."},
+{q:"The polynomials suited to a <b>Normal</b> input:",o:["Hermite","Legendre","Laguerre","Chebyshev only"],a:0,e:"Hermite→Gaussian, Legendre→Uniform, Laguerre→Gamma."},
+{q:"Which PCE method needs <b>changes to the model equations</b>?",o:["Galerkin (intrusive)","Regression (non-intrusive)","Monte Carlo","Latin Hypercube"],a:0,e:"Regression uses the model as a black box."},
+{q:"The drawback of PCE when there are many inputs:",o:["The number of terms grows enormously (curse of dimensionality)","It loses the mean","It does not work with Normal","The model must be linear"],a:0,e:"The number of terms is (p+d)!/(p!d!)."}
+]
+});
+
+CHAPTERS.push({
+id:"c11",num:11,em:"🧩",title:"Design of experiments (DoE): factorial, CCD and LHS",lec:"Lecture A5 – Design of Experiment and Robust Design (part 1)",
+story:[
+`Layla said: <q>To build a response surface we must choose the <b>experiment points</b> cleverly. Choosing them is called <b>DoE – Design of Experiments</b>. Each variable is called a <b>factor</b> and has <b>levels</b> (particular values).</q>`,
+`<q>The simplest design: <b>full factorial</b>: all possible combinations, so the number of experiments is <span class="f">N = ∏ Lᵢ</span>. For k factors with two levels: 2^k, with three: 3^k. Accurate but expensive. For k=4 and two levels: 16 experiments; three levels: 81.</q>`,
+`<q>If the cost is high we use <b>fractional factorial</b> (2^(k−p)): we take part of the experiments using a <b>generator</b> (e.g. D=ABC). The price is <b>aliasing</b>: two different effects become confounded and we cannot separate them. Each design has a <b>resolution</b> that tells which effects are confounded.</q>`,
+`<q>If we need to capture quadratic effects, we use a <b>Central Composite Design (CCD)</b>: factorial points (2^k) + <b>axial</b> points (2k) + n0 centre points. The count: <span class="f">2^k + 2k + n0</span>. It has 3 types: <b>CCC (Circumscribed)</b>: axial points outside the cube (α>1); <b>CCF (Face-centered)</b>: axial points on the faces of the cube (α=1), the design used in the fuel cell hybrid; and <b>CCI (Inscribed)</b>: all points inside the range (axial points on the limits and a shrunk factorial). In Exercise #3 we used ccdesign with type=inscribed.</q>`,
+`<q>A last tool: <b>Latin Hypercube (LHS)</b> as a design: we split each variable into N intervals and take one point from each, spread evenly in the space. It gives any number of points you like, not tied to powers of 2 or 3. Adding factors is no problem. It is preferred with RSM for nonlinear models.</q>`
+],
+lesson:"Full factorial = ∏Lᵢ (expensive but complete). Fractional reduces the number but has aliasing. CCD = 2^k+2k+n0 and allows a quadratic. LHS is flexible in the number of points.",
+terms:[
+["Design of Experiments (DoE)","Choosing, in an organised way, the points at which we run the model or experiment."],
+["Factor","A variable involved in the experiment (an input)."],
+["Level","A particular value taken by a factor (e.g. low/middle/high)."],
+["Full factorial","All combinations of the levels; N=∏Lᵢ."],
+["2^k factorial","k factors with two levels ⇒ 2^k experiments."],
+["Fractional factorial 2^(k−p)","Part of the full factorial, to reduce cost."],
+["Generator","A relation that says which column is generated as the product of other columns (e.g. D=ABC)."],
+["Aliasing / Confounding","Two effects confounded so that they cannot be separated."],
+["Resolution","Tells the level of confounding between main effects and interactions."],
+["Central Composite Design (CCD)","factorial + axial + centre points: 2^k+2k+n0 points."],
+["Axial (star) points","Points on the factor axes at ±α."],
+["Center point","The middle point, repeated to estimate error and curvature."],
+["CCC / CCF / CCI","Circumscribed (outside the cube), Face-centered (on the faces α=1), Inscribed (inside the range)."],
+["Latin Hypercube design","N points such that each of the N intervals of each variable contains one point."],
+["Space-filling design","A design that covers the space evenly (e.g. LHS)."]
+],
+mcq:[
+{q:"The number of <b>full factorial</b> experiments for 4 factors with 3 levels each:",o:["81","12","16","64"],a:0,e:"3^4 = 81."},
+{q:"The number of CCD points for k=3 factors and n0=1 centre point:",o:["15","14","8","27"],a:0,e:"2^3 + 2·3 + 1 = 8 + 6 + 1 = 15."},
+{q:"<b>Aliasing</b> in a fractional factorial means:",o:["two effects are confounded and cannot be separated","accuracy increases","centre points","repeating experiments"],a:0,e:"It is the price of fewer experiments."},
+{q:"In a <b>CCF</b> design the axial points are:",o:["on the faces of the cube (α=1)","outside the cube (α>1)","at the centre","random"],a:0,e:"CCC is outside the cube, CCI inside the range."},
+{q:"The advantage of <b>Latin hypercube</b> as an experimental design:",o:["you can choose any number of points and cover the space evenly","it always gives 2^k points","it needs generators","it does not cover the edges"],a:0,e:"Unlike a factorial, whose number of points is fixed by the levels."},
+{q:"A design that can estimate curvature (quadratic terms) efficiently:",o:["CCD","2^k factorial with two levels only","Fractional 2^(4−1) only","a single point"],a:0,e:"With two levels there is no way to estimate x²; you need axial points or 3 levels."}
+]
+});
+
+CHAPTERS.push({
+id:"c12",num:12,em:"🏔️",title:"Response surface methodology (RSM) + Exercise #3",lec:"Lecture A5 – RSM (Cavazzuti) + Exercise #3",
+story:[
+`After Karim ran the model at the DoE points, Layla said: <q>Now we fit on these points a <b>simple function</b> instead of the expensive model. This is called <b>Response Surface Methodology (RSM)</b>. That function is our <b>surrogate / metamodel</b>.</q>`,
+`<q>Forms of RSM: <b>linear</b>: <span class="f">y = b0 + Σ bᵢxᵢ</span>. <b>Bilinear</b>: adds interaction terms xᵢxⱼ. <b>Quadratic</b>: adds xᵢ². There is also the higher <b>cubic</b>. The number of coefficients of a quadratic with k variables is <span class="f">(k+1)(k+2)/2</span>. For k=4: 15 coefficients, so the number of points must be at least 15 (a fractional design with 8 points will not do).</q>`,
+`<q>The coefficients are computed by <b>least squares regression</b>: we minimise the sum of squared differences between model and surface values. We judge the quality with <b>R²</b> (coefficient of determination): <span class="f">R² = 1 − SSE/SST</span>. If R² is close to 1 the surface is close to the data. But R² on the training data alone can deceive you (overfitting) when the number of coefficients is close to the number of points.</q>`,
+`<q>In <b>Exercise #3</b> (cantilever): inputs R and E ±10% and X and Y ±20% around nominal. The task: generate a DoE in four ways (<span class="f">fracfact</span>, fullfact with 3 levels, ccdesign inscribed and lhsdesign with 20), run the model, fit a <b>linear surface for D</b> and a <b>quadratic one for S</b>, and compare R². The exercise itself warns that the fractional factorial may fail with the quadratic form for lack of points.</q>`,
+`<q>In the fuel cell hybrid application we used ANOVA to choose the form (the quadratic proved best), and the adjusted R² was between 0.9974 and 0.9997. Then we ran MC on the surface with 10⁶ samples, because running the original model (≈7000 seconds) 10⁶ times is impossible, while the surface takes ≈ 10⁻⁵ seconds.</q>`
+],
+lesson:"RSM = fit a simple function (surrogate) on DoE points by least squares and judge it with R². Do not use a form with more coefficients than points.",
+terms:[
+["Response Surface Methodology (RSM)","Building an approximate function (surface) of the output in terms of the inputs from DoE points."],
+["Linear model","y=b0+Σbᵢxᵢ."],
+["Bilinear / interaction model","Adds xᵢxⱼ terms."],
+["Quadratic model","Adds xᵢ²; it has (k+1)(k+2)/2 coefficients."],
+["Cubic model","Adds third-degree terms."],
+["Least squares regression","Estimating the coefficients by minimising the sum of squared errors."],
+["Residual","The difference between the true model value and the surface value at a point."],
+["SSE","Sum of Squared Errors: the sum of the squared residuals."],
+["R² (coefficient of determination)","1−SSE/SST: the fraction of variation explained by the surface (0 to 1)."],
+["Adjusted R²","R² adjusted for the number of coefficients, to avoid being fooled by extra terms."],
+["Overfitting","The surface matches the training points but does not generalise, usually because of too few points or too many coefficients."],
+["Meta-model validation","Testing the surface on new points not used in the fit."]
+],
+mcq:[
+{q:"The number of coefficients of a <b>full quadratic</b> surface in four variables:",o:["15","8","10","21"],a:0,e:"(4+1)(4+2)/2 = 15."},
+{q:"<b>R²</b> is computed as:",o:["1 − SSE/SST","SSE/SST","SST − SSE","SSE × SST"],a:0,e:"The smaller the SSE, the closer R² is to 1."},
+{q:"If R² = 0.2 for an RSM surface, this means:",o:["the surface represents the data very poorly","the surface is excellent","the model is wrong","there are many points"],a:0,e:"A low R² = the surface explains a small part of the variation."},
+{q:"Why did the fractional factorial (8 points) fail for a quadratic model in 4 variables?",o:["The number of points (8) is less than the number of coefficients (15)","The model is slow","The points are far apart","The R² is too high"],a:0,e:"The number of points must be ≥ the number of coefficients."},
+{q:"Why do we build an RSM before MC in the fuel cell hybrid application?",o:["Because running the original model a million times is not feasible in time","Because MC does not work on the model","Because the surface is more accurate than the model","To reduce the inputs"],a:0,e:"~7000 s for the original model against ~1e-5 s for the surface."},
+{q:"The problem that can arise if we add many surface terms compared with the number of points:",o:["Overfitting","Underfitting","Convergence","aliasing only"],a:0,e:"The surface fits the noise instead of the trend."}
+]
+});
+
+CHAPTERS.push({
+id:"c13",num:13,em:"⛰️",title:"Deterministic optimization: gradient, line search, Newton and Nelder–Mead",lec:"Lecture A5 – Optimization (part 1: deterministic)",
+story:[
+`Layla took Karim up a small mountain and said: <q>Imagine you are on a foggy mountainside and want to reach the lowest point of the valley. You cannot see the map, you only feel the slope under your feet. That is exactly <b>optimization</b>: we start from a point and move in a direction that decreases the objective f(x).</q>`,
+`<q>The slope = <b>gradient ∇f</b>: the vector of partial derivatives, pointing in the direction of steepest ascent, so descent goes the opposite way, <b>−∇f</b> (steepest descent). The curvature = <b>Hessian H</b>: the matrix of second derivatives. An optimum (without constraints) requires <b>∇f = 0</b>, and H positive definite at a minimum.</q>`,
+`<q>Algorithms move iteratively: <span class="f">x_{k+1} = x_k + αₖ·dₖ</span>, where d is the search direction and α the step length. Choosing α is the <b>line search</b>, which satisfies the <b>Wolfe conditions</b>: (1) <b>sufficient decrease (Armijo)</b>: the step decreases f enough, (2) <b>curvature condition</b>: the slope after the step has decreased enough. An alternative is the <b>trust region</b>: we define a region where we trust a quadratic model and solve inside it.</q>`,
+`<q><b>Newton</b>: <span class="f">d = −H⁻¹∇f</span>, converges quadratically but needs the Hessian (expensive). <b>Quasi-Newton (such as BFGS)</b>: approximates H from the changes of the gradient. For functions without derivatives or with noise: <b>Nelder–Mead simplex</b>: we build a triangle (in 2D) or simplex and replace the worst vertex by reflection/expansion/contraction (derivative-free).</q>`,
+`<q>A warning: we cannot rely on the local direction alone, because there are <b>local minima</b> (small valleys) other than the <b>global minimum</b>. So the method recommends combining: global exploration first, then local refinement (we will see).</q>`
+],
+lesson:"∇f=0 is the condition for a minimum. Newton is fast but needs the Hessian. Quasi-Newton approximates it. Nelder–Mead uses no derivatives. The Wolfe conditions control the line search step.",
+terms:[
+["Optimization problem","min f(x) subject to constraints g(x)≤0 and h(x)=0, with x within bounds."],
+["Gradient ∇f","The vector of partial derivatives; the direction of fastest increase."],
+["Hessian H","The matrix of second derivatives; it describes curvature."],
+["Stationary point","A point where ∇f=0."],
+["Local / Global minimum","The smallest value in a small neighbourhood / the smallest value in the whole domain."],
+["Positive definite","A matrix with all eigenvalues positive; a sufficient condition for a minimum."],
+["Steepest descent","Moving in the direction −∇f."],
+["Line search","Choosing the step length α along a direction."],
+["Wolfe conditions","Two conditions for the step: sufficient decrease (Armijo) and curvature."],
+["Armijo condition","f(x+αd) ≤ f(x) + c₁α∇fᵀd: sufficient decrease."],
+["Trust region","Approximating the model in a limited region that we trust and solving inside it."],
+["Newton's method","d=−H⁻¹∇f; quadratic convergence, but needs the Hessian."],
+["Quasi-Newton / BFGS","Approximating the Hessian from successive gradients without computing it directly."],
+["Nelder–Mead simplex","A derivative-free method: a simplex that moves by reflection, expansion and contraction."],
+["Derivative-free","An algorithm that needs no derivatives."],
+["Convergence criterion","The stopping criterion (small change in f or x, or a small gradient)."]
+],
+mcq:[
+{q:"The first-order condition for a minimum of an unconstrained function:",o:["∇f = 0","∇f = 1","H = 0","f = 0"],a:0,e:"And the Hessian must be positive (semi)definite for it to be a minimum."},
+{q:"In the <b>Newton method</b> the search direction is:",o:["d = −H⁻¹∇f","d = −∇f","d = H∇f","d = random"],a:0,e:"Steepest descent is −∇f."},
+{q:"Which algorithm is <b>derivative-free</b>?",o:["Nelder–Mead simplex","Newton","BFGS","Steepest descent"],a:0,e:"Nelder–Mead relies on function values only."},
+{q:"The <b>Wolfe</b> conditions concern:",o:["choosing the step length in a line search (sufficient decrease and curvature)","choosing the seed","choosing the distribution","computing R²"],a:0,e:"Armijo (sufficient decrease) + curvature."},
+{q:"The usual drawback of gradient-based methods:",o:["they can get stuck in a local minimum","they never converge","they need 1000 variables","they use no function"],a:0,e:"They converge to the nearest local minimum, which may not be the global one."},
+{q:"The <b>Hessian</b> is:",o:["the matrix of second derivatives","the vector of first derivatives","the mean of the function","the variance of the function"],a:0,e:"It describes the curvature of the function."}
+]
+});
+
+CHAPTERS.push({
+id:"c14",num:14,em:"🚧",title:"Constrained optimization: Lagrange, penalty and barrier",lec:"Lecture A5 – Optimization (part 2: constrained)",
+story:[
+`Karim said: <q>I want to minimise the turbine cost!</q> Layla: <q>Nice, but without constraints the answer is “build no turbine at all”, so the cost is zero! We need constraints: power ≥ a minimum, stress ≤ yield stress. Constrained optimization searches for the best point <b>inside the feasible region</b>.</q>`,
+`<q>A constraint may be an <b>equality h(x)=0</b> or an <b>inequality g(x)≤0</b>. An inequality is <b>active</b> if the solution is on its limit (g=0), and <b>inactive</b> if the solution is inside (g<0). In your project the mean power constraint gives 76.06 kW, above the 70 kW limit, so it is <b>inactive</b>: the optimum is interior.</q>`,
+`<q>Solution methods: <b>elimination</b>: with an equality we substitute it and reduce the variables. <b>Lagrange multipliers</b>: we merge the constraint into <span class="f">L = f + λ·h</span> and solve ∇L=0. For inequalities we use the <b>KKT conditions</b>. The <b>penalty method</b> (exterior): we add a penalty when we leave the feasible region, as we did: <span class="f">σ·max(0, Pmin−P̄)²</span> with a large σ. The <b>barrier method</b> (interior): we add a barrier that grows near the limit, so we stay inside.</q>`,
+`<q>A warning: with a small σ the solution may leave the feasible region; with a very large one the function becomes hard (ill-conditioned) for the algorithm. We see this in PSO Exercise #4, where we tried σ=10⁶, 10³ and 10.</q>`,
+`<q>Problems are also classified by type: <b>LP</b> (linear objective and constraints), <b>QP</b> (quadratic objective, linear constraints), <b>NLP</b> (nonlinear), <b>MIP</b> (integer and continuous variables), <b>NSO</b> (nonsmooth).</q>`
+],
+lesson:"Constraints define the feasible region. An active constraint = the solution is on its limit. Lagrange/KKT for the analytical solution, penalty/barrier to turn a constrained problem into an approximately unconstrained one.",
+terms:[
+["Constrained optimization","Optimization with equality or inequality constraints."],
+["Feasible region","The set of points satisfying all constraints."],
+["Equality constraint h(x)=0","An equality constraint."],
+["Inequality constraint g(x)≤0","An inequality constraint."],
+["Active constraint","An inequality constraint with the solution on its limit (g=0)."],
+["Inactive constraint","A constraint with no effect because the solution is inside the region (g<0)."],
+["Elimination method","Removing a variable by substituting from an equality constraint."],
+["Lagrange multiplier λ","The coefficient that merges a constraint into the Lagrange function L=f+λh."],
+["KKT conditions","The Karush–Kuhn–Tucker conditions for an optimum with inequalities."],
+["Penalty method","Adding a penalty for violating the constraint (exterior)."],
+["Barrier method","Adding a barrier that prevents leaving the region (interior)."],
+["Penalty coefficient σ","The coefficient that sets the strength of the penalty (e.g. 10⁶ in the PSO exercise)."],
+["Linear Programming (LP)","Linear objective and constraints."],
+["Quadratic Programming (QP)","Quadratic objective and linear constraints."],
+["Nonlinear Programming (NLP)","Nonlinear objective or constraints."],
+["Mixed-Integer Programming (MIP)","Some variables are integers."],
+["Nonsmooth optimization (NSO)","Non-differentiable functions."]
+],
+mcq:[
+{q:"An inequality constraint is <b>active</b> when:",o:["the solution is on the limit of the constraint (g=0)","the solution is inside the region, far from the constraint","the constraint does not exist","the constraint is an equality only"],a:0,e:"It is inactive when g<0 at the solution."},
+{q:"In your project the optimal mean power is 76.06 kW and the minimum is 70 kW, so the constraint is:",o:["inactive","active","violated","undefined"],a:0,e:"The solution is inside the feasible region; the limit has no effect."},
+{q:"What does the <b>penalty method</b> do?",o:["Adds a penalty when the solution violates the constraint","Rigidly forbids every point outside the region","Removes the objective function","Increases the number of variables"],a:0,e:"The penalty turns the problem into an approximately unconstrained one."},
+{q:"In the <b>barrier method</b> the solution stays:",o:["inside the feasible region","outside it","on the limit only","random"],a:0,e:"The barrier grows sharply near the limit, so the solution stays interior."},
+{q:"The Lagrange function for an equality constraint h=0:",o:["L = f + λh","L = f · h","L = f − h²","L = λ/f"],a:0,e:"We solve ∇L = 0 together with the constraint."},
+{q:"If the penalty coefficient σ is very small, the likely result is:",o:["the solution violates the constraint","the solution is always feasible","convergence is always faster","the function stays linear"],a:0,e:"The penalty is weak, so the constraint is not treated seriously."}
+]
+});
+
+CHAPTERS.push({
+id:"c15",num:15,em:"🐦",title:"Stochastic optimization: PSO and genetic algorithms + Exercise #4",lec:"Lecture A5 – Stochastic Optimization + Exercise #4 (PSO cantilever)",
+story:[
+`Layla took Karim to Uncle Mansour’s farm and said: <q>A mountain with many valleys? We will not walk them one by one. We will release a <b>flock of birds</b>! That is <b>Particle Swarm Optimization (PSO)</b>. Each bird (<b>particle</b>) has a position x and a velocity v, remembers the best position it has reached (<b>pbest</b>) and knows the best position reached by the whole swarm (<b>gbest</b>).</q>`,
+`<q>The update at each iteration: <span class="f">v ← w·v + c1·r1·(pbest − x) + c2·r2·(gbest − x)</span>, then <span class="f">x ← x + v</span>. Here w is the <b>inertia</b> (keeping the old direction), c1 the <b>cognitive</b> factor (trust in my own experience), c2 the <b>social</b> factor (trust in the swarm), and r1, r2 random numbers in [0,1]. Usually w decreases linearly from 0.9 to 0.4: exploration first, then refinement.</q>`,
+`<q>Among the variants: the <b>topology</b> decides who communicates with whom (global/ring…). In the wider family of <b>evolutionary algorithms</b> there are <b>genetic algorithms (GA)</b>: each solution is a <b>chromosome</b> (genotype: the code, phenotype: the actual solution), and we apply <b>selection</b> (pick the best), <b>crossover</b> (mating) and <b>mutation</b> (random change) to a <b>population</b> over generations.</q>`,
+`<q>The advantage: no derivatives needed, and it escapes local minima to a large extent. The drawback: no guarantee of reaching the optimum, many model evaluations, and results that change with the seed. That is why in the exercise we run it 5 independent times and compute the mean and deviation.</q>`,
+`<b>Exercise #4:</b> minimise the cross-section area of the cantilever A=w·t subject to D≤D0, S≤R and w,t∈[1,10] in. Settings: 30 particles, 100 iterations, c1=1.5, c2=1.8, inertia 0.9→0.4, penalty σ=10⁶. Penalty function: <span class="f">P=σ(P_D²+P_S²)</span>, where <span class="f">P_D=max(0, D/D0−1)</span> and <span class="f">P_S=max(0, S/R−1)</span> (note they are relative, so there are no unit problems). The task: report w, t, A, D, S and the constraint violations, explain the convergence plot and design-space plot, the effect of swarm size (10/30/60), the effect of σ (1000 and 10), and 5 independent runs.`
+],
+lesson:"PSO: v=w·v+c1r1(pbest−x)+c2r2(gbest−x). GA: selection+crossover+mutation. Randomness ⇒ repeat the run and report the mean and deviation.",
+terms:[
+["Stochastic optimization","Algorithms that use randomness in the search (PSO, GA)."],
+["Particle Swarm Optimization (PSO)","A swarm of particles moving in the design space, influenced by their personal best and the global best."],
+["Particle","A candidate solution with a position and a velocity."],
+["pbest","The best position visited by the particle itself."],
+["gbest","The best position visited by the whole swarm."],
+["Inertia weight w","The weight of the previous velocity; large = exploration, small = refinement."],
+["Cognitive factor c1","The weight of the attraction to pbest."],
+["Social factor c2","The weight of the attraction to gbest."],
+["Swarm size / Iterations","Number of particles / number of iterations."],
+["Swarm topology","The communication structure between particles (global, ring…)."],
+["Evolutionary algorithm","An algorithm inspired by evolution: population + selection + variation."],
+["Genetic Algorithm (GA)","An evolutionary algorithm with chromosomes, crossover and mutation."],
+["Chromosome / Gene","The representation of a solution / a component of it."],
+["Genotype / Phenotype","The genetic code of the solution / the actual expressed solution."],
+["Selection / Crossover / Mutation","Picking the best / combining two solutions / a small random change."],
+["Fitness","The objective value (with penalty) that sets the quality of a solution."],
+["Premature convergence","Premature convergence to a poor local solution before enough exploration."]
+],
+mcq:[
+{q:"The velocity update equation in PSO:",o:["v ← w·v + c1·r1·(pbest−x) + c2·r2·(gbest−x)","v ← x + gbest","v ← c1+c2","v ← w·x"],a:0,e:"Then x ← x+v."},
+{q:"When the <b>inertia w</b> decreases from 0.9 to 0.4:",o:["the swarm shifts from exploration to refinement","the swarm explores more","the particles stop at once","c1 becomes zero"],a:0,e:"A large w gives momentum and exploration, a small one focuses."},
+{q:"c2 in PSO is:",o:["the social learning factor (attraction to the best position of the swarm)","Cognitive factor","Inertia","Penalty"],a:0,e:"c1 cognitive, c2 social."},
+{q:"In a GA, swapping parts of two solutions to produce a new one is:",o:["Crossover","Mutation","Selection","Fitness"],a:0,e:"Mutation is the small random change."},
+{q:"The <b>phenotype</b> in a GA is:",o:["the actual solution (real values of the variables)","the gene code","mutation","the penalty"],a:0,e:"genotype = the code, phenotype = what it actually means."},
+{q:"Why do we do <b>5 independent runs</b> of PSO?",o:["Because the result changes with the random seed and we want to measure its stability","Because the code is slow","Because MATLAB requires it","To increase σ"],a:0,e:"We compute the mean and deviation of the final area and check convergence to a stable design."},
+{q:"In Exercise #4 the penalty function is:",o:["σ·(P_D² + P_S²), where P_D and P_S are the constraint violation ratios","σ·(D+S)","σ/(D·S)","always zero"],a:0,e:"P_D=D/D0−1 if D>D0, P_S=S/R−1 if S>R."},
+{q:"Which statement about PSO is correct?",o:["It needs no derivatives","It needs the Hessian","It guarantees the global optimum","It uses no randomness"],a:0,e:"It relies on function values only and uses random r1, r2."}
+]
+});
+
+CHAPTERS.push({
+id:"c16",num:16,em:"⚔️",title:"Multi-objective optimization and the recommended workflow",lec:"Lecture A5 – Multi-objective optimization + Recommended workflow",
+story:[
+`Uncle Mansour said: <q>I want a turbine that is cheap and powerful at the same time!</q> Layla: <q>The two objectives conflict. The cheapest is weak and the strongest is expensive. This is <b>Multi-Objective Optimization (MOO)</b>: there is no single “best” solution, there is a set of trade-offs.</q>`,
+`<q>We say solution A <b>dominates</b> solution B if A is no worse in any objective and better in at least one. Solutions that nothing dominates are <b>Pareto optimal</b>, and their set is the <b>Pareto front</b>. Once we know the front we choose one solution by <b>MCDM – Multi-Criteria Decision Making</b> according to our priorities (weights or rules).</q>`,
+`<q>The <b>recommended workflow</b> for a real optimization problem: <b>1) DoE</b> to explore the space cheaply. <b>2) RSM</b> to build a cheap surrogate. <b>3) Stochastic optimization</b> (PSO/GA) on the surrogate for a global search. <b>4) Deterministic optimization</b> (gradient/Newton…) starting from the best point for local refinement. This combines exploration, speed and accuracy.</q>`,
+`Karim: <q>And where is the uncertainty?</q> Layla: <q>It comes in the next chapter: robust design.</q>`
+],
+lesson:"When objectives conflict ⇒ Pareto front. The optimum is not single; we choose by a decision (MCDM). The workflow: DoE → RSM → Stochastic → Deterministic.",
+terms:[
+["Multi-objective optimization (MOO)","Optimising more than one objective at once."],
+["Dominance","A dominates B if A ≤ B in all objectives and better in at least one."],
+["Pareto optimal solution","A solution where no objective can be improved without worsening another."],
+["Pareto front","The set of all Pareto optimal solutions."],
+["MCDM","Multi-Criteria Decision Making: choosing one solution from the front by priorities."],
+["Weighted sum","Combining the objectives into one with weights."],
+["Trade-off","A compromise between two conflicting objectives."],
+["Recommended workflow","DoE → RSM → Stochastic opt → Deterministic opt."],
+["Global exploration","A wide (stochastic) search to avoid local minima."],
+["Local refinement","Refinement near the solution (deterministic)."]
+],
+mcq:[
+{q:"Solution A <b>dominates</b> B when:",o:["A is no worse in any objective and better in at least one","A is better in one objective only and worse in the rest","A = B","A is only cheaper"],a:0,e:"This is the definition of dominance."},
+{q:"The <b>Pareto front</b> is:",o:["the set of non-dominated solutions","all possible solutions","the cheapest solution only","solutions that violate the constraints"],a:0,e:"Every point on it is a different trade-off."},
+{q:"The workflow recommended in the course, in order:",o:["DoE → RSM → Stochastic opt → Deterministic opt","Deterministic → RSM → DoE","RSM → MC → DoE","PSO → DoE → ANOVA"],a:0,e:"Exploration, cheap surface, global search, local refinement."},
+{q:"Once we have the Pareto front, the next step is:",o:["MCDM: choosing a solution according to priorities","removing the objectives","going back to the DoE","repeating PSO"],a:0,e:"We pick one point that suits the decision."},
+{q:"Why do we use stochastic optimization before deterministic?",o:["For global exploration and to avoid local minima","Because it is always more accurate","Because it needs derivatives","Because it is always faster"],a:0,e:"Then local refinement with the deterministic method."}
+]
+});
+
+CHAPTERS.push({
+id:"c17",num:17,em:"🛡️",title:"Robust design, MORDO and reliability",lec:"Lecture A5 – Robust Design + Reliability analysis",
+story:[
+`After Karim designed an “ideal” turbine at the nominal values, Layla said: <q>This design is best if the world stands still. But if the wind changes a little, performance may collapse! The better design is the <b>robust</b> one: its performance is not much affected by uncertainty.</q>`,
+`<q><b>Robust design analysis</b>: we merge optimization with UQ. Instead of only minimising f at the nominal values, we care about the mean and the variance together. This is called <b>MORDO – Multi-Objective Robust Design Optimization</b>: two goals: minimise the <b>mean</b> of the objective μ_f and its <b>deviation σ_f</b>. We get a Pareto front between “average performance” and “stability”.</q>`,
+`<q>There is another question: <b>what is the probability that the design fails?</b> That is <b>reliability analysis</b>. We define a <b>limit state function g(Z)</b> such that g>0 is safe, g<0 is failure and g=0 is the limit. For example <span class="f">g = R − S</span> (resistance − stress). <b>Failure probability Pf = P(g<0)</b>. If g is Normal with mean μg and deviation σg, the <b>reliability index is β = μg/σg</b> and Pf = Φ(−β), where Φ is the standard normal CDF. The larger β, the smaller Pf (β=3 ⇒ Pf≈0.13%).</q>`,
+`<q>Ways to compute it: Monte Carlo (count the fraction of samples with g<0), or a Taylor approximation around the mean.</q>`
+],
+lesson:"Robust = good performance with little scatter (MORDO: min μ and min σ). Reliability: g=R−S, Pf=P(g<0), β=μg/σg, Pf=Φ(−β) if g is Normal.",
+terms:[
+["Robust design","A design whose performance is not very sensitive to uncertainty."],
+["Robust Design Analysis","An analysis combining optimization + UQ."],
+["MORDO","Multi-Objective Robust Design Optimization: minimising the mean and standard deviation as two objectives."],
+["Mean / Standard deviation of objective","μ_f and σ_f under uncertainty."],
+["Reliability analysis","Estimating the probability that the design works within the limits."],
+["Limit State Function g(Z)","A function separating safety (g>0) from failure (g<0)."],
+["Failure probability Pf","P(g<0)."],
+["Reliability index β","β = μg/σg (for a Normal); the larger it is, the safer."],
+["Standard normal CDF Φ","Pf = Φ(−β)."],
+["Safety margin","The difference R−S between resistance and load."],
+["Reliability-based design optimization (RBDO)","Optimization with a constraint on Pf."]
+],
+mcq:[
+{q:"The two objectives of <b>MORDO</b> are:",o:["minimising the mean and minimising the standard deviation of the objective","maximising the mean and variance","minimising time and cost","minimising the number of variables"],a:0,e:"Good average performance and high stability."},
+{q:"The <b>limit state function</b> g(Z):",o:["g>0 safe, g<0 failure","g>0 failure","g=1 always","g is the variance"],a:0,e:"g=R−S, for example: resistance minus load."},
+{q:"The reliability index for a Normal g:",o:["β = μg/σg","β = σg/μg","β = μg·σg","β = Pf"],a:0,e:"And Pf=Φ(−β)."},
+{q:"If β increases (e.g. from 2 to 4), the failure probability:",o:["decreases","increases","stays constant","stays 1"],a:0,e:"Pf = Φ(−β) falls quickly as β grows."},
+{q:"Why can the optimal design at the nominal values be poor in practice?",o:["Because performance may collapse with a small change caused by uncertainty","Because it is always more expensive","Because it does not satisfy the constraints","Because it does not exist"],a:0,e:"A robust solution balances mean and scatter."}
+]
+});
+
+CHAPTERS.push({
+id:"c18",num:18,em:"🏭",title:"Real UQ applications: micro gas turbine, recuperator and fuel cell",lec:"Lecture A6 – UQ Applications",
+story:[
+`At the end of the theory part, Layla brought Karim real research by the Thermochemical Power Group at the University of Genoa, to see how all this is applied.`,
+`<b>1) Micro gas turbine (Turbec T100):</b> a steady-state Matlab-Simulink model calibrated on experimental data. Assumptions: investment 130 k€ + 1% maintenance, revenue from electricity and heat, fuel cost, 8000 hours/year. Deterministic results: PBP = 1.17 years, Pel = 97 kW, η = 0.34. They used <b>MSPE</b> to find the smallest number of samples, then MC with 1000 samples, giving PBP = 1.18 ± 0.04 years and Pel = 96.05 ± 15.36 kW. They compared MC with RSA: the means were very close and the distributions almost identical ⇒ a similar standard deviation.`,
+`<b>2) Compact plate-fin recuperator:</b> a study of how design uncertainty affects cost and volume. Inputs (Normal): effectiveness μ=0.835 σ=0.05, cold-side pressure drop μ=0.61 σ=0.05 (%), hot-side μ=1.77 σ=0.1 (%). MC with a million samples: mean cost 1982 €, volume 5.993 dm³, distributions close to Weibull. But MC does not say which input matters most ⇒ <b>sensitivity analysis</b>: cost and volume depend strongly on effectiveness, the hot-side pressure drop has a very small effect and the cold side none. They then applied RSA to commercial recuperators to choose the cheapest (L8.70), the most compact (P25.79T) and the best compromise (S16.12D).`,
+`<b>3) Pressurised Fuel Cell Hybrid System:</b> they built an RSM with a <b>CCF</b> design (2^k + 2k + n0 points) for seven uncertain factors: hot/cold pressure drop, ejector nozzle diameter, ohmic loss coefficient kohm, CO2 ratio, and compressor and turbine efficiency. The range = ±3σ because a Normal contains 99.73% of its values there. Five outputs: Pnet, ηnet, STCR, ṁWG and Nshaft. ANOVA chose the quadratic model, with adjusted R² 0.9997 and similar (down to 0.9974). Then MC with 10⁶ samples on the surface (10⁻⁵ seconds per run against ~7×10³ seconds for the original model). Most distributions are Gaussian; the STCR looks Weibull.`
+],
+lesson:"The applications combine: MSPE to set N, MC/RSA to propagate uncertainty, sensitivity to find what matters, and DoE+RSM+ANOVA+MC when the model is expensive.",
+terms:[
+["Micro gas turbine","A small gas turbine (such as the Turbec T100, ≈100 kW) producing electricity and heat."],
+["PBP (Payback period)","The number of years to recover the investment."],
+["Plate-fin recuperator","A compact heat exchanger that recovers exhaust heat in the micro turbine."],
+["Effectiveness","The efficiency of the heat exchanger (0–1)."],
+["Pressure drop","Pressure loss in the exchanger (%)."],
+["Fuel cell hybrid system","A fuel cell system combined with a gas turbine."],
+["CCF design","Face-centered central composite (α=1)."],
+["±3σ range","A range containing 99.73% of a Normal."],
+["Adjusted R²","Adjusted R²; 0.9997 for Pnet in the application."],
+["STCR","Steam-to-Carbon Ratio."],
+["Turbocharger shaft speed (Nshaft)","The speed of the turbocharger shaft."]
+],
+mcq:[
+{q:"Why did they not run MC directly on the original Simulink model of the fuel cell hybrid?",o:["Because one run takes ≈7000 seconds and a million runs are impossible","Because it is inaccurate","Because it takes no inputs","Because MC does not work with Normal"],a:0,e:"They built an RSM and ran MC on it (≈1e-5 s per run)."},
+{q:"In the recuperator, which input had the <b>largest</b> effect on cost and volume?",o:["Effectiveness","Pressure drop cold side","Pressure drop hot side","All are equal"],a:0,e:"The cold-side pressure drop has no effect and the hot side a small one."},
+{q:"Why did they choose a ±3σ range in the RSM?",o:["Because a Normal has about 99.73% of its values in it","Because it is the smallest range","Because it is the MATLAB default","To reduce the number of points"],a:0,e:"It covers almost all likely values."},
+{q:"The type of CCD used in the fuel cell hybrid:",o:["CCF (face-centered)","CCC","CCI","Latin hypercube"],a:0,e:"2^k+2k+n0 points with α=1."},
+{q:"In the micro gas turbine, comparing MC with RSA showed:",o:["close means and similar distributions ⇒ a similar standard deviation","RSA is completely wrong","MC could not compute the mean","the distributions are completely different"],a:0,e:"RSA estimated the mean and deviation well."},
+{q:"Which analysis identifies the most influential input?",o:["Sensitivity analysis","MC only","Optimization only","Validation"],a:0,e:"MC alone gives the distribution but does not say which input is responsible."}
+]
+});
+
+/* ================= ENGINE ================= */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function order(n,seedStr){const r=rng(hash(seedStr));const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const KEY="ammados_story_v1";
+let STATE={ans:{},att:{}};
+try{const s=localStorage.getItem(KEY);if(s)STATE=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE));}catch(e){}}
+
+const LET=["A","B","C","D","E"];
+
+function buildQuiz(host, items, store, onChangeOrig, seedPrefix){
+  const onChange=()=>{summary();onChangeOrig();};
+  host.innerHTML="";
+  const sumEl=document.createElement("div");
+  const qEls=[];
+  items.forEach((it,idx)=>{
+    const att=(store.att[it.id]||0);
+    const ord=order(it.o.length, seedPrefix+it.id+":"+att);
+    const box=document.createElement("div");box.className="q";
+    const qt=document.createElement("div");qt.className="qt";qt.innerHTML=(idx+1)+") "+it.q;box.appendChild(qt);
+    const btns=[];
+    ord.forEach((oi,pos)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";
+      b.innerHTML="<b>"+LET[pos]+".</b> "+it.o[oi];
+      b.onclick=()=>{ if(store.ans[it.id]!==undefined)return; store.ans[it.id]=oi; paint(); onChange(); };
+      box.appendChild(b);btns.push([b,oi]);
+    });
+    const ex=document.createElement("div");box.appendChild(ex);
+    function paint(){
+      const c=store.ans[it.id];
+      if(c===undefined){ex.innerHTML="";ex.className="";btns.forEach(([b])=>{b.disabled=false;b.className="opt";});return;}
+      btns.forEach(([b,oi])=>{b.disabled=true;b.className="opt"+(oi===it.a?" ok":(oi===c?" bad":" dim"));});
+      const good=(c===it.a);
+      ex.className="exp "+(good?"good":"wrong");
+      ex.innerHTML=(good?"✅ <b>Correct!</b> ":"❌ <b>Wrong.</b> The correct answer: <b>"+it.o[it.a]+"</b>. ")+it.e;
+    }
+    paint();
+    host.appendChild(box);qEls.push(paint);
+  });
+  host.appendChild(sumEl);
+  function summary(){
+    const ans=items.filter(i=>store.ans[i.id]!==undefined).length;
+    const good=items.filter(i=>store.ans[i.id]===i.a).length;
+    if(ans<items.length){sumEl.className="";sumEl.innerHTML="";return;}
+    const pct=good/items.length;
+    let msg=pct===1?"Excellent! You understand this chapter 100% 🎉":pct>=0.7?"Very good, just review the wrong ones 👍":"Go back and read the story and the terms again 📖";
+    sumEl.className="sum";
+    sumEl.innerHTML="<span>Your score: "+good+" / "+items.length+" — "+msg+"</span>";
+    const rb=document.createElement("button");rb.className="btn alt";rb.textContent="🔁 Redo the questions";
+    rb.onclick=()=>{items.forEach(i=>{delete store.ans[i.id];store.att[i.id]=(store.att[i.id]||0)+1;});onChangeOrig();buildQuiz(host,items,store,onChangeOrig,seedPrefix);};
+    sumEl.appendChild(rb);
+  }
+  summary();
+}
+
+/* ====== page ====== */
+const main=document.getElementById("main");
+const nav=document.getElementById("nav");
+const allQ=[];
+function qid(ch,i){return ch.id+"-"+i;}
+CHAPTERS.forEach(ch=>{ch.mcq.forEach((m,i)=>{m.id=qid(ch,i);m.ch=ch;allQ.push(m);});});
+
+function refreshProgress(){
+  let a=0,g=0;
+  allQ.forEach(m=>{if(STATE.ans[m.id]!==undefined){a++;if(STATE.ans[m.id]===m.a)g++;}});
+  document.getElementById("pbar").style.width=(100*a/allQ.length)+"%";
+  document.getElementById("pscore").textContent="Answered "+a+"/"+allQ.length+" — correct: "+g;
+  CHAPTERS.forEach(ch=>{
+    const el=document.getElementById("nv-"+ch.id);if(!el)return;
+    const done=ch.mcq.filter(m=>STATE.ans[m.id]!==undefined).length;
+    const good=ch.mcq.filter(m=>STATE.ans[m.id]===m.a).length;
+    el.querySelector(".b").textContent=done===0?"":(done<ch.mcq.length?done+"/"+ch.mcq.length:"✔ "+good+"/"+ch.mcq.length);
+    el.className=done===ch.mcq.length?"done":"";
+  });
+}
+
+CHAPTERS.forEach(ch=>{
+  const a=document.createElement("a");a.href="#ch-"+ch.id;a.id="nv-"+ch.id;
+  a.innerHTML="<span>"+ch.em+" "+ch.num+". "+ch.title+"</span><span class='b'></span>";nav.appendChild(a);
+
+  const s=document.createElement("section");s.className="ch";s.id="ch-"+ch.id;
+  let h='<div class="chhead"><div class="em">'+ch.em+'</div><div><h2>'+ch.num+'. '+ch.title+'</h2><div class="lec">'+ch.lec+'</div></div></div>';
+  h+='<h3>📖 The story</h3><div class="story">'+ch.story.map(p=>'<p>'+p+'</p>').join("")+'</div>';
+  if(ch.lesson)h+='<div class="lesson"><b>🎯 Lesson summary:</b> '+ch.lesson+'</div>';
+  h+=plainEgHTML(COURSE_EG[ch.id],'💡 Examples for this chapter');
+  h+='<h3>📚 Chapter terms (learn them in English – the oral is in English)</h3><div class="terms">'+ch.terms.map(t=>'<div class="term"><span class="en">'+t[0]+'</span>'+t[1]+'</div>').join("")+'</div>';
+  h+='<h3>✍️ Test yourself</h3><div class="quiz" id="quiz-'+ch.id+'"></div>';
+  s.innerHTML=h;plainEgBind(s);main.appendChild(s);
+  buildQuiz(s.querySelector(".quiz"),ch.mcq,STATE,()=>{save();refreshProgress();},"");
+});
+
+/* final exam */
+(function(){
+  const a=document.createElement("a");a.href="#final";a.innerHTML="<span>🏁 Full exam</span><span class='b'></span>";nav.appendChild(a);
+  const g=document.createElement("a");g.href="#gloss";g.innerHTML="<span>🔎 Glossary</span><span class='b'></span>";nav.appendChild(g);
+
+  const s=document.createElement("section");s.className="ch";s.id="final";
+  s.innerHTML='<div class="chhead"><div class="em">🏁</div><div><h2>Full exam (random questions from all chapters)</h2><div class="lec">Each press of the button gives you 20 different questions</div></div></div><button class="btn" id="startFinal">Start a new exam</button><div id="finalBox"></div>';
+  main.appendChild(s);
+  document.getElementById("startFinal").onclick=()=>{
+    const r=rng(Date.now());const idx=[...Array(allQ.length).keys()];
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+    const items=idx.slice(0,Math.min(20,allQ.length)).map(i=>{const m=allQ[i];return Object.assign({},m,{id:"F"+Date.now()+"_"+m.id});});
+    buildQuiz(document.getElementById("finalBox"),items,{ans:{},att:{}},()=>{},"final"+Date.now());
+  };
+
+  const gl=document.createElement("section");gl.className="ch";gl.id="gloss";
+  const terms=[];CHAPTERS.forEach(ch=>ch.terms.forEach(t=>terms.push({en:t[0],ar:t[1],ch:ch})));
+  gl.innerHTML='<div class="chhead"><div class="em">🔎</div><div><h2>Glossary of all terms ('+terms.length+' terms)</h2><div class="lec">Type any word</div></div></div><input id="gq" placeholder="Search…"><div class="terms" id="gterms"></div>';
+  main.appendChild(gl);
+  function draw(f){
+    f=(f||"").toLowerCase();
+    document.getElementById("gterms").innerHTML=terms.filter(t=>!f||(t.en+" "+t.ar).toLowerCase().includes(f))
+     .map(t=>'<div class="term"><span class="en">'+t.en+'</span>'+t.ar+'<div style="font-size:12px;color:var(--muted)">Chapter '+t.ch.num+'</div></div>').join("");
+  }
+  draw("");document.getElementById("gq").oninput=e=>draw(e.target.value);
+})();
+refreshProgress();
+</script>
+<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:999;background:#ffd23f;color:#1d1a2f;border:3px solid #1d1a2f;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #1d1a2f">🏠 E3 Lab</a>
+</body>
+</html>

@@ -36,7 +36,7 @@
     <div class="dots">${t.slides.map((_, i) => `<i class="${i === slideIdx ? 'on' : ''}" data-i="${i}"></i>`).join('')}</div>
     <div class="row" style="justify-content:center"><button class="btn small" id="prev">→ السابق</button><b>${slideIdx + 1} / ${t.slides.length}</b><button class="btn small yellow" id="next">التالي ←</button></div>
     ${study ? `<div class="card" style="margin-top:14px"><h4>🎤 قول كده (≈ دقيقة)</h4><div class="say">${esc(s.say)}</div><button class="btn small" id="listen">🔊 اسمعها</button>
-    <h4>📖 بالعربي</h4><p>${s.ar}</p>
+    ${s.ar ? `<h4>📖 بالعربي</h4><p>${s.ar}</p>` : ''}
     <h4>❓ «ليه؟» اللي ممكن تتسأل فيه</h4>${s.why.map(w => `<details class="qrow"><summary>${esc(w[0])}</summary><div class="say">${esc(w[1])}</div></details>`).join('')}</div>` : '<p class="tip" style="text-align:center">وضع العرض: اتكلم من غير ما تبص على النص 😎. غيّر لوضع المذاكرة عشان تشوف الإجابة.</p>'}`;
   }
 

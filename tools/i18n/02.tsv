@@ -1,0 +1,328 @@
+c32d977|Interactive lab B – E3 Lab
+863a178|Interactive <span class="mark">lab B</span>
+d13c84c|5 small experiments that make the theory visible: DR, PCA, overfitting, Hotelling on NASA data, and the classification threshold.
+52b979f|⚖️ 1) Data reconciliation by hand
+08f0703|A network of 5 streams (splitters): <code>x1 = x2 + x3</code> and <code>x3 = x4 + x5</code>. True values (in the simulation): <b>100, 60, 40, 25, 15</b>. Change the measurements and σ, add a <b>gross error</b> to a stream and see what happens.
+426f378|Stream with a gross error
+54c6528|Size of the gross error
+f86f315|🎲 New random measurements (according to σ)
+8e91420|📈 Try 3000 times
+a590ec7|🔬 2) PCA on two-variable data
+cee62dd|Data (x1, x2) correlated with degree ρ. The red axes are PC1/PC2 (length = 2σ). Try <b>ρ = 0</b> (no correlation ⇒ PCA is pointless), and <b>change the scale of variable 2</b> with and without standardize.
+e298156|Correlation ρ
+9c39295|Scale of variable 2 (×)
+3d7c3ae|📊 Real PCA: CCGT data (four variables)
+0e360af|📉 3) Overfitting: polynomial degree vs number of samples
+f177e09|The true function is a smooth curve + noise. We fit a polynomial of degree d. Watch the <b>training RMSE</b> (always goes down) and the <b>test RMSE</b> (goes up again).
+5fc705f|Model degree d
+07311a7|Number of training samples n
+e62a41c|Noise σ
+fc2be4a|🎲 New sample
+5301f7e|✈️ 4) Hotelling / Mahalanobis on C-MAPSS data
+6714ee0|The points are the <b>scores on the first two PCs</b> for a sample (600 points) of FD001 engines (computed from NASA data). The <b>ellipse</b> is the Hotelling limit built on the <b>long</b> class (normal) with <b>χ² with two degrees of freedom</b>. Change the outlier level and see who falls outside.
+6884054|🎚️ 5) Classification threshold: confusion matrix and ROC
+656fe51|A healthy machine (<b>N(0,1)</b>) and a faulty one (<b>N(d,1)</b>) on a single signal. Choose a threshold and look at the metrics. Change the <b>cost of FN</b> and see how the best threshold moves.
+874e135|Separation of the two classes d
+e5ffbab|Fraction of faulty machines
+7ae2f88|FN cost ÷ FP cost
+f7529f2|Measurement y
+45cc96a|σ
+1f81c6f|y (with the error)
+bf30479|x̂ (after DR)
+bbd8532|Adjustment y − x̂
+2ad6e64||adjustment| ÷ σ_adjustment
+f09b959|σ before
+f2ff23e|σ after
+ce7d3d4|Passed ✔
+6f631b2|Failed ✘
+8100ec4|}</b><span>Global test</span>
+4ff370e|Without a gross error γ is usually below 5.99, and σ after DR is <b>smaller</b> than before for every stream (even x2, x4, x5, which have an alternative from the constraints).
+e9cdecc|The gross error is small compared with σ, so the test <b>did not detect it</b> (missed detection). Make the error bigger.
+89451b6|The test failed ⇒ there is a gross error. But note the <b>smearing</b>: the error was in ${NAMES[gi]} but the adjustments spread to other streams, so it is not easy to know from the numbers alone which one is wrong.
+39d6882|<b>3000 simulations</b> (true values known): the test failed in <b>${(fail / N * 100).toFixed(1)}%</b> of the runs (it should be ≈ 5% if there is no gross error).
+5c9eacd|RMSE from the truth — before: <span class="ltr">${a.map(v => fmt(v, 2)).join(
+53a84e4|)}</span> — after DR: <span class="ltr">${b.map(v => fmt(v, 2)).join(
+a030e3e|DR reduced the error for every stream.
+1143202|With a gross error, DR spreads it (smearing), so some healthy streams become worse than before.
+8b35fea|<b>${fmt(ex * 100, 1)}%</b><span>PC1 variance</span>
+eb1990d|<b>${fmt(((ang % 180) + 180) % 180, 0)}°</b><span>PC1 direction</span>
+371a5ab|<b>ρ ≈ 0:</b> the two variables are uncorrelated ⇒ λ1 ≈ λ2 (≈50% each) ⇒ no direction is worth keeping. This is what the lecturer meant: PCA on random data is meaningless.
+81c97bc|<b>Without standardize:</b> variable 2 was multiplied by ×${scl}, so PC1 points almost along it (PC1 variance = ${fmt(ex * 100, 1)}%), although it is only a change of units! Turn Standardize on and see.
+1cb1294|ρ = ${rho.toFixed(2)}: the higher the correlation, the more PC1 takes (${fmt(ex * 100, 1)}%), so we can drop PC2 (usually noise).
+5e41e73|AT (ambient temperature)
+1587cf7|AP (pressure)
+743d79a|RH (humidity)
+b1389e4|9568 hours of full-load operation. The four variables (without PE) after standardize:
+637df34|Explained variance
+a87a1d8|PC1 (${(c.pca.expl[0] * 100).toFixed(0)}%) = a “temperature/vacuum” indicator, because AT and V are highly correlated (correlation ${c.corr[0][1]}). The first two PCs = ${((c.pca.expl[0] + c.pca.expl[1]) * 100).toFixed(0)}%. Note that AP and RH have a weaker but not negligible effect.
+a2d0875|Truth
+d1d7369|Model
+2d8d24d|● Training
+54e446e|<b>${fmt(tr, 3)}</b><span>training RMSE</span>
+628540a|<b>${fmt(te, 3)}</b><span>test RMSE</span>
+899f1f0|<b>${best}</b><span>best degree (test)</span>
+f762b87|<b>${s.toFixed(2)}</b><span>noise σ (about the lower limit)</span>
+59ffdf5|<b>Underfitting:</b> the model is too simple, both errors are high (bias).
+66a9c1d|<b>Overfitting:</b> the training error went down but the test error went up — the model is memorising the noise (variance). Increase n and see the problem ease.
+7ceae2f|Close to the best degree: a balance between bias and variance. Note that the test RMSE will not go below σ.
+59de6a8|Class
+47e694b|Number of points in the plot
+03997c9|Outside the limit (plot)
+197cc75|Outside the limit (all data, 20631 points)
+55c8a28|At ${hotP * 100}% any point with d² &gt; ${th.toFixed(2)} is an outlier. Most of the <b>urgent</b> points (near failure) are outside, and almost none of the <b>long</b> ones (normal) — as expected, since the limits were built on them. The lower the outlier %, the wider the limits: fewer false alarms but later detection.
+c682096|Healthy
+c5b4537|Faulty
+a944fa6|Optimal T*
+295feaa|Per 1000 machines
+7858861|Says “fault”
+1d06469|Says “healthy”
+86f2ed9|Actually faulty (${P})
+5ba64bc|Actually healthy (${Ng})
+5194d3b|<b>${bt.toFixed(2)}</b><span>cost-optimal T*</span>
+58ea4aa|Notice the trap: when faults are rare (${(pi * 100).toFixed(0)}%), <b>Accuracy</b> can be very high (${((TP + TN) / N * 100).toFixed(0)}%) even if few faults are detected. That is why we follow <b>TPR, Precision and F1</b>, not Accuracy alone. And the higher the FN cost, the more T* moves left (higher sensitivity, more false alarms).
+807ae4e|Increase the FN cost and watch T* move left: we accept more false alarms so as not to miss a fault.
+2a76e24|💡 Example
+8f0f773|Part B lessons – E3 Lab
+3c0598a|<span class="mark">Part B</span> lessons
+dded548|8 lessons covering Prof. Sorce’s lectures (B1 → B5) + the additional files. Read, then answer the check questions. When you get them <b>all right</b> the lesson is marked ✅.
+0c914a8|← Previous
+dbdee6f|Next →
+d754258|Monitoring: the idea and the design (B1)
+b76c8f1|Monitoring in simple words
+843f137|You <b>measure</b> something, <b>compare it with what is expected</b>, and take a <b>decision</b> (maintenance, change of operation, alarm). The big goal: find the problem while it is still a <b>fault</b>, before it becomes a <b>failure</b>.
+6cf7339|The three maintenance strategies
+0336261|Type
+ea628ae|Idea
+6171fca|Drawback
+de2c846|No maintenance until it breaks
+d7f8048|Sudden stop, danger and high cost
+a4b599d|Preventive (time-based)
+e8c9989|At fixed intervals (hours/flights), whatever the condition
+59f8fb1|Replaces parts that are still healthy
+bc3dae3|You repair when the <b>condition</b> says so
+b34170d|Needs measurements and a monitoring system (which has a cost)
+f8135a3|Example in the slides: preventive maintenance every 120 flights against condition-based maintenance at 90% of life = a saving of about <b>36.7%</b>, but the cost of the monitoring system itself must be subtracted.
+b2db89b|<b>P-F interval:</b> the time between the moment the fault becomes <b>detectable (P)</b> and the <b>failure (F)</b>. You must measure more often than that, or you will miss it.
+361830f|Intermittent or continuous?
+390b8ea|<b>Intermittent:</b> a check every so often (e.g. storage tank inspection at intervals according to API 653). <b>Continuous:</b> permanent measurement with alarm limits (e.g. CEMS for emissions). The choice depends on how fast the condition degrades, the cost of measuring and the severity of the consequences.
+7ace969|The first rule: make the KPIs comparable
+739a954|A machine’s efficiency at 10°C is not the same as at 35°C. You must <b>correct to reference conditions</b> (or correct the new-and-clean baseline to the actual operating conditions) before comparing. Otherwise the alarm is caused by the weather, not by a fault.
+cea843b|The control system can hide degradation!
+924c0e3|If an exchanger gets fouled, the controller opens the valve more and keeps the setpoint, so the controlled variable <b>looks healthy</b> and the degradation is hidden. That is why we also watch the <b>manipulated variables</b>, such as the valve opening. (Examples in the slides: combined cycle GT/ST and the steam turbine reheater.)
+6b4ee1d|The monitoring model: observer + residual
+3f6adfb|The model says “you should read this much”, and the residual is the difference. If r is larger than a threshold ⇒ something is wrong.
+1e0370a|Knowledge-based (physical)
+f78c212|Needs
+92adc4d|Knowledge of the system (equations)
+dfb86da|A sufficient database
+c409b10|Advantages
+1da5248|Generalises beyond the data range, physical explanation
+2571fd1|Fast to build, no physics needed
+497258e|Drawbacks
+561ff59|Modelling effort, assumptions
+06726b8|Generalises only inside the training range, no explanation
+0aded50|In DOE you <b>control</b> the variables (C), replicate, randomise (randomization) and split into blocks. In monitoring you <b>only observe</b>: the operating conditions come as they are, with noise (N) and uncontrolled variables. So you must ask: <b>do the data cover all the cases I care about?</b>
+14d9225|Checklist for designing a monitoring system
+f4c4221|What are the failure modes and the loss they cause?
+c3529e9|Which KPIs / descriptors reveal them?
+4c3e3d3|The sensors, their uncertainty and their cost
+41d5da5|Measurement frequency (continuous/intermittent) relative to P-F
+fbfc0ce|Comparability (correction for conditions)
+a97af8f|The model / baseline and the threshold
+aa87c39|The action taken when an alarm is raised
+d29a662|What is the difference between fault and failure?
+f5c853d|A fault is a state (degradation); a failure is the event that ends the ability to perform
+bab8bed|They are the same
+0ea42f1|A failure is a state and a fault is an event
+e3efe5d|According to ISO 13372: failure is an event, fault is a state. The goal is to detect the fault to prevent the failure.
+a3eceec|Why must we correct the KPI to reference conditions?
+ab54841|So that the comparison is fair and the effect of the weather is not confused with the effect of a fault
+63c4714|Only to improve accuracy
+6a9a8cd|To reduce the number of sensors
+34844d4|The first rule in B1: make them comparable.
+295c68b|Why can the control system hide degradation?
+b87c52f|Because it compensates (e.g. opens the valve more), so the controlled variable stays healthy
+ca05a1c|Because it stops the measurement
+69865b4|Because it changes the sensor
+4087458|We must also watch the manipulated variables.
+cffa18c|The main difference between DOE and process monitoring?
+9a085be|In DOE you choose the operating points; in monitoring you only observe
+08fab47|DOE measures and monitoring does not
+58af08e|There is no difference
+85505ed|That is why we must make sure the data cover the cases we care about.
+660cd91|Terminology and fault detection and diagnosis (B2)
+5af2b22|ISO 13372:2012 terminology
+7c9fbf3|Term
+dbe1a9f|Meaning
+ff5828c|Gathering data that indicate the state of a machine
+7456707|Examining symptoms to determine the nature of the fault (type, location, size)
+9459026|Failure (event) / Fault (state)
+2709898|Termination of the ability to perform / a degraded state that may lead to failure
+ccd7a70|The change in fault severity over time
+c327161|A feature derived from measurements (e.g. vibration RMS)
+84d1d90|A value or set of descriptors representing normal behaviour in the different operating states
+c9c7a0e|A characteristic parameter of a signal giving information about a state
+1549ced|A sign can be: an <b>absolute value</b> (vibration), a <b>time derivative</b> (slow degradation with a known mechanism), a <b>step change</b> (an event) or <b>oscillation</b> (loss of repeatability / control accuracy).
+5d4e4a7|The three FDD phases
+2438850|1) Detection      : is there a fault or not?
+37a0451|2) Identification : which fault? (isolation)
+91bc6ab|3) Diagnosis      : what is the cause?
+c378671|The whole idea rests on <b>redundancy</b>: dependence between variables = extra information. We replace <b>hardware redundancy</b> with <b>software redundancy</b> (a model).
+35733c1|Then <b>prognostics</b>: predicting the remaining useful life (RUL), which needs degradation data or a degradation model.
+87c9dce|The ten characteristics of a good diagnostic system
+5347d18|<b>Quick detection</b> (against false alarms)
+5cf861f|<b>Isolability</b>: distinguishes between faults
+bc893fc|<b>Robustness</b> to noise and uncertainty
+2993542|<b>Novelty identifiability</b>: detects abnormality even if unknown
+9113f48|<b>Explanation facility</b>: explains to the operator
+7f8941d|Low <b>modelling requirements</b>
+7ca086e|Reasonable <b>storage/computation</b>
+a319ca7|The main trade-off: speed (1) against robustness (3) against false alarms. No system wins on everything.
+d676bc4|The three types of failure
+2fb66f1|<b>Gross parameter changes</b>: a model parameter changes (e.g. fouling changes the heat transfer coefficient)
+7fd6e86|<b>Structural changes</b>: a change in the process itself (stuck valve, leaking pipe, controller failure)
+be5f952|<b>Sensor/actuator malfunction</b>: the sensor or actuator itself is wrong
+efa7e42|Diagnostic methods (taxonomy)
+f5748fa|Family
+44015bf|Examples
+4cdaaab|Mathematical/physical model + residuals
+dc12887|Rules and expert knowledge
+a9ea354|Historical data
+f33a5e7|<b>Case-based reasoning</b> = 4R: Retrieve (get a similar case) → Reuse → Revise → Retain (store the new case).
+0d6b472|A baseline is…
+483d371|A set of descriptors representing normal behaviour in the different operating states
+426a0db|The threshold value
+723cdb3|The latest reading
+f95d200|The ISO 13372 definition.
+7020813|What is the difference between detection and identification?
+4f9825d|Detection: is there a fault? — Identification: which fault?
+6cec810|Identification comes before detection
+9b1302d|The three phases: detection → identification → diagnosis.
+3738fa2|FDD is based on…
+5189f1c|redundancy (extra information from the dependence between variables)
+6e7579c|only adding more sensors
+a0abfee|removing correlated variables
+d2916d6|Hardware redundancy is replaced by software redundancy.
+3c34566|A leaking pipe and a stuck valve belong to which type of failure?
+9fab842|A change in the process itself.
+0e10fcc|The novelty identifiability property means…
+8f16713|detecting an abnormal condition even if its cause is unknown
+0fbd099|learning a new fault automatically
+3b876c1|explaining the cause
+16fadec|Very important with unsupervised methods.
+af6df69|Data reconciliation: the theory (B3)
+0242251|The problem: measurements lie (a little)
+1a9cf63|y = x + ε       (y measured, x true, ε error)
+a979fa0|<b>Random error:</b> small noise with zero mean. <b>Gross error:</b> bias/drift/broken sensor/unaccounted leak.
+56364cd|If the device has <b>conservation equations</b> (mass/energy) and the measurements do not satisfy them, there is an error. DR corrects the measurements as little as possible so that they do.
+cffe220|DR as a minimisation problem
+2000339|Σ = variance of the measurements. The weight Σ⁻¹ means: <b>we trust the accurate sensor more</b> (it is adjusted less) and adjust the poor sensor more.
+c0969e1|The linear solution (Lagrange multipliers)
+a4484a5|When the constraints are linear, <code>F x = 0</code>:
+7e90aa6|S̄ = Σ − Σ Fᵀ (F Σ Fᵀ)⁻¹ F Σ         (variance after correction)
+ae85b11|<b>The big benefit:</b> S̄ ≤ Σ always. So DR <b>reduces uncertainty</b>. That means you can use cheaper sensors + DR instead of expensive ones (exactly the kind of exercise the lecturer suggested).
+2dd1b82|Gross error detection (GED)
+9612b47|r = F y                (constraint residual)
+60e9a83|V = F Σ Fᵀ            (its variance)
+38630e0|<b>Global test:</b> if γ is larger than the χ² value at 95% ⇒ there is probably a gross error. Note: the test says “something is wrong”, <b>not where</b>.
+c706c16|To find the location: <b>serial elimination</b> (remove one measurement at a time and see which lowers γ most), or a test per measurement.
+f8fce78|<b>Smearing effect:</b> after correction, the gross error of one sensor spreads over the other sensors linked to it by the constraints, so the true location is hidden. This is the hardest point in GED.
+0b59a74|Variable classification
+7842fcb|Does DR correct it?
+4ccbd34|Measured and has an alternative from the constraints
+ab52a81|Yes (and reduces its variance)
+11dd513|Measured but with no redundancy
+dfc9651|No, there is no extra information
+70c8424|Not measured but computable from the constraints
+8b6bbf4|It is calculated
+59830df|Not measured and not computable
+d4ab15f|Impossible
+e525124|The computational trick: split the matrix <code>A = [A_m  A_u]</code>, take the <b>QR</b> of A_u and build a <b>projection matrix P</b> that removes the unmeasured variables (P A_u = 0). We are back to a problem in the measurements only.
+f0d1ee1|When the constraints are not linear (energy equations)
+991ffed|We linearise at each iteration and solve a <b>QP</b> (<code>quadprog</code> with H = 2Σ⁻¹) ⇒ <b>SQP</b> (Sequential Quadratic Programming). The paper/lecture also presents a <b>novel technique</b>: a least-squares formulation solved with <b>Levenberg–Marquardt</b>, which is faster (in a gas turbine study: CPU time 0.26 s against 1.9–2.4 s for the traditional one).
+15cd0cb|Additional files in the folder
+cc92841|<b>Tong &amp; Crowe, AIChE J. 1995:</b> uses <b>PCA</b> on the variance of the residuals to detect gross errors. Its tests are sharper than the univariate and chi-square ones, detect small errors, and analyse the contribution of each variable to find the faulty sensor.
+44a323b|<b>“DR molto buono sintetico”:</b> a chapter of a PhD thesis on <b>RTO</b>: the loop is steady-state detection → DR + GED → update of model parameters → optimisation → applying the setpoints. So DR is one part of a longer chain.
+8711635|What does DR minimise?
+72f3770|The sum of squared adjustments weighted by Σ⁻¹, subject to the constraints
+38fdd1b|The number of sensors
+c42f8cb|The χ² value
+19e9627|Why is the more accurate sensor adjusted less?
+8a0dec2|Because its weight 1/σ² is larger in the objective function
+feba4fd|Because it is locked
+10a1052|Because it is closest to the source
+110f63e|We trust the accurate one more.
+862c03f|Degrees of freedom of the global χ² test =
+96e0d77|rank(F) = the number of independent constraints
+7b7e814|The number of measurements
+29b9642|The number of measurements minus 1
+2b8f355|If the global test passes (γ below the limit), we can say…
+3bf72a1|there is no statistical evidence of a gross error (no guarantee there is none)
+911f322|there is certainly no gross error
+74f3936|all sensors are accurate
+c752fc3|A small error may go undetected, and smearing makes location harder.
+575f667|What is smearing?
+32f2549|The error of one sensor is spread over the other sensors after correction
+5d11d4f|Smudging of the plot
+b66f2ab|A shortage of sensors
+c844793|Because the constraints link the measurements together.
+ae2642c|A measured but non-redundant (just determined) variable: what does DR do to it?
+8cd4a60|It does not correct it, because there is no extra information
+6725538|It reduces its variance a lot
+3de4f3c|It removes it
+debad3a|Correction needs redundancy.
+e01899d|Why do we use SQP for energy?
+9b15b74|The constraints are nonlinear, so we linearise at each iteration and solve a QP
+f63900d|Because it is always more accurate
+b667190|Because quadprog is compulsory
+d3b77d6|The linear Lagrange solution applies to linear constraints only.
+32f3c75|Practical DR: a manual example + the VDI 2048 exercise
+f0a2741|A small example by hand (3 streams)
+17bf7c9|A splitter: <code>x1 = x2 + x3</code> ⇒ <code>F = [1 −1 −1]</code>. Measurements <code>y = (101, 52, 45)</code> with σ = (2, 1, 1).
+2958db2|γ = r² / V = 16/6 = 2.67   &lt;  3.84 (χ²,1 dof, 95%)  ⇒ acceptable
+3d88921|S̄₁₁ = 4 − 16/6 = 1.33   (σ̄₁ = 1.15 instead of 2)
+9712b40|The least accurate sensor (σ=2) was adjusted most (2.67) and its variance dropped most. You can easily try these numbers in Lab B.
+7814a44|The VDI 2048 exercise (steam plant)
+83d24dd|<b>11 measured variables</b> and <b>4 balances</b> (mass and energy) ⇒ <b>4 degrees of freedom</b> for the χ² test (limit 9.49 at 95%).
+70d3987|The data are given as a <b>95% confidence interval</b> for each measurement, so we convert: <code>σ = CI / 1.96</code>.
+5fd2a9f|The constraints are nonlinear (energy) ⇒ SQP, and the linear Lagrange solution is used as a check in the linear case.
+765ae60|The code (file <code>New Text Document.txt</code> in folder B2)
+bd6d6c5|Defines the constraints <b>symbolically</b> and computes the Jacobian A.
+3cca309|<b>Variable classification</b> with QR (redundant / observable …).
+8d3342c|<b>SQP loop</b>: at each iteration it linearises the constraints and calls <code>quadprog</code> (H = 2Σ⁻¹) until the change becomes small.
+1e55512|Comparison with the <b>Lagrange solution</b> for the linearised case.
+b4778ed|<b>χ² test</b> with a table of limits by degrees of freedom: <code>[3.84, 5.99, 7.81, 9.49 …]</code>.
+889d404|A table of <b>CI before/after</b> and the distributions of the corrected measurements (the CI gets narrower).
+eba3b8d|If you want to present this as your oral exercise: start with <b>“why 4 degrees of freedom?”</b>, <b>“how did σ come from the CI?”</b> and <b>“why did the CI narrow?”</b>, and answer them before you are asked.
+7629e5e|DR exercise ideas from the lecturer (Lecture 6)
+5e9a25f|Propose a <b>problem</b> (a flow network) and solve it.
+b17c1a6|<b>Compare different measurement setups</b>: what is their effect on uncertainty?
+c89cf4c|The trade-off: <b>accurate and expensive sensors</b> against <b>cheaper sensors + DR</b>.
+4d9094c|In the manual example, the value of γ =
+ecd7e6e|Why 4 degrees of freedom in VDI 2048?
+1c9ab23|4 independent balances (rank = 4)
+2c5592e|Because 11 − 7
+08629e8|An arbitrary choice
+21bccf9|Degrees of freedom = the number of independent constraints.
+9f4722a|σ from a 95% confidence interval:
+674a280|In the SQP loop, quadprog is called…
+fd83259|at every iteration, after linearising the constraints
+e79653d|once at the end
+5a463a7|only if the test fails
+764f50a|We iterate until the adjustment stops changing.
+305a236|Monitoring strategy + fault simulation + statistics (B4)
+70351ce|Four detection methods: choose according to what you have
+30bc75e|Method
+f57273a|What it needs
+c877cc9|a) Follow the degradation mechanism
+90e1de9|A model + knowledge of the fault
+a2c6a65|A model
+b7308f0|c) Compare with similar past cases
+0f7bd1b|A database <b>with labels</b> (supervised)
+ff8ed4c|d) Early warning of any abnormality
+fd034e8|A database <b>without labels</b> (unsupervised)
+b8a68ae|<b>Label</b> = the identifier of the fault. The choice depends on your knowledge: physics ⇒ a/b, classified history ⇒ c, unclassified history ⇒ d.
+4ce0b60|A problem: there are no fault data
+5698f5e|New devices have no fault history, and complete run-to-failure data are rare (companies keep them, and collecting them is expensive). The solution: <b>fault simulation</b> with a validated <b>grey-box</b> model ⇒ a labelled <b>synthetic database</b> ⇒ we can do supervised identification.
+ea6e75d|SOFC fuel cell example (Hexis Galileo)
+7935385|A 1-D grey-box model (+ a fluid dynamic model), with steady-state and dynamic <b>validation</b>.

@@ -1,0 +1,330 @@
+0ff68a0|The <b>F</b> statistic is computed as:
+b6f5620|SSB / SSW directly, without dividing by DF
+fe8bc60|You have 4 groups with 10 measurements each (total N=40). The <b>between</b> degrees of freedom are:
+b42bb45|DFB = k−1 = 3, and DFW = N−k = 36.
+da66897|If the computed F is <b>larger</b> than the critical value in the F-table at α=0.05, what do we do?
+4f0ab95|Reject H0 and say the means differ significantly
+6bd784b|Accept H0
+aecdb93|Repeat the measurements from scratch
+35e7fea|Increase α to 1
+585aa9b|Large F = differences between groups exceed the noise.
+9087b22|What is the <b>null hypothesis H0</b> in ANOVA?
+c76a4de|All group means are equal
+86da40b|All groups are different
+3309f57|The variance = zero
+33c1f88|A significance level α=0.05 means roughly:
+92f2702|a 5% chance of rejecting H0 when it is true
+614c66c|a 95% chance that H0 is wrong
+68bbcf2|a 5% chance the data are wrong
+4ccae84|the probability of F = 0.05
+4b4d8eb|α is the type I error rate.
+eac2f78|Measuring uncertainty: forward/backward and the Monte Carlo method
+37600c4|Lecture A3 – Uncertainty Quantification and Monte Carlo Simulation (part 1)
+dd19177|Layla told Karim: <q>Now we know the types of uncertainty. Let us measure it. There are two directions: <b>forward UQ</b>: we know the distribution of the inputs and pass it through the model to get the distribution of the outputs. And <b>backward (inverse) UQ</b>: we have output measurements and go the other way, estimating the inputs or model parameters (calibration). In our course we focus on forward.</q>
+8a4d780|<q>Within forward there are two families of methods: <b>intrusive</b>: we change the equations of the model itself (like Galerkin PCE). And <b>non-intrusive</b>: the model is a black box, we give it inputs and receive outputs (like Monte Carlo). There are also <b>sampling methods</b> (we draw samples) and <b>approximate methods</b> (we approximate the model by a plot or a series such as Taylor).</q>
+695cd8d|Karim: <q>Shall we start with the simplest?</q> Layla: <q>The nicest one: <b>Monte Carlo (MC)</b>. The steps: <b>1)</b> choose the distribution of each input. <b>2)</b> draw N random samples of the inputs. <b>3)</b> run the model for each sample to get N outputs. <b>4)</b> compute the mean, standard deviation and histogram of the outputs. As we did: R = 254.3 ± 263.8 euro/day.</q>
+32ce44a|<q>The secret of sampling is <b>inverse transform sampling</b>: draw u from a uniform U(0,1) and compute x = F⁻¹(u), which gives a sample from the distribution whose CDF is F. For a Normal we use <span class="f">randn</span> directly.</q>
+ac27f62|<q>The biggest advantage and drawback: <b>the convergence rate does not depend on the number of inputs</b>, but it is slow: the error decreases as <span class="f">O(N^−1/2)</span>. To halve the error you must multiply N by 4! That is why we keep asking: how many samples are enough? That is the next chapter.</q>
+97bce68|Forward UQ = inputs → outputs. Monte Carlo is a simple non-intrusive method with an O(N^−1/2) error independent of the number of inputs.
+f5b30e7|Propagating input uncertainty through the model to compute output uncertainty.
+a8bf035|Inferring the inputs or model parameters from measurements (calibration).
+c5e321e|A method that changes the equations or code of the model (e.g. Galerkin PCE).
+abedd0c|A method that uses the model as a black box (MC, regression PCE).
+176be5a|Methods based on random or planned samples.
+3dd701a|Methods that approximate the model (Taylor, RSA, PCE) instead of running it many times.
+1611d7a|Drawing random samples of the inputs, running the model on them and computing output statistics.
+bc72b83|x=F⁻¹(u) with u~U(0,1), to generate samples from any distribution.
+cc65d23|Numbers that look random but are produced by an algorithm (the rng seed makes them repeatable).
+627f8ad|The seed of the generator: the same seed = the same random sequence.
+1766645|The MC error decreases with the square root of the number of samples.
+f419b2f|Estimating the shape of the distribution from the samples.
+89fdb82|The number of MC samples (in your project: 5500 after the MSPE analysis).
+11571ef|If the function is nonlinear, E[g(Z)] ≠ g(E[Z]) (in your project: 254 against 176.5).
+bd304a6|What is the difference between <b>intrusive</b> and <b>non-intrusive</b> methods?
+d8ca9cf|Intrusive ones modify the model equations, non-intrusive ones use it as a black box
+9b2c054|Intrusive ones need no model
+1e9eb28|Non-intrusive ones need the equations solved from scratch
+884e96b|Monte Carlo is a non-intrusive example; Galerkin PCE an intrusive one.
+a6363f4|What does <b>forward UQ</b> do?
+190ebe9|Carries input uncertainty to the outputs
+9efad9e|Estimates inputs from outputs
+18e49cb|Improves the design
+53de347|Reduces the number of inputs
+027719c|The reverse direction is backward/inverse UQ.
+f620812|The convergence rate of classical Monte Carlo:
+03795ea|To halve the error you need 4 times the samples.
+d69d85a|In <b>inverse transform sampling</b> the sample x is computed as:
+5ef196e|x = F⁻¹(u) with u~U(0,1)
+d0f7353|We invert the CDF.
+ba0ba62|Which of the following is an advantage of <b>Monte Carlo</b>?
+e1df7a2|Its convergence rate does not depend on the number of inputs
+559ee61|It is very fast
+32ee991|It needs changes to the equations
+973334f|It is accurate with very few samples
+6ad3d27|Its advantage: simple, non-intrusive, with convergence independent of dimension (but slow).
+c63cb68|Why is the mean revenue from MC (254) larger than the revenue at the mean inputs (176.5)?
+5a98310|Because the model is nonlinear (v³) and is affected by high wind values: Jensen
+afbb995|Because of a bug
+d361e42|Because MC inflates numbers
+1c3aa92|Because the seed is wrong
+f63e622|E[g(Z)] ≠ g(E[Z]) for nonlinear functions; there is also the P_rated cap.
+fd4b47a|How many samples are enough? MSPE, quasi-MC and Latin hypercube + Exercise #1
+ae52aab|Lecture A3 (part 2) + Exercise #1 (the cantilever)
+f21526c|Karim ran MC with 100 samples and got a mean of 230, with 1000 samples 262, and with 5000 255 (illustrative numbers only). Uncle Mansour: <q>Which number should I believe?</q> Layla: <q>These numbers oscillate because the samples are random. We need to know the <b>smallest number of samples N that makes the error acceptable</b>.</q>
+e3cc190|<q>The tool: <b>MSPE – Mean Square Pure Error</b>. We run MC <b>K times (replications)</b> with the same N and compute the mean of each run x̄_j(N). Then: <span class="f">MSPE(N) = Σⱼ (x̄ⱼ(N) − x̄)² / (K−1)</span>, where x̄ is the overall mean. We repeat for increasing N (500, 1000, …) and plot MSPE against N: the curve goes down. We stop when √MSPE ÷ the estimate is below an acceptable limit (e.g. 2%). That is what we did: n = 5500.</q>
+64fd6c1|Karim: <q>Can I speed up the convergence?</q> Layla: <q>Yes, with <b>quasi-Monte Carlo</b>: instead of random numbers we use <b>low-discrepancy sequences</b> (Halton, Sobol) that cover the space evenly, so convergence is about <span class="f">O((log N)^d / N)</span>, faster than N^−1/2. There is also <b>stratified sampling</b>: we split the space into strata and sample from each. The best known is <b>Latin Hypercube Sampling (LHS)</b>: we split the range of each variable into N equally probable intervals, take exactly one sample from each and pair them randomly.</q>
+e6510ad|Then she gave them <b>Exercise #1</b>: a cantilever of length L = 100 in, width w=4 in and thickness t=2 in. Random inputs: <span class="f">R~N(40000,2000)</span> psi (yield stress), <span class="f">E~N(2.9e7, 1.45e6)</span> psi (Young’s modulus), <span class="f">X~N(500,100)</span> lbf (horizontal load), <span class="f">Y~N(1000,100)</span> lbf (vertical load). Outputs: the displacement D and the stress S. The task: a large MC run, the mean and standard deviation of D and S, then an MSPE analysis.
+5abb1f5|The equations: <span class="f">D = (4L³ / (E·w·t)) · √((Y/t²)² + (X/w²)²)</span> and <span class="f">S = 600·Y/(w·t²) + 600·X/(w²·t)</span>. Failure happens if D > D0=2.25 in or S > R. <b>Note:</b> in the class scripts MC.m and RSA_cantilever.m the mean of E is written as 2.97e7, while the exercise text and the comment inside the code say 2.9e7; keep the difference in mind if you compare your numbers with someone else’s.
+dc3f9a5|MSPE decides a sufficient N. Quasi-MC and LHS improve coverage. In the cantilever: 4 random inputs → MC → distributions of D and S.
+f8a69f3|Mean Square Pure Error: Σ(x̄j(N)−x̄)²/(K−1) over K MC runs; it measures how much the estimate oscillates with N.
+6485af9|A complete independent MC run with the same N, used to measure the oscillation.
+79a9b7e|Plotting MSPE against N to find the smallest number of samples with the required accuracy.
+478ba49|√MSPE ÷ estimate ≤ an acceptable ratio (2% in your project).
+6409f64|MC with regular sequences instead of random ones, converging faster.
+6732e0b|A sequence that covers the space evenly: Halton, Sobol.
+33688ba|Examples of low-discrepancy sequences.
+5f0132d|Splitting the space into strata and sampling from each to improve coverage.
+2dee8ff|N equally probable intervals per variable and one sample from each.
+7dc519a|Cantilever: a beam fixed at one end and free at the other; the exercise example.
+9ca5766|Yield stress: if S>R the beam fails.
+15016d6|The elastic modulus of the material (psi).
+3eb3ff5|The maximum allowed displacement = 2.25 in.
+92a0358|What is MSPE?
+436e97d|The mean squared deviation of the MC run means from the overall mean
+f077bd6|The sum of all samples
+ceffba5|The mean of the systematic errors
+d7ec290|The failure probability
+b58b69e|When we increase N in MC, the MSPE curve:
+9aefcce|goes down (less oscillation)
+8cbfd41|goes up
+2911746|stays constant
+d165fbe|oscillates by chance
+6e110ca|A more accurate estimate = less oscillation between runs.
+dc0d5bb|The advantage of <b>quasi-Monte Carlo</b> over MC:
+3c0fd36|Faster convergence (about O((logN)^d/N))
+d1d0248|It needs no model
+7ea3e02|It uses more randomness
+cfb7c11|It works only with one variable
+5c9fd47|Regular sequences cover the space better than random ones.
+39f1752|In <b>Latin Hypercube Sampling</b> with N samples we take:
+2883ef3|exactly one sample from each of N equally probable intervals of each variable
+282c559|N samples from one interval
+070f246|samples from the tails only
+5687016|samples from the start of the interval
+08ba7db|This guarantees even coverage of the range of each variable.
+f6aebff|In the Exercise #1 cantilever, the random variables are:
+f202799|R, E, X and Y
+638a2a0|w and t only
+8c2930f|L and D0
+3ca2e12|D and S
+323b2fd|w and t are fixed (4 and 2 in) in the first exercise, and L and D0 are constants.
+6ab432b|The failure condition of the cantilever:
+3ad85bc|D > D0 or S > R
+719b2a8|The beam is unsafe if the displacement or the stress exceeds its limit.
+afe74e6|How was the number of samples N=5500 in your project decided?
+0704950|By an MSPE analysis with the criterion √MSPE/estimate ≤ 2%
+1e4f5eb|A random number
+8053b6c|The largest possible number
+ffb288c|The normal distribution
+f57a6ed|We chose the first N that gives the required accuracy for the mean and standard deviation.
+f998e96|Approximate methods: RSA, Taylor and finite differences + Exercise #2
+fa28a30|Lecture A4 – Approximated Methods for UQ + Numerical differentiation + Exercise #2
+51cc0fb|Uncle Mansour complained: <q>MC runs the model thousands of times. What if one run takes an hour? We would be here for years!</q> Layla: <q>That is why we have <b>approximated methods</b>. Instead of running the model many times, we approximate it with a simple function around the mean of the inputs and compute the statistics directly from formulas. The best known is <b>RSA – Response Surface Approximation</b> (or Taylor-based).</q>
+0310a82|<q>The idea: the <b>Taylor series</b> of Y=g(Z) around the mean μ. First order: <span class="f">μ_Y ≈ g(μ)</span>. Adding the second order: <span class="f">μ_Y ≈ g(μ) + ½ Σ (∂²g/∂Zᵢ²)·νᵢ</span>, where νᵢ=σᵢ² is the input variance. For the variance, to first order: <span class="f">ν_Y ≈ Σ (∂g/∂Zᵢ)²·νᵢ</span> (assuming independent inputs). So each input contributes its sensitivity² × its variance.</q>
+05a1193|Karim: <q>And where do we get the derivatives if the model is code, not an equation?</q> Layla: <q><b>Finite differences</b>: we approximate the derivative with a small change of the input. <b>Forward</b>: <span class="f">(f(x+h)−f(x))/h</span> with accuracy <span class="f">O(h)</span>. <b>Backward</b>: <span class="f">(f(x)−f(x−h))/h</span> with accuracy <span class="f">O(h)</span>. <b>Central</b>: <span class="f">(f(x+h)−f(x−h))/(2h)</span> with accuracy <span class="f">O(h²)</span> (better). Fourth order: <span class="f">(f(x−2h)−8f(x−h)+8f(x+h)−f(x+2h))/(12h)</span> with accuracy <span class="f">O(h⁴)</span>, which is what the RSA_cantilever.m code uses. And the central second derivative: <span class="f">(f(x+h)−2f(x)+f(x−h))/h²</span>.</q>
+00efd95|<q>Choosing the <b>perturbation step h</b> is an art: too small gives <b>round-off error</b>, too large gives <b>truncation error</b> because Taylor is no longer adequate. In the lecture example, <span class="f">δ=1 with 1/Z2</span> gives a crazy result because the step goes beyond the valid region of the function. That is why in Exercise #2 we tried δ0 = 0.01, 0.1, 1 and 10 (as a fraction of the mean) and compared with MC. The class script RSA_cantilever.m uses step = 0.1 (10% of the mean) and comments that a step of 1 causes problems in the first derivative.</q>
+d16735a|<q>The advantage: very few model runs (e.g. 2 or 4 per input). The drawback: accuracy drops if the model is strongly nonlinear or the uncertainty is large, because Taylor assumes the function is nearly linear around the mean. And when the output distribution is not Normal (like the revenue of our turbine with the P_rated cap), it only describes the mean and variance.</q>
+f70a628|RSA = Taylor + finite-difference derivatives. Output variance = Σ(∂g/∂Z)²·ν. Choose a moderate h: not too small (round-off) and not too large (truncation).
+a41b1e1|Methods that compute output statistics by approximating the model with a simple function (Taylor, PCE).
+fa444f5|A Taylor approximation around the mean using the derivatives of the model.
+238b979|ν_Y ≈ Σ (∂g/∂Zᵢ)² νᵢ (independent inputs).
+da0b9f7|Estimating derivatives with a small change of the input.
+172eeb9|(f(x+h)−f(x))/h, accuracy O(h).
+b6d481b|(f(x)−f(x−h))/h, accuracy O(h).
+c0f4387|(f(x+h)−f(x−h))/2h, accuracy O(h²).
+66c8fd2|(f(x−2h)−8f(x−h)+8f(x+h)−f(x+2h))/12h, accuracy O(h⁴).
+d98ab2b|Error from neglecting the higher Taylor terms; it grows with h.
+071fb71|The computer’s rounding error; it grows when h becomes very small.
+1e42159|The size of the small change of the input used to compute the derivative (as a fraction of the mean).
+eb31f89|RSA assumes the model is nearly linear around the mean.
+f962831|First-order <b>variance propagation</b> says:
+0c0137c|Each input contributes the square of its sensitivity × its variance (for independent inputs).
+aada9e4|Which of these is the most accurate formula for the first derivative with step h?
+afe51c9|All have the same accuracy
+0a7060d|4th-order central is O(h⁴), ordinary central O(h²), and forward/backward O(h).
+8d4c305|If the step h is very small (e.g. 1e-14), the problem is:
+3e78f12|truncation error because Taylor is not adequate
+4eb5131|fast convergence
+002ace8|accuracy always improves
+4afb077|Subtracting two very close numbers loses the significant digits.
+dbf7c99|If h is very large (like δ=1 for 1/Z2), the main problem is:
+9d0badc|truncation error (the Taylor approximation is not valid)
+c7cb46e|the code is slow
+90e0a79|a negative probability
+ad621d6|A large step leaves the region where the function is nearly linear.
+dedf60b|The right number of model runs for RSA compared with MC:
+f1a778a|Very few (about 2–4 per input)
+1ff3447|Millions
+3c48ab9|The same as MC
+6afe544|No runs needed
+0268b15|We only need evaluations around the mean to compute the derivatives.
+c9c9be0|For which function will RSA be <b>inaccurate</b>?
+d0eed51|A strongly nonlinear one with large input uncertainty
+fc2954a|A linear one
+d06a14e|Inputs with very small uncertainty
+10070c9|A constant function
+8355401|Taylor assumes near linearity around the mean.
+a18ef77|The second-order mean μ_Y ≈ g(μ) + ½Σ g
+f9cae26|ν corrects what?
+4417960|The linearity bias (the difference between E[g(Z)] and g(E[Z]))
+dde8d38|Round-off
+c762c9d|Sampling
+bdde467|Failure
+b0720e2|The second term corrects for the curvature of the function (related to Jensen).
+9dd03ce|Polynomial Chaos Expansion: representation with orthogonal polynomials
+25ac4b1|Lecture A4 – Approximated Methods for UQ (part 2)
+efa1296|Layla opened a more powerful door for Karim: <q>Taylor relies on one point (the mean). But there is a method that covers the <b>whole distribution</b>: <b>Polynomial Chaos Expansion – PCE</b>. We write the output as a sum of polynomials in the random inputs: <span class="f">Y ≈ Σ cᵢ·Ψᵢ(Z)</span>.</q>
+92dc5e5|<q>The polynomials Ψᵢ form an <b>orthonormal basis</b>: orthogonal and normalised with respect to the input distribution. Each distribution has its own polynomials (the Askey scheme): <b>Hermite</b> for Normal, <b>Legendre</b> for Uniform, <b>Laguerre</b> for Gamma. The beauty is that once we know the coefficients cᵢ we get the statistics for free: <span class="f">mean = c₀</span> and <span class="f">variance = Σᵢ≥₁ cᵢ²</span>.</q>
+9bc21ef|Karim: <q>How do we get the coefficients?</q> <q>Two ways. <b>Intrusive (Galerkin projection)</b>: we substitute the representation into the original model equations and solve new equations for the coefficients; this needs code changes. And <b>non-intrusive</b>: we run the model on samples (or chosen points) and do a <b>regression</b> to compute cᵢ by least squares.</q>
+3db84ab|<q>An important point: with polynomial degree p and d inputs, the number of terms <span class="f">(p+d)! / (p!·d!)</span> can grow quickly (curse of dimensionality). So we choose a small p (2 or 3).</q>
+eba0c83|PCE represents the output as a sum of orthogonal terms. Mean = c0, variance = Σc². Galerkin = intrusive, regression = non-intrusive.
+08c0c1d|Representing the output Y as a sum cᵢΨᵢ(Z), where the Ψ are orthogonal polynomials.
+1286e20|A set of orthogonal functions with norm = 1 with respect to the input distribution.
+75fac5f|The suitable basis for a Normal distribution.
+282ccac|The suitable basis for a Uniform distribution.
+74e1450|The suitable basis for a Gamma distribution.
+28f51e6|The table linking each distribution to its polynomials.
+a9cf114|c₀ (the constant term coefficient).
+79257f9|The sum of squares of the other coefficients Σ_{i≥1} cᵢ².
+3376a47|Projecting the model equations onto the basis to solve for the PCE coefficients; needs model changes.
+6e65cb2|Estimating the coefficients by least squares from model runs.
+c466eb2|The highest degree kept in the PCE.
+f0054d1|The number of terms grows quickly with the number of variables and the degree.
+af2d0bc|In <b>PCE</b> with an orthonormal basis, the output mean equals:
+f0227c3|always zero
+24ea5d4|The other terms have zero mean because of orthogonality.
+5852326|The output variance in PCE:
+dc9a598|the sum of the squared coefficients from i=1 upwards
+00c36ce|the sum of the coefficients
+cda2e24|the product of the coefficients
+fa2885c|Var = Σ_{i≥1} cᵢ² if the basis is orthonormal.
+e197df8|The polynomials suited to a <b>Normal</b> input:
+025d171|Chebyshev only
+1600524|Which PCE method needs <b>changes to the model equations</b>?
+80912e8|Regression uses the model as a black box.
+2f7c4fb|The drawback of PCE when there are many inputs:
+87e90b4|The number of terms grows enormously (curse of dimensionality)
+d3dcc5b|It loses the mean
+5423556|It does not work with Normal
+d8159b8|The model must be linear
+f1cb441|The number of terms is (p+d)!/(p!d!).
+9d39935|Design of experiments (DoE): factorial, CCD and LHS
+09f9cf0|Lecture A5 – Design of Experiment and Robust Design (part 1)
+58cf749|Layla said: <q>To build a response surface we must choose the <b>experiment points</b> cleverly. Choosing them is called <b>DoE – Design of Experiments</b>. Each variable is called a <b>factor</b> and has <b>levels</b> (particular values).</q>
+a316bff|<q>The simplest design: <b>full factorial</b>: all possible combinations, so the number of experiments is <span class="f">N = ∏ Lᵢ</span>. For k factors with two levels: 2^k, with three: 3^k. Accurate but expensive. For k=4 and two levels: 16 experiments; three levels: 81.</q>
+bc74684|<q>If the cost is high we use <b>fractional factorial</b> (2^(k−p)): we take part of the experiments using a <b>generator</b> (e.g. D=ABC). The price is <b>aliasing</b>: two different effects become confounded and we cannot separate them. Each design has a <b>resolution</b> that tells which effects are confounded.</q>
+0f376f9|<q>If we need to capture quadratic effects, we use a <b>Central Composite Design (CCD)</b>: factorial points (2^k) + <b>axial</b> points (2k) + n0 centre points. The count: <span class="f">2^k + 2k + n0</span>. It has 3 types: <b>CCC (Circumscribed)</b>: axial points outside the cube (α>1); <b>CCF (Face-centered)</b>: axial points on the faces of the cube (α=1), the design used in the fuel cell hybrid; and <b>CCI (Inscribed)</b>: all points inside the range (axial points on the limits and a shrunk factorial). In Exercise #3 we used ccdesign with type=inscribed.</q>
+b75f979|<q>A last tool: <b>Latin Hypercube (LHS)</b> as a design: we split each variable into N intervals and take one point from each, spread evenly in the space. It gives any number of points you like, not tied to powers of 2 or 3. Adding factors is no problem. It is preferred with RSM for nonlinear models.</q>
+c2bfa04|Full factorial = ∏Lᵢ (expensive but complete). Fractional reduces the number but has aliasing. CCD = 2^k+2k+n0 and allows a quadratic. LHS is flexible in the number of points.
+ea2a256|Choosing, in an organised way, the points at which we run the model or experiment.
+508cb01|A variable involved in the experiment (an input).
+41905e2|A particular value taken by a factor (e.g. low/middle/high).
+19fba78|All combinations of the levels; N=∏Lᵢ.
+6eecd6c|k factors with two levels ⇒ 2^k experiments.
+db4b564|Part of the full factorial, to reduce cost.
+eafd998|A relation that says which column is generated as the product of other columns (e.g. D=ABC).
+7d068cb|Two effects confounded so that they cannot be separated.
+e403adf|Tells the level of confounding between main effects and interactions.
+98169d7|factorial + axial + centre points: 2^k+2k+n0 points.
+b7e6571|Points on the factor axes at ±α.
+c77def5|The middle point, repeated to estimate error and curvature.
+c8571ac|Circumscribed (outside the cube), Face-centered (on the faces α=1), Inscribed (inside the range).
+9a07fb4|N points such that each of the N intervals of each variable contains one point.
+56ffc1f|A design that covers the space evenly (e.g. LHS).
+e730485|The number of <b>full factorial</b> experiments for 4 factors with 3 levels each:
+b729e20|The number of CCD points for k=3 factors and n0=1 centre point:
+5ae6069|<b>Aliasing</b> in a fractional factorial means:
+9c4c940|two effects are confounded and cannot be separated
+324466f|accuracy increases
+a89cadf|centre points
+65e9917|repeating experiments
+68eeb76|It is the price of fewer experiments.
+db48865|In a <b>CCF</b> design the axial points are:
+9dd6044|on the faces of the cube (α=1)
+ae0eb6a|outside the cube (α>1)
+99678dc|at the centre
+912a69c|random
+e33f397|CCC is outside the cube, CCI inside the range.
+7a8c080|The advantage of <b>Latin hypercube</b> as an experimental design:
+408abbf|you can choose any number of points and cover the space evenly
+857a72f|it always gives 2^k points
+736a83c|it needs generators
+f374744|it does not cover the edges
+f077ed8|Unlike a factorial, whose number of points is fixed by the levels.
+3f23b45|A design that can estimate curvature (quadratic terms) efficiently:
+a11f5ec|2^k factorial with two levels only
+db539af|Fractional 2^(4−1) only
+27228f2|a single point
+4531cb5|With two levels there is no way to estimate x²; you need axial points or 3 levels.
+1faccb1|Response surface methodology (RSM) + Exercise #3
+c6b4496|Lecture A5 – RSM (Cavazzuti) + Exercise #3
+a1c2e34|After Karim ran the model at the DoE points, Layla said: <q>Now we fit on these points a <b>simple function</b> instead of the expensive model. This is called <b>Response Surface Methodology (RSM)</b>. That function is our <b>surrogate / metamodel</b>.</q>
+af0b3ba|<q>Forms of RSM: <b>linear</b>: <span class="f">y = b0 + Σ bᵢxᵢ</span>. <b>Bilinear</b>: adds interaction terms xᵢxⱼ. <b>Quadratic</b>: adds xᵢ². There is also the higher <b>cubic</b>. The number of coefficients of a quadratic with k variables is <span class="f">(k+1)(k+2)/2</span>. For k=4: 15 coefficients, so the number of points must be at least 15 (a fractional design with 8 points will not do).</q>
+776d8d5|<q>The coefficients are computed by <b>least squares regression</b>: we minimise the sum of squared differences between model and surface values. We judge the quality with <b>R²</b> (coefficient of determination): <span class="f">R² = 1 − SSE/SST</span>. If R² is close to 1 the surface is close to the data. But R² on the training data alone can deceive you (overfitting) when the number of coefficients is close to the number of points.</q>
+8739482|<q>In <b>Exercise #3</b> (cantilever): inputs R and E ±10% and X and Y ±20% around nominal. The task: generate a DoE in four ways (<span class="f">fracfact</span>, fullfact with 3 levels, ccdesign inscribed and lhsdesign with 20), run the model, fit a <b>linear surface for D</b> and a <b>quadratic one for S</b>, and compare R². The exercise itself warns that the fractional factorial may fail with the quadratic form for lack of points.</q>
+ff36f7a|<q>In the fuel cell hybrid application we used ANOVA to choose the form (the quadratic proved best), and the adjusted R² was between 0.9974 and 0.9997. Then we ran MC on the surface with 10⁶ samples, because running the original model (≈7000 seconds) 10⁶ times is impossible, while the surface takes ≈ 10⁻⁵ seconds.</q>
+5bee7e3|RSM = fit a simple function (surrogate) on DoE points by least squares and judge it with R². Do not use a form with more coefficients than points.
+e0fe150|Building an approximate function (surface) of the output in terms of the inputs from DoE points.
+82a23f5|Adds xᵢxⱼ terms.
+8b110d3|Adds xᵢ²; it has (k+1)(k+2)/2 coefficients.
+c04a13f|Adds third-degree terms.
+d5544d8|Estimating the coefficients by minimising the sum of squared errors.
+6e3efb6|The difference between the true model value and the surface value at a point.
+11568b9|Sum of Squared Errors: the sum of the squared residuals.
+dda9ed5|1−SSE/SST: the fraction of variation explained by the surface (0 to 1).
+335f3d0|R² adjusted for the number of coefficients, to avoid being fooled by extra terms.
+c33f26f|The surface matches the training points but does not generalise, usually because of too few points or too many coefficients.
+507c95e|Testing the surface on new points not used in the fit.
+483f0c9|The number of coefficients of a <b>full quadratic</b> surface in four variables:
+6b0d119|<b>R²</b> is computed as:
+cc2b425|The smaller the SSE, the closer R² is to 1.
+5d33834|If R² = 0.2 for an RSM surface, this means:
+6578570|the surface represents the data very poorly
+f37361f|the surface is excellent
+cb6bf68|the model is wrong
+9a715b7|there are many points
+d092f34|A low R² = the surface explains a small part of the variation.
+7df66ce|Why did the fractional factorial (8 points) fail for a quadratic model in 4 variables?
+0413887|The number of points (8) is less than the number of coefficients (15)
+e01a9ca|The model is slow
+bc1be8b|The points are far apart
+928e689|The R² is too high
+1c236d4|The number of points must be ≥ the number of coefficients.
+b549b63|Why do we build an RSM before MC in the fuel cell hybrid application?
+f4125d7|Because running the original model a million times is not feasible in time
+7f9294e|Because MC does not work on the model
+a430405|Because the surface is more accurate than the model
+e60922e|To reduce the inputs
+3753931|~7000 s for the original model against ~1e-5 s for the surface.
+2f3ca5f|The problem that can arise if we add many surface terms compared with the number of points:
+8712ce0|aliasing only
+5fd5ce6|The surface fits the noise instead of the trend.
+40d8e52|Deterministic optimization: gradient, line search, Newton and Nelder–Mead
+da4d6b2|Lecture A5 – Optimization (part 1: deterministic)
+b792762|Layla took Karim up a small mountain and said: <q>Imagine you are on a foggy mountainside and want to reach the lowest point of the valley. You cannot see the map, you only feel the slope under your feet. That is exactly <b>optimization</b>: we start from a point and move in a direction that decreases the objective f(x).</q>
+c0cb143|<q>The slope = <b>gradient ∇f</b>: the vector of partial derivatives, pointing in the direction of steepest ascent, so descent goes the opposite way, <b>−∇f</b> (steepest descent). The curvature = <b>Hessian H</b>: the matrix of second derivatives. An optimum (without constraints) requires <b>∇f = 0</b>, and H positive definite at a minimum.</q>
+83edf44|<q>Algorithms move iteratively: <span class="f">x_{k+1} = x_k + αₖ·dₖ</span>, where d is the search direction and α the step length. Choosing α is the <b>line search</b>, which satisfies the <b>Wolfe conditions</b>: (1) <b>sufficient decrease (Armijo)</b>: the step decreases f enough, (2) <b>curvature condition</b>: the slope after the step has decreased enough. An alternative is the <b>trust region</b>: we define a region where we trust a quadratic model and solve inside it.</q>
+bf21636|<q><b>Newton</b>: <span class="f">d = −H⁻¹∇f</span>, converges quadratically but needs the Hessian (expensive). <b>Quasi-Newton (such as BFGS)</b>: approximates H from the changes of the gradient. For functions without derivatives or with noise: <b>Nelder–Mead simplex</b>: we build a triangle (in 2D) or simplex and replace the worst vertex by reflection/expansion/contraction (derivative-free).</q>
+a070b6f|<q>A warning: we cannot rely on the local direction alone, because there are <b>local minima</b> (small valleys) other than the <b>global minimum</b>. So the method recommends combining: global exploration first, then local refinement (we will see).</q>
+77cc293|∇f=0 is the condition for a minimum. Newton is fast but needs the Hessian. Quasi-Newton approximates it. Nelder–Mead uses no derivatives. The Wolfe conditions control the line search step.
+8bd06d2|min f(x) subject to constraints g(x)≤0 and h(x)=0, with x within bounds.
+f3cec87|The vector of partial derivatives; the direction of fastest increase.
+b9f216e|The matrix of second derivatives; it describes curvature.
+915a878|A point where ∇f=0.
+ce7d6a3|The smallest value in a small neighbourhood / the smallest value in the whole domain.
+cd9f484|A matrix with all eigenvalues positive; a sufficient condition for a minimum.
+d72c888|Moving in the direction −∇f.
+59e6924|Choosing the step length α along a direction.
+3801f52|Two conditions for the step: sufficient decrease (Armijo) and curvature.
+d46c830|f(x+αd) ≤ f(x) + c₁α∇fᵀd: sufficient decrease.
+e84b7ea|Approximating the model in a limited region that we trust and solving inside it.

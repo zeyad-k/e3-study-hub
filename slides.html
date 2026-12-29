@@ -9,6 +9,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/lesson-examples.js"></script>
 <script src="assets/site-examples.js"></script>
+<script src="assets/lang.js"></script>
 </head>
 <body>
 <nav class="top"></nav>
@@ -63,7 +64,7 @@ function draw() {
   speechSynthesisStop();
   document.getElementById('slide').innerHTML = `<div class="card">
     <span class="tag violet">Slide ${cur + 1}</span><h2 class="ltr" style="margin-top:8px">${s.t}</h2>
-    <div class="tip">💡 ${s.ar}</div>
+    ${s.ar ? `<div class="tip">💡 ${s.ar}</div>` : ''}
     <div class="warn"><b>أرقام مفتاحية:</b> <span class="ltr">${s.keys}</span></div>
     ${s.img ? `<img class="fig" src="assets/img/${s.img}" alt="${s.t}">` : ''}
     <div class="say ${hidden ? 'hidden' : ''}">${s.say}</div>

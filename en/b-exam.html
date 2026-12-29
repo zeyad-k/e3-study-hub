@@ -1,0 +1,103 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Format of oral exam B – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<style>
+  .tl{display:flex;gap:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);margin:14px 0}
+  .tl div{padding:10px 12px;text-align:center;border-inline-end:3px solid var(--ink);font-weight:700;color:var(--on-accent)}
+  .tl div:last-child{border:0}
+  .tl small{display:block;font-weight:600;opacity:.85}
+  @media(max-width:640px){.tl{flex-direction:column}.tl div{border-inline-end:0;border-bottom:3px solid var(--ink)!important;flex:none!important}}
+  ol.sl li{margin:6px 0}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">🎓</span><h1>Oral exam <span class="mark">B</span></h1><p>Taken from Prof. Sorce’s <b>Lecture 6 QA</b> file. Read the format, then pick your topic and prepare 5 slides.</p></div>
+
+<div class="card yellow"><h3>⏱️ Format (about 30 minutes)</h3>
+<div class="tl">
+  <div style="background:var(--pink);flex:5"><small>5 minutes</small>Present a topic from the lectures (your choice, ≤ 5 slides)</div>
+  <div style="background:var(--yellow);flex:10"><small>10 minutes</small>Questions on the same topic</div>
+  <div style="background:var(--teal);flex:15"><small>Either</small>10 min exercise presentation + 5 min discussion<br>or 15 min of questions on another topic (chosen by the lecturer)</div>
+</div>
+<div class="tip"><b>✅ Confirmed in the last lecture (2/12/2026):</b> the exam is about 30 minutes. You choose a topic from the lessons and may present it in at most 5 slides, the lecturer asks about it, and then either an exercise of your choice that you discuss or another topic chosen by the lecturer. <b>No notes</b> in your hand. Book through the university portal and check the dates there.</div></div>
+
+<div class="card pink"><h3>🧠 What exactly does the lecturer want?</h3>
+<ul>
+<li><b>First part:</b> “a few small differences from what was done in class are enough, but <b>complete knowledge</b> is expected”.</li>
+<li><b>“What is important to know? Nothing! Everything, regarding the main topics.”</b> Examples are only a way to understand.</li>
+<li><b>Answer “why?” for every sentence you say.</b></li>
+<li><b>Expected question:</b> how would you apply your topic to monitoring?</li>
+<li>Knowledge is easy to get today; what matters is that you <b>can select the right information and know its source</b>.</li>
+<li><b>“If AI can do it better, why should I hire you?”</b> The answer: <b>awareness and transparency</b> (do you understand what you studied?), <b>designing and developing new procedures</b>, using advanced tools, handling the “right complexity” and uncertainty, and spotting the tool’s mistakes.</li>
+<li><b>Machine learning / regression:</b> a list of models does not interest him; <b>how they are used</b> and your critical view of the data do (e.g. random data with no correlation ⇒ is PCA useful? No).</li>
+<li><b>Extrapolation:</b> the advertising/sales example: we ask about 200$ while all the data are between 90 and 150$.</li>
+</ul></div>
+
+<h2>🎯 Pick the 5-minute topic</h2>
+<div class="card yellow"><p><b>Fully prepared:</b> the <a class="btn small yellow" href="b-pick.html">🎯 Pick your topic</a> page has 6 topics, each with 5 slides, an English script, a timed rehearsal, questions and an exercise. The four below are only quick outlines.</p></div>
+<p>Only 5 slides, so you need a topic <b>you can be questioned on for 10 minutes</b>. Here are 4 suggestions with slide outlines and “why?” questions.</p>
+
+<div class="card teal">
+<details open><summary>⚖️ Option 1: Data Reconciliation &amp; Gross Error Detection (the strongest: it is mathematical and you have code)</summary>
+<ol class="sl"><li><b>The problem:</b> y = x + ε, the measurements do not satisfy the balances.</li>
+<li><b>Formulation:</b> min (y−x)ᵀΣ⁻¹(y−x) s.t. f(x,u)=0, solved with Lagrange, and S̄ ≤ Σ.</li>
+<li><b>GED:</b> γ = rᵀV⁻¹r ~ χ²(rank), serial elimination and smearing.</li>
+<li><b>Variable classification</b> and the nonlinear case (SQP / least squares).</li>
+<li><b>Example + monitoring:</b> VDI 2048, smaller CI, cheap sensors + DR, limits of the method.</li></ol>
+<p><b>The “why?” you must know:</b> why Σ⁻¹? Why is the variance lower after DR? Why are the degrees of freedom = rank? Why does smearing happen? What if a measurement is just-determined? Why do we need steady state? How do I use it in monitoring (KPI and efficiency calculations from consistent measurements)?</p></details>
+
+<details><summary>🔬 Option 2: PCA and its use in monitoring</summary>
+<ol class="sl"><li><b>Why PCA:</b> many correlated variables, dimensionality reduction.</li>
+<li><b>Steps:</b> center/standardize → covariance → eigen → scores. λ and explained variance.</li>
+<li><b>Selection and interpretation:</b> number of PCs, loadings, scale sensitivity.</li>
+<li><b>Monitoring:</b> SPE/T², sensor validation, C-MAPSS with Hotelling (χ²).</li>
+<li><b>Limits:</b> linear, no physical meaning, needs correlation and a normal baseline.</li></ol>
+<p><b>Why?</b> Why standardize? Why eigenvectors of the covariance? Why are they orthogonal? How many PCs do you keep? Why can PCA fail? What is the difference between PCA and PCR?</p></details>
+
+<details><summary>🤖 Option 3: Data-driven models and model selection (over/underfitting)</summary>
+<ol class="sl"><li><b>Types:</b> classification / regression / clustering.</li>
+<li><b>Metrics:</b> R², adjusted R², RMSE, confusion matrix, ROC.</li>
+<li><b>Under/Overfitting:</b> bias-variance.</li>
+<li><b>Training/validation/test and CV</b>, and sample selection.</li>
+<li><b>ACC or CCGT example</b> + using the residual in monitoring + the risk of extrapolation.</li></ol>
+<p><b>Why?</b> Why is R² not enough? Why use the test set once? Why start with the simplest model? When is a physical model better than a data-driven one?</p></details>
+
+<details><summary>🧭 Option 4: Monitoring strategy and FDD (B1–B2 + B4)</summary>
+<ol class="sl"><li><b>Why we monitor:</b> maintenance strategies and P-F.</li>
+<li><b>Comparable KPIs</b> and the effect of control.</li>
+<li><b>Observer + residual model</b> and the FDD phases.</li>
+<li><b>Choosing the detection method:</b> a–d according to knowledge and labels.</li>
+<li><b>Fault simulation</b> (SOFC), the ten characteristics and their trade-offs.</li></ol>
+<p><b>Why?</b> Why correct the KPI? Why watch the manipulated variable? When do we use supervised vs unsupervised? Why do we need simulation?</p></details>
+</div>
+
+<div class="card violet"><h3>🛠️ The 10-minute exercise (if you choose it)</h3>
+<p>See the <a href="b-data.html"><b>exercise data</b></a> page: CCGT and C-MAPSS data and DR/PCA/Regression recipes with ready numbers. <b>Most important:</b> do not present anything you cannot defend with a “why?”.</p>
+<p>If the lecturer chooses the 15 minutes of questions: you are asked about a syllabus topic other than yours, so all the B lessons must be understood (start with the oral flash cards).</p></div>
+
+<div class="card green"><h3>✂️ Removed from the syllabus: Real-Time Risk Monitoring</h3>
+<p>The old Lecture 6 file had a <b>Lecture 8 (Industry 4.0 / digital twin / risk)</b>. In the last lecture the lecturer said he <b>removed it completely</b> from the syllabus because it was misunderstood in past exams. So you do not need to study it, and do not present anything outside the list of lessons.</p>
+<p class="tip">Also: <b>you are not asked to memorise slides</b>. You are asked to understand and explain in your own words, and to know well the data and the exercise you present. The summary and ready English sentences are on the <a href="english.html">English page</a>, and the full lecture order is in the <a href="roadmap.html">course map</a>.</p></div>
+
+<div class="card"><h3>✅ Checklist before the exam</h3>
+<ul>
+<li>I booked the exam date on the portal and checked its format (30 min, no notes).</li>
+<li>I chose the 5-minute topic, prepared 5 slides and tried saying them in exactly 5 minutes.</li>
+<li>I can answer “why?” for every sentence in them (practise with the <a href="b-cards.html">oral flash cards</a>).</li>
+<li>I prepared a sentence for “how do I apply this to monitoring?”.</li>
+<li>If I present an exercise: I know the limits of the data (the critical questions on the data page).</li>
+<li>Quiz B above 80%, and all lessons marked ✅.</li>
+</ul></div>
+<footer>This page is my summary of Lecture 6 QA and of what the lecturer said in the last lecture; it does not replace them.</footer>
+</main>
+</body>
+</html>

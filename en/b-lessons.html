@@ -1,0 +1,456 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Part B lessons – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/en/lesson-examples.js"></script>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+<div class="hero"><span class="mascot">📚</span><h1><span class="mark">Part B</span> lessons</h1><p>8 lessons covering Prof. Sorce’s lectures (B1 → B5) + the additional files. Read, then answer the check questions. When you get them <b>all right</b> the lesson is marked ✅.</p></div>
+<div class="row" id="chips" style="justify-content:center"></div>
+<div id="lesson"></div>
+<div class="row" style="justify-content:space-between"><button class="btn" id="prev">← Previous</button><button class="btn yellow" id="next">Next →</button></div>
+</main>
+<script>
+const L = [
+
+/* ───────── 1 ───────── */
+{ title: 'Monitoring: the idea and the design (B1)', icon: '🧭', html: `
+<div class="card pink"><h3>Monitoring in simple words</h3>
+<p>You <b>measure</b> something, <b>compare it with what is expected</b>, and take a <b>decision</b> (maintenance, change of operation, alarm). The big goal: find the problem while it is still a <b>fault</b>, before it becomes a <b>failure</b>.</p></div>
+
+<div class="card"><h3>The three maintenance strategies</h3>
+<div class="scroll"><table>
+<tr><th>Type</th><th>Idea</th><th>Drawback</th></tr>
+<tr><td>Breakdown (run-to-failure)</td><td>No maintenance until it breaks</td><td>Sudden stop, danger and high cost</td></tr>
+<tr><td>Preventive (time-based)</td><td>At fixed intervals (hours/flights), whatever the condition</td><td>Replaces parts that are still healthy</td></tr>
+<tr><td>Condition-based / Predictive</td><td>You repair when the <b>condition</b> says so</td><td>Needs measurements and a monitoring system (which has a cost)</td></tr>
+</table></div>
+<p>Example in the slides: preventive maintenance every 120 flights against condition-based maintenance at 90% of life = a saving of about <b>36.7%</b>, but the cost of the monitoring system itself must be subtracted.</p>
+<div class="tip"><b>P-F interval:</b> the time between the moment the fault becomes <b>detectable (P)</b> and the <b>failure (F)</b>. You must measure more often than that, or you will miss it.</div></div>
+
+<div class="card teal"><h3>Intermittent or continuous?</h3>
+<p><b>Intermittent:</b> a check every so often (e.g. storage tank inspection at intervals according to API 653). <b>Continuous:</b> permanent measurement with alarm limits (e.g. CEMS for emissions). The choice depends on how fast the condition degrades, the cost of measuring and the severity of the consequences.</p></div>
+
+<div class="card yellow"><h3>The first rule: make the KPIs comparable</h3>
+<p>A machine’s efficiency at 10°C is not the same as at 35°C. You must <b>correct to reference conditions</b> (or correct the new-and-clean baseline to the actual operating conditions) before comparing. Otherwise the alarm is caused by the weather, not by a fault.</p></div>
+
+<div class="card violet"><h3>The control system can hide degradation!</h3>
+<p>If an exchanger gets fouled, the controller opens the valve more and keeps the setpoint, so the controlled variable <b>looks healthy</b> and the degradation is hidden. That is why we also watch the <b>manipulated variables</b>, such as the valve opening. (Examples in the slides: combined cycle GT/ST and the steam turbine reheater.)</p></div>
+
+<div class="card"><h3>The monitoring model: observer + residual</h3>
+<div class="eq">residual  r = y_measured − y_model(inputs)</div>
+<p>The model says “you should read this much”, and the residual is the difference. If r is larger than a threshold ⇒ something is wrong.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Knowledge-based (physical)</th><th>Data-driven</th></tr>
+<tr><td>Needs</td><td>Knowledge of the system (equations)</td><td>A sufficient database</td></tr>
+<tr><td>Advantages</td><td>Generalises beyond the data range, physical explanation</td><td>Fast to build, no physics needed</td></tr>
+<tr><td>Drawbacks</td><td>Modelling effort, assumptions</td><td>Generalises only inside the training range, no explanation</td></tr>
+</table></div></div>
+
+<div class="card green"><h3>Process monitoring ≠ DOE</h3>
+<p>In DOE you <b>control</b> the variables (C), replicate, randomise (randomization) and split into blocks. In monitoring you <b>only observe</b>: the operating conditions come as they are, with noise (N) and uncontrolled variables. So you must ask: <b>do the data cover all the cases I care about?</b></p></div>
+
+<div class="card pink"><h3>Checklist for designing a monitoring system</h3>
+<ol><li>What are the failure modes and the loss they cause?</li><li>Which KPIs / descriptors reveal them?</li><li>The sensors, their uncertainty and their cost</li><li>Measurement frequency (continuous/intermittent) relative to P-F</li><li>Comparability (correction for conditions)</li><li>The model / baseline and the threshold</li><li>The action taken when an alarm is raised</li></ol></div>
+
+<div class="say">Monitoring means measuring, comparing with the expected behaviour, and deciding. The goal is to detect a fault before it becomes a failure. The first rule is to make the indicators comparable by correcting them to reference conditions.</div>`,
+quiz: [
+ { q: 'What is the difference between fault and failure?', o: ['A fault is a state (degradation); a failure is the event that ends the ability to perform', 'They are the same', 'A failure is a state and a fault is an event'], w: 'According to ISO 13372: failure is an event, fault is a state. The goal is to detect the fault to prevent the failure.' },
+ { q: 'Why must we correct the KPI to reference conditions?', o: ['So that the comparison is fair and the effect of the weather is not confused with the effect of a fault', 'Only to improve accuracy', 'To reduce the number of sensors'], w: 'The first rule in B1: make them comparable.' },
+ { q: 'Why can the control system hide degradation?', o: ['Because it compensates (e.g. opens the valve more), so the controlled variable stays healthy', 'Because it stops the measurement', 'Because it changes the sensor'], w: 'We must also watch the manipulated variables.' },
+ { q: 'The main difference between DOE and process monitoring?', o: ['In DOE you choose the operating points; in monitoring you only observe', 'DOE measures and monitoring does not', 'There is no difference'], w: 'That is why we must make sure the data cover the cases we care about.' }
+]},
+
+/* ───────── 2 ───────── */
+{ title: 'Terminology and fault detection and diagnosis (B2)', icon: '🏷️', html: `
+<div class="card pink"><h3>ISO 13372:2012 terminology</h3>
+<div class="scroll"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Condition monitoring</td><td>Gathering data that indicate the state of a machine</td></tr>
+<tr><td>Diagnostics</td><td>Examining symptoms to determine the nature of the fault (type, location, size)</td></tr>
+<tr><td>Failure (event) / Fault (state)</td><td>Termination of the ability to perform / a degraded state that may lead to failure</td></tr>
+<tr><td>Fault progression</td><td>The change in fault severity over time</td></tr>
+<tr><td>Descriptor</td><td>A feature derived from measurements (e.g. vibration RMS)</td></tr>
+<tr><td>Baseline</td><td>A value or set of descriptors representing normal behaviour in the different operating states</td></tr>
+<tr><td>Sign</td><td>A characteristic parameter of a signal giving information about a state</td></tr>
+</table></div>
+<p>A sign can be: an <b>absolute value</b> (vibration), a <b>time derivative</b> (slow degradation with a known mechanism), a <b>step change</b> (an event) or <b>oscillation</b> (loss of repeatability / control accuracy).</p></div>
+
+<div class="card teal"><h3>The three FDD phases</h3>
+<div class="eq">System ──► Observer(model) ──► Residuals
+1) Detection      : is there a fault or not?
+2) Identification : which fault? (isolation)
+3) Diagnosis      : what is the cause?</div>
+<p>The whole idea rests on <b>redundancy</b>: dependence between variables = extra information. We replace <b>hardware redundancy</b> with <b>software redundancy</b> (a model).</p>
+<div class="tip">Then <b>prognostics</b>: predicting the remaining useful life (RUL), which needs degradation data or a degradation model.</div></div>
+
+<div class="card yellow"><h3>The ten characteristics of a good diagnostic system</h3>
+<ol>
+<li><b>Quick detection</b> (against false alarms)</li>
+<li><b>Isolability</b>: distinguishes between faults</li>
+<li><b>Robustness</b> to noise and uncertainty</li>
+<li><b>Novelty identifiability</b>: detects abnormality even if unknown</li>
+<li><b>Classification error estimate</b></li>
+<li><b>Adaptability</b></li>
+<li><b>Explanation facility</b>: explains to the operator</li>
+<li>Low <b>modelling requirements</b></li>
+<li>Reasonable <b>storage/computation</b></li>
+<li><b>Multiple fault identifiability</b></li>
+</ol>
+<div class="warn">The main trade-off: speed (1) against robustness (3) against false alarms. No system wins on everything.</div></div>
+
+<div class="card violet"><h3>The three types of failure</h3>
+<ol><li><b>Gross parameter changes</b>: a model parameter changes (e.g. fouling changes the heat transfer coefficient)</li>
+<li><b>Structural changes</b>: a change in the process itself (stuck valve, leaking pipe, controller failure)</li>
+<li><b>Sensor/actuator malfunction</b>: the sensor or actuator itself is wrong</li></ol></div>
+
+<div class="card"><h3>Diagnostic methods (taxonomy)</h3>
+<div class="scroll"><table>
+<tr><th>Family</th><th>Idea</th><th>Examples</th></tr>
+<tr><td>Quantitative model-based</td><td>Mathematical/physical model + residuals</td><td>observers, parity space, parameter estimation</td></tr>
+<tr><td>Qualitative</td><td>Rules and expert knowledge</td><td>rule-based, fault trees</td></tr>
+<tr><td>Process-history-based</td><td>Historical data</td><td>ANN, PCA, Bayesian networks, case-based reasoning</td></tr>
+</table></div>
+<p><b>Case-based reasoning</b> = 4R: Retrieve (get a similar case) → Reuse → Revise → Retain (store the new case).</p></div>
+
+<div class="say">Fault detection answers "is there a fault?", identification answers "which fault?", and diagnosis answers "what is the cause?". All of them rely on redundancy between the process variables.</div>`,
+quiz: [
+ { q: 'A baseline is…', o: ['A set of descriptors representing normal behaviour in the different operating states', 'The threshold value', 'The latest reading'], w: 'The ISO 13372 definition.' },
+ { q: 'What is the difference between detection and identification?', o: ['Detection: is there a fault? — Identification: which fault?', 'They are the same', 'Identification comes before detection'], w: 'The three phases: detection → identification → diagnosis.' },
+ { q: 'FDD is based on…', o: ['redundancy (extra information from the dependence between variables)', 'only adding more sensors', 'removing correlated variables'], w: 'Hardware redundancy is replaced by software redundancy.' },
+ { q: 'A leaking pipe and a stuck valve belong to which type of failure?', o: ['Structural changes', 'Gross parameter changes', 'Sensor malfunction'], w: 'A change in the process itself.' },
+ { q: 'The novelty identifiability property means…', o: ['detecting an abnormal condition even if its cause is unknown', 'learning a new fault automatically', 'explaining the cause'], w: 'Very important with unsupervised methods.' }
+]},
+
+/* ───────── 3 ───────── */
+{ title: 'Data reconciliation: the theory (B3)', icon: '⚖️', html: `
+<div class="card pink"><h3>The problem: measurements lie (a little)</h3>
+<div class="eq">y = x + ε       (y measured, x true, ε error)</div>
+<p><b>Random error:</b> small noise with zero mean. <b>Gross error:</b> bias/drift/broken sensor/unaccounted leak.</p>
+<p>If the device has <b>conservation equations</b> (mass/energy) and the measurements do not satisfy them, there is an error. DR corrects the measurements as little as possible so that they do.</p></div>
+
+<div class="card teal"><h3>DR as a minimisation problem</h3>
+<div class="eq">min  (y − x)ᵀ Σ⁻¹ (y − x)      s.t.   f(x, u) = 0</div>
+<p>Σ = variance of the measurements. The weight Σ⁻¹ means: <b>we trust the accurate sensor more</b> (it is adjusted less) and adjust the poor sensor more.</p></div>
+
+<div class="card yellow"><h3>The linear solution (Lagrange multipliers)</h3>
+<p>When the constraints are linear, <code>F x = 0</code>:</p>
+<div class="eq">x̂ = y − Σ Fᵀ (F Σ Fᵀ)⁻¹ F y
+S̄ = Σ − Σ Fᵀ (F Σ Fᵀ)⁻¹ F Σ         (variance after correction)</div>
+<div class="tip"><b>The big benefit:</b> S̄ ≤ Σ always. So DR <b>reduces uncertainty</b>. That means you can use cheaper sensors + DR instead of expensive ones (exactly the kind of exercise the lecturer suggested).</div></div>
+
+<div class="card green"><h3>Gross error detection (GED)</h3>
+<div class="eq">r = F y                (constraint residual)
+V = F Σ Fᵀ            (its variance)
+γ = rᵀ V⁻¹ r  ~  χ²(k),    k = rank(F)</div>
+<p><b>Global test:</b> if γ is larger than the χ² value at 95% ⇒ there is probably a gross error. Note: the test says “something is wrong”, <b>not where</b>.</p>
+<p>To find the location: <b>serial elimination</b> (remove one measurement at a time and see which lowers γ most), or a test per measurement.</p>
+<div class="warn"><b>Smearing effect:</b> after correction, the gross error of one sensor spreads over the other sensors linked to it by the constraints, so the true location is hidden. This is the hardest point in GED.</div></div>
+
+<div class="card violet"><h3>Variable classification</h3>
+<div class="scroll"><table>
+<tr><th>Type</th><th>Meaning</th><th>Does DR correct it?</th></tr>
+<tr><td>Measured – redundant</td><td>Measured and has an alternative from the constraints</td><td>Yes (and reduces its variance)</td></tr>
+<tr><td>Measured – just determined (non-redundant)</td><td>Measured but with no redundancy</td><td>No, there is no extra information</td></tr>
+<tr><td>Unmeasured – observable</td><td>Not measured but computable from the constraints</td><td>It is calculated</td></tr>
+<tr><td>Unmeasured – unobservable</td><td>Not measured and not computable</td><td>Impossible</td></tr>
+</table></div>
+<p>The computational trick: split the matrix <code>A = [A_m  A_u]</code>, take the <b>QR</b> of A_u and build a <b>projection matrix P</b> that removes the unmeasured variables (P A_u = 0). We are back to a problem in the measurements only.</p></div>
+
+<div class="card"><h3>When the constraints are not linear (energy equations)</h3>
+<p>We linearise at each iteration and solve a <b>QP</b> (<code>quadprog</code> with H = 2Σ⁻¹) ⇒ <b>SQP</b> (Sequential Quadratic Programming). The paper/lecture also presents a <b>novel technique</b>: a least-squares formulation solved with <b>Levenberg–Marquardt</b>, which is faster (in a gas turbine study: CPU time 0.26 s against 1.9–2.4 s for the traditional one).</p></div>
+
+<div class="card pink"><h3>Additional files in the folder</h3>
+<ul><li><b>Tong &amp; Crowe, AIChE J. 1995:</b> uses <b>PCA</b> on the variance of the residuals to detect gross errors. Its tests are sharper than the univariate and chi-square ones, detect small errors, and analyse the contribution of each variable to find the faulty sensor.</li>
+<li><b>“DR molto buono sintetico”:</b> a chapter of a PhD thesis on <b>RTO</b>: the loop is steady-state detection → DR + GED → update of model parameters → optimisation → applying the setpoints. So DR is one part of a longer chain.</li></ul></div>
+
+<div class="say">Data reconciliation adjusts the measurements as little as possible, weighted by their uncertainty, so that they satisfy the balances. The reconciled values have a smaller variance than the raw ones, and a chi-square test on the constraint residuals tells us whether a gross error is present.</div>`,
+quiz: [
+ { q: 'What does DR minimise?', o: ['The sum of squared adjustments weighted by Σ⁻¹, subject to the constraints', 'The number of sensors', 'The χ² value'], w: 'min (y−x)ᵀΣ⁻¹(y−x) s.t. f(x,u)=0.' },
+ { q: 'Why is the more accurate sensor adjusted less?', o: ['Because its weight 1/σ² is larger in the objective function', 'Because it is locked', 'Because it is closest to the source'], w: 'We trust the accurate one more.' },
+ { q: 'Degrees of freedom of the global χ² test =', o: ['rank(F) = the number of independent constraints', 'The number of measurements', 'The number of measurements minus 1'], w: 'γ = rᵀV⁻¹r ~ χ²(rank F).' },
+ { q: 'If the global test passes (γ below the limit), we can say…', o: ['there is no statistical evidence of a gross error (no guarantee there is none)', 'there is certainly no gross error', 'all sensors are accurate'], w: 'A small error may go undetected, and smearing makes location harder.' },
+ { q: 'What is smearing?', o: ['The error of one sensor is spread over the other sensors after correction', 'Smudging of the plot', 'A shortage of sensors'], w: 'Because the constraints link the measurements together.' },
+ { q: 'A measured but non-redundant (just determined) variable: what does DR do to it?', o: ['It does not correct it, because there is no extra information', 'It reduces its variance a lot', 'It removes it'], w: 'Correction needs redundancy.' },
+ { q: 'Why do we use SQP for energy?', o: ['The constraints are nonlinear, so we linearise at each iteration and solve a QP', 'Because it is always more accurate', 'Because quadprog is compulsory'], w: 'The linear Lagrange solution applies to linear constraints only.' }
+]},
+
+/* ───────── 4 ───────── */
+{ title: 'Practical DR: a manual example + the VDI 2048 exercise', icon: '🧮', html: `
+<div class="card pink"><h3>A small example by hand (3 streams)</h3>
+<p>A splitter: <code>x1 = x2 + x3</code> ⇒ <code>F = [1 −1 −1]</code>. Measurements <code>y = (101, 52, 45)</code> with σ = (2, 1, 1).</p>
+<div class="eq">r = F y = 101 − 52 − 45 = 4
+V = F Σ Fᵀ = 4 + 1 + 1 = 6
+γ = r² / V = 16/6 = 2.67   &lt;  3.84 (χ²,1 dof, 95%)  ⇒ acceptable
+Σ Fᵀ = [4, −1, −1]ᵀ
+x̂ = y − (Σ Fᵀ)·r/V = (101, 52, 45) − (2.667, −0.667, −0.667)
+   = (98.33, 52.67, 45.67)      ✓  98.33 − 52.67 − 45.67 = 0
+S̄₁₁ = 4 − 16/6 = 1.33   (σ̄₁ = 1.15 instead of 2)</div>
+<div class="tip">The least accurate sensor (σ=2) was adjusted most (2.67) and its variance dropped most. You can easily try these numbers in Lab B.</div></div>
+
+<div class="card teal"><h3>The VDI 2048 exercise (steam plant)</h3>
+<ul><li><b>11 measured variables</b> and <b>4 balances</b> (mass and energy) ⇒ <b>4 degrees of freedom</b> for the χ² test (limit 9.49 at 95%).</li>
+<li>The data are given as a <b>95% confidence interval</b> for each measurement, so we convert: <code>σ = CI / 1.96</code>.</li>
+<li>The constraints are nonlinear (energy) ⇒ SQP, and the linear Lagrange solution is used as a check in the linear case.</li></ul></div>
+
+<div class="card yellow"><h3>The code (file <code>New Text Document.txt</code> in folder B2)</h3>
+<ol>
+<li>Defines the constraints <b>symbolically</b> and computes the Jacobian A.</li>
+<li><b>Variable classification</b> with QR (redundant / observable …).</li>
+<li><b>SQP loop</b>: at each iteration it linearises the constraints and calls <code>quadprog</code> (H = 2Σ⁻¹) until the change becomes small.</li>
+<li>Comparison with the <b>Lagrange solution</b> for the linearised case.</li>
+<li><b>χ² test</b> with a table of limits by degrees of freedom: <code>[3.84, 5.99, 7.81, 9.49 …]</code>.</li>
+<li>A table of <b>CI before/after</b> and the distributions of the corrected measurements (the CI gets narrower).</li>
+</ol>
+<div class="warn">If you want to present this as your oral exercise: start with <b>“why 4 degrees of freedom?”</b>, <b>“how did σ come from the CI?”</b> and <b>“why did the CI narrow?”</b>, and answer them before you are asked.</div></div>
+
+<div class="card green"><h3>DR exercise ideas from the lecturer (Lecture 6)</h3>
+<ul><li>Propose a <b>problem</b> (a flow network) and solve it.</li><li><b>Compare different measurement setups</b>: what is their effect on uncertainty?</li><li>The trade-off: <b>accurate and expensive sensors</b> against <b>cheaper sensors + DR</b>.</li></ul></div>
+
+<div class="say">With the VDI 2048 steam plant exercise there are eleven measured variables and four balances, so the chi-square test has four degrees of freedom. The standard deviations are obtained from the ninety-five percent confidence intervals by dividing by 1.96.</div>`,
+quiz: [
+ { q: 'In the manual example, the value of γ =', o: ['2.67', '6', '4'], w: 'γ = r²/V = 16/6.' },
+ { q: 'Why 4 degrees of freedom in VDI 2048?', o: ['4 independent balances (rank = 4)', 'Because 11 − 7', 'An arbitrary choice'], w: 'Degrees of freedom = the number of independent constraints.' },
+ { q: 'σ from a 95% confidence interval:', o: ['σ = CI / 1.96', 'σ = CI × 1.96', 'σ = CI / 2'], w: '95% ≈ ±1.96σ.' },
+ { q: 'In the SQP loop, quadprog is called…', o: ['at every iteration, after linearising the constraints', 'once at the end', 'only if the test fails'], w: 'We iterate until the adjustment stops changing.' }
+]},
+
+/* ───────── 5 ───────── */
+{ title: 'Monitoring strategy + fault simulation + statistics (B4)', icon: '🗺️', html: `
+<div class="card pink"><h3>Four detection methods: choose according to what you have</h3>
+<div class="scroll"><table>
+<tr><th>Method</th><th>What it needs</th></tr>
+<tr><td>a) Follow the degradation mechanism</td><td>A model + knowledge of the fault</td></tr>
+<tr><td>b) residual + threshold</td><td>A model</td></tr>
+<tr><td>c) Compare with similar past cases</td><td>A database <b>with labels</b> (supervised)</td></tr>
+<tr><td>d) Early warning of any abnormality</td><td>A database <b>without labels</b> (unsupervised)</td></tr>
+</table></div>
+<p><b>Label</b> = the identifier of the fault. The choice depends on your knowledge: physics ⇒ a/b, classified history ⇒ c, unclassified history ⇒ d.</p></div>
+
+<div class="card teal"><h3>A problem: there are no fault data</h3>
+<p>New devices have no fault history, and complete run-to-failure data are rare (companies keep them, and collecting them is expensive). The solution: <b>fault simulation</b> with a validated <b>grey-box</b> model ⇒ a labelled <b>synthetic database</b> ⇒ we can do supervised identification.</p></div>
+
+<div class="card yellow"><h3>SOFC fuel cell example (Hexis Galileo)</h3>
+<ul><li>A 1-D grey-box model (+ a fluid dynamic model), with steady-state and dynamic <b>validation</b>.</li>
+<li>Simulated faults: <b>reduced air flow</b> (blower/leak), <b>reduced fuel</b>, <b>stack degradation</b> (higher losses), <b>reformer catalyst poisoning</b>.</li>
+<li>The residual is normalised: <code>NDR = residual / threshold</code>. If |NDR| &gt; 1 ⇒ detection.</li>
+<li><b>Rule-based identification</b>: the NDR pattern (+ − signs for each variable) identifies the fault. We must check <b>isolability</b> (do the patterns differ?).</li>
+<li>The thresholds came from the validation error (e.g. &lt; 5 W for power, &lt; 3.5 K for temperature). It was tested online with artificial faults.</li></ul></div>
+
+<div class="card violet"><h3>Statistics: from Shewhart to multivariate</h3>
+<p>The process is subject to random effects. When it is <b>in control</b> the readings follow a known normal distribution; when it goes out of control the mean or σ changes.</p>
+<ul><li><b>Monovariate:</b> Shewhart control charts (1931) with ±3σ limits, CUSUM (1954), Nelson rules (1984).</li>
+<li><b>Drawbacks:</b> they watch one parameter, ignore the <b>correlation</b> between variables (can mislead), and are hard to use with many variables and changing operating conditions.</li>
+<li><b>Multivariate:</b> compresses the data and handles correlation and noise: <b>PCA</b> (Pearson 1901, Hotelling 1947).</li></ul></div>
+
+<div class="card green"><h3>Mahalanobis distance</h3>
+<p>Euclidean distance treats all variables alike, but statistically a difference of 1 may be normal in one variable and abnormal in another. Mahalanobis measures the <b>distance in units of σ and takes correlation into account</b>:</p>
+<div class="eq">d² = (x − μ)ᵀ C⁻¹ (x − μ)</div>
+<p>If the data are normal: d² ~ χ²(p). <b>Hotelling T²</b> comes from this.</p></div>
+
+<div class="say">If the history of the faults is not available, we can simulate them with a validated grey-box model and build a synthetic labelled database. The residuals are normalised by their thresholds, and the pattern of the normalised residuals identifies the fault.</div>`,
+quiz: [
+ { q: 'You have a database without labels. You use…', o: ['unsupervised methods (early warning of any abnormality)', 'supervised classification', 'a physical model only'], w: 'Without labels there is no supervised learning.' },
+ { q: 'Why do we do fault simulation?', o: ['Because real fault data are rare and expensive, so we build a synthetic database', 'Because the model is more accurate than reality', 'To avoid validation'], w: 'But the model must be validated first.' },
+ { q: 'NDR =', o: ['residual / threshold', 'threshold / residual', 'residual × threshold'], w: 'If |NDR| > 1 there is a detection.' },
+ { q: 'The biggest drawback of univariate control charts?', o: ['They ignore the correlation between variables', 'They are slow', 'They need a physical model'], w: 'They can mislead when variables are correlated.' },
+ { q: 'The advantage of Mahalanobis over Euclidean?', o: ['It accounts for variance and correlation between variables', 'It is faster', 'It does not need a mean'], w: 'A distance in units of σ.' }
+]},
+
+/* ───────── 6 ───────── */
+{ title: 'PCA: theory and use in monitoring (B4)', icon: '🔬', html: `
+<div class="card pink"><h3>Idea</h3>
+<p>You have <b>p</b> correlated variables. PCA finds new axes (new measuring tools) such that <b>PC1</b> has the largest possible variance, <b>PC2</b> the largest remaining variance and is orthogonal to PC1, and so on. We keep the first <b>k</b> and drop the rest (usually noise).</p>
+<p>Slide example: 3 correlated camera images can be summarised as a change along one axis; the change along the second axis is noise and is removed.</p></div>
+
+<div class="card teal"><h3>The steps</h3>
+<div class="eq">1) Center / standardize:   B = X − mean(X)   (preferably ÷ std)
+2) Covariance:            C = BᵀB / (n−1)
+3) Eigen-decomposition:   C V = V D
+4) Select k largest eigenvalues, then  T = B V_k   (scores)
+MATLAB:  [coeff, score, latent] = pca(X)</div>
+<ul><li><b>coeff</b> = loadings (columns = directions of the PCs). <b>score</b> = the new coordinates of the samples. <b>latent</b> = λ (variance of each PC).</li>
+<li><b>Explained variance</b> = Σλ₁..ₖ / Σλ₁..ₚ. Usually we take k up to 90–95% (or from the scree plot).</li></ul></div>
+
+<div class="card yellow"><h3>Things you must understand (and will be asked “why?”)</h3>
+<ul><li><b>Why standardize?</b> Because PCA is scale sensitive: a variable with large units would dominate PC1 without being more important.</li>
+<li><b>Why are the PCs orthogonal?</b> Because they are eigenvectors of a symmetric matrix, which makes the scores uncorrelated.</li>
+<li><b>PCs have no physical meaning</b> (they are linear combinations), but we can relate them to a phenomenon through the loadings.</li>
+<li><b>Linear only:</b> for nonlinear relations ⇒ ICA/CCA/kernel PCA.</li>
+<li><b>If the variables are uncorrelated</b> (random data) PCA gives nothing meaningful. The lecturer mentioned this specifically in Lecture 6.</li></ul></div>
+
+<div class="card violet"><h3>PCA in monitoring</h3>
+<ul><li><b>Dimensionality reduction</b> and better classification/detection.</li>
+<li><b>Sensor validation:</b> PCA summarises the correlation between measurements. The part the model does not explain is E (the noise). If the correlation changes (a sensor starts to drift), the size of E grows and we detect it with the <b>SPE (squared prediction error)</b>.</li>
+<li><b>Example:</b> a micro gas turbine compressor with 6 measurements: variable selection (Pearson + stepwise t-test) <b>roughly halved the smallest detectable drift</b>.</li>
+<li><b>PCR (Principal Component Regression):</b> PCA followed by regression. It solves <b>multicollinearity</b> (highly correlated variables that make MLR overfit) by removing the weak PCs.</li></ul>
+<div class="tip">General knowledge (not stated literally in the slides): <b>T²</b> measures the distance inside the PC space and <b>SPE/Q</b> the distance outside it. The two complement each other in monitoring.</div></div>
+
+<div class="say">Principal component analysis rotates the data into uncorrelated axes ordered by variance. We keep the first components that explain most of the variance, so we reduce dimensionality while discarding noise. In monitoring, a change in the correlation between sensors shows up as an increase of the squared prediction error.</div>`,
+quiz: [
+ { q: 'PC1 is the direction that…', o: ['has the largest variance in the data', 'has the smallest variance', 'is most correlated with the output'], w: 'In decreasing order of λ.' },
+ { q: 'Why do we standardize before PCA?', o: ['So that the units do not dominate the PCs', 'To make it faster', 'To remove the correlation'], w: 'PCA is scale sensitive.' },
+ { q: 'Explained variance of the first k =', o: ['Σλ₁..ₖ / Σλ₁..ₚ', 'λₖ', 'k/p'], w: 'The fraction of variance retained.' },
+ { q: 'PCA on independent random data (no correlation) gives…', o: ['every PC with about the same variance: no useful summary', 'PC1 with 99%', 'a programming error'], w: 'There is no redundancy to exploit.' },
+ { q: 'What does SPE detect in sensor validation?', o: ['A change in the correlation between measurements (E grows)', 'The mean of the measurements', 'The number of PCs'], w: 'E = the variance the model does not explain.' },
+ { q: 'PCR solves…', o: ['multicollinearity in MLR', 'a lack of data', 'nonlinearity'], w: 'By removing the weak PCs.' }
+]},
+
+/* ───────── 7 ───────── */
+{ title: 'PCA exercise on C-MAPSS data (B4b)', icon: '✈️', html: `
+<div class="card pink"><h3>The data (NASA turbofan, FD001)</h3>
+<ul><li>A fleet of aircraft engines: each starts healthy and develops a fault that grows until failure in <b>train</b>, while in <b>test</b> the series stops before failure.</li>
+<li>26 columns: unit, cycle, 3 operational settings, 21 sensors. <b>FD001:</b> 100 training + 100 test engines, one condition, one fault (HPC degradation). FD002 (6 conditions), FD003 (two faults), FD004 (both).</li>
+<li>The original goal of the competition: predicting <b>RUL</b> (remaining useful life in cycles). The lecturer’s exercise does something else: <b>statistical classification</b>.</li></ul></div>
+
+<div class="card teal"><h3>Preparation</h3>
+<ol><li>We name the columns and remove the constant sensors (no variance) ⇒ <b>14 variables</b> remain.</li>
+<li>We compute the time-to-failure and create <b>4 labels</b>: urgent (0–50 cycles), short (51–125), medium (126–200), long (≥201).</li>
+<li><b>zscore</b> with the mean/std of the training set, applying <b>the same values</b> to the test set.</li>
+<li>Test set: only the last record of each engine, with the true RUL for comparison.</li></ol>
+<div class="tip">The Pearson correlation between variables shows that many are highly correlated (e.g. s2 with s3-4 and s8-s12…), which is exactly why PCA is useful.</div></div>
+
+<div class="card yellow"><h3>PCA result (computed from the data, matching the slide)</h3>
+<div class="stats"><div class="stat"><b id="pc1">64.3%</b><span>PC1</span></div><div class="stat"><b id="pc2">15.0%</b><span>PC2</span></div><div class="stat"><b id="pc12">79.2%</b><span>PC1+PC2 (out of 14)</span></div></div>
+<ul><li><b>PC1:</b> most sensors with similar weights (temperatures ± 0.27–0.30, and pressure/fuel-flow/bleeds −0.28 to −0.30) ⇒ it is a general “<b>health index</b>”: its value grows as the engine approaches failure.</li>
+<li><b>PC2:</b> mostly core speeds (0.64 and 0.67) ⇒ engine-to-engine variation not related to degradation.</li></ul></div>
+
+<div class="card green"><h3>Method 1: Hotelling T² (with chi-square)</h3>
+<ul><li>We assume <b>“long”</b> = normal behaviour.</li>
+<li>We compute the Mahalanobis² distance of the points in the space of the first two PCs. There are many samples (20631) and 2 variables ⇒ d² is approximately <b>χ²</b> with <b>2 degrees of freedom</b> (the true T² is used when samples are few).</li>
+<li>Thresholds from <code>chi2inv(1−p, 2)</code>: <b>5.99</b> (5%), <b>9.21</b> (1%), <b>13.82</b> (0.1%).</li>
+<li>On the training set, the share of points flagged at 1%: urgent ≈ <b>91%</b>, short ≈ 27%, medium ≈ 1%, long ≈ 0%. So it is a good early warning detector. In the slides every “urgent” test case was detected at 1%.</li></ul>
+<div class="warn"><b>Assumption:</b> normal data are <b>unimodal</b> (one peak). If they are multimodal (different operating conditions) the method fails.</div></div>
+
+<div class="card violet"><h3>Methods 2 and 3</h3>
+<ul><li><b>Gaussian Mixture Model:</b> if there is more than one cluster, we represent the data by several normal distributions. Means and variances are estimated with the <b>EM</b> algorithm, and the number of clusters is chosen by the lowest <b>AIC</b> (<code>fitgmdist</code>). Threshold = the density that encloses 95/99/99.9%.</li>
+<li><b>One-Class SVM:</b> <b>non-parametric</b>, learns a boundary around the normal data with a kernel (RBF) and <code>OutlierFraction</code>. Useful when the distribution is unknown or high-dimensional.</li></ul>
+<div class="tip">Order: <b>Hotelling (parametric, unimodal) → GMM (parametric, multimodal) → OCSVM (non-parametric)</b>.</div></div>
+
+<div class="card"><h3>Criticism you must state</h3>
+<ul><li>This is <b>not RUL</b> (the goal of the competition): it is anomaly detection / condition classification.</li>
+<li>We used labels (from the RUL) to define “normal” ⇒ this is <b>semi-supervised</b>, and impossible in reality without a run-to-failure history.</li>
+<li>The PCs have no physical meaning, and we reduced the space to 2 only for plotting.</li></ul></div>
+
+<div class="say">We standardise the fourteen informative sensors, apply PCA, and keep the first two components, which explain seventy-nine percent of the variance. Assuming the long-life data are normal, we set Hotelling thresholds from the chi-square distribution with two degrees of freedom, and the engines close to failure fall outside them.</div>`,
+quiz: [
+ { q: 'Why did we remove some sensors before PCA?', o: ['Because they are constant (no variance, so no information)', 'Because they are expensive', 'Because they belong to the test set'], w: 'Constant = zero information.' },
+ { q: 'Why did we use χ² instead of the true Hotelling T²?', o: ['The samples are very many (20631) compared with two variables', 'Because χ² is more accurate', 'Because the data are not normal'], w: 'T² is for few samples.' },
+ { q: 'The threshold at 1% outliers with 2 degrees of freedom =', o: ['9.21', '5.99', '13.82'], w: '−2·ln(0.01) = 9.21.' },
+ { q: 'When do we prefer GMM to Hotelling?', o: ['When the normal data have more than one cluster (multimodal)', 'When samples are few', 'When there is no PCA'], w: 'Hotelling assumes unimodal data.' },
+ { q: 'What decides the number of clusters in a GMM?', o: ['AIC (lowest value)', 'The number of PCs', 'The RUL'], w: 'Akaike Information Criterion.' },
+ { q: 'Why does this C-MAPSS exercise “not answer the competition question”?', o: ['It does classification/anomaly detection, it does not predict the RUL', 'The data are incomplete', 'The PCA is wrong'], w: 'The original goal is RUL.' }
+]},
+
+/* ───────── 8 ───────── */
+{ title: 'Data-driven models: ML, metrics, over/underfitting (B5)', icon: '🤖', html: `
+<div class="card pink"><h3>Types of machine learning</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Output</th><th>Monitoring example</th></tr>
+<tr><td><b>Classification</b> (supervised)</td><td>A class (discrete)</td><td>Fault / no fault, fault type</td></tr>
+<tr><td><b>Regression</b> (supervised)</td><td>A continuous number</td><td>PEMS: estimating NO/SO₂ emissions from process variables</td></tr>
+<tr><td><b>Clustering</b> (unsupervised)</td><td>Groups</td><td>Grouping similar electricity markets</td></tr>
+<tr><td>Association</td><td>Relations between variables</td><td>Recommendation</td></tr>
+</table></div></div>
+
+<div class="card teal"><h3>Classification metrics</h3>
+<div class="eq">TPR (Recall) = TP / (TP + FN)        FPR = FP / (FP + TN)
+TNR (Specificity) = TN / (TN + FP)
+Accuracy = (TP + TN) / total
+Precision = TP / (TP + FP)
+F1 = 2·Precision·Recall / (Precision + Recall)</div>
+<ul><li>The classifier gives a <b>score</b> and we choose a <b>threshold</b>. If a FN is expensive (machine failure): <b>lower the threshold</b> ⇒ FNR falls but FPR rises.</li>
+<li><b>ROC:</b> TPR against FPR. <b>AUC</b>: 1 = perfect, 0.5 = random. The best point depends on the <b>cost of FP and FN</b>.</li></ul></div>
+
+<div class="card yellow"><h3>Regression metrics</h3>
+<div class="eq">SSE = Σ (yᵢ − ŷᵢ)²                SST = Σ (yᵢ − ȳ)²
+R²  = 1 − SSE/SST
+R²adj = 1 − (SSE/(n−m)) / (SST/(n−1))      (m = number of coefficients)
+RMSE = √(SSE/(n−m))   ← in the unit of the variable</div>
+<div class="warn"><b>R² never decreases</b> when you add coefficients (even when overfitting). That is why we compare with <b>adjusted R²</b>, or better, on <b>validation/test data</b>.</div>
+<p><b>Clustering:</b> Elbow (sum of distances against k) and Silhouette <code>s = (b − a)/max(a, b)</code> (a: mean distance inside the cluster, b: to the nearest other cluster).</p></div>
+
+<div class="card violet"><h3>Underfitting vs overfitting</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Underfitting</th><th>Overfitting</th></tr>
+<tr><td>Model</td><td>Too simple</td><td>Too complex (memorises the noise)</td></tr>
+<tr><td>Bias / Variance</td><td>high bias, low variance</td><td>low bias, high variance</td></tr>
+<tr><td>Train error / Test error</td><td>High / high</td><td>Very low / high</td></tr>
+<tr><td>Remedy</td><td>Add features or complexity</td><td>More data, fewer features, a simpler model, validation</td></tr>
+</table></div>
+<p>The goal: the <b>smallest error on new observations</b>, not on the training set.</p></div>
+
+<div class="card green"><h3>Train / validation / test and cross-validation</h3>
+<ul><li><b>Training:</b> fit the weights. <b>Validation:</b> tune the hyperparameters (a relatively unbiased evaluation). <b>Test:</b> the “gold standard”, used <b>once</b> at the end to compare models.</li>
+<li><b>k-fold CV:</b> split the data into k parts, train on k−1, test on the remaining one, repeat and average the error. <b>Leave-one-out</b> = k = n. For large data: <b>holdout</b> is cheaper.</li>
+<li><b>Sample selection:</b> cvpartition (keeps the distribution of a variable), Autotraining (flat histogram), <b>Homogeneous Multi-Partition</b> (split by Euclidean distance). In the slide HMP gave the best R² (0.941 against 0.932).</li></ul></div>
+
+<div class="card pink"><h3>Two examples from the lecture</h3>
+<ul><li><b>Air-cooled condenser (regression):</b> the vacuum. The semi-empirical model (after tuning its parameters) had about 7% error with only two variables (ACC load and ambient temperature), while the <b>data-driven models with all variables</b> (ML and NN) reached <b>&lt; 3%</b>. So with little information physical knowledge wins, and with rich data the data-driven approach wins.</li>
+<li><b>Electricity market (classification):</b> predicting the probability that a bid is accepted (30 million bids!). We choose an optimal threshold, with metrics AUC + classification error + TACCR, and training on 10%/5%/1% partitions to cut computation.</li></ul></div>
+
+<div class="card"><h3>Golden rules (summing up)</h3>
+<ol><li>Start with the simplest model (linear).</li><li>If the simple one works, forget the complex one.</li><li>There is no model that is “always the best”.</li><li>Data pre-treatment and selection make a big difference.</li><li>To understand relations: a transparent model. For prediction only: an opaque one is acceptable (ANN).</li></ol>
+<div class="warn"><b>From Lecture 6:</b> the advertising/sales table (all between 90$ and 150$, then asked about 200$) = <b>extrapolation</b> outside the training range, a danger you should not trust. Above all, <b>how you use</b> the model matters more than the list of models.</div></div>
+
+<div class="say">The aim of a data-driven model is to minimise the error on new observations, not on the training data. A model that is too simple underfits, with high bias; a model that is too complex overfits, with low training error and high test error. We choose it with cross-validation and report the final error on a test set used only once.</div>`,
+quiz: [
+ { q: 'Overfitting means…', o: ['very low training error and high test error', 'high training error', 'both are low'], w: 'The model memorised the noise.' },
+ { q: 'Why is R² not enough to choose a model?', o: ['It never decreases when you add coefficients, even when overfitting', 'It always decreases', 'It cannot be computed on test data'], w: 'Use adjusted R² or validation.' },
+ { q: 'We use the test set…', o: ['once at the end to evaluate the final model', 'at every iteration', 'for training'], w: 'If you tune on it, it has become a validation set.' },
+ { q: 'If the cost of a FN is very high (machine failure), what do we do with the threshold?', o: ['Lower it: FNR falls and FPR rises', 'Raise it', 'Keep it at 0.5'], w: 'We balance according to the cost of FP and FN.' },
+ { q: 'AUC = 0.5 means…', o: ['a random classifier', 'a perfect one', 'very bad, in reverse'], w: 'Perfect = 1.' },
+ { q: 'Why is the SE model better with only two variables in the ACC example?', o: ['Because the form of the model carries physical knowledge', 'Because it is data-driven', 'Because there are few data'], w: 'With all the variables the data-driven model wins (< 3%).' },
+ { q: 'The advertising table is 90–150$ and the question is about 200$: what is the problem?', o: ['Extrapolation outside the training range', 'Underfitting', 'A lack of variables'], w: 'The lecturer’s example in Lecture 6.' }
+]}
+];
+
+let cur = Math.min(Store.get('bLessonAt', 0), L.length - 1);
+function draw() {
+  const done = Store.get('bLessons', {});
+  const chips = document.getElementById('chips'); chips.innerHTML = '';
+  L.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn small' + (i === cur ? ' yellow' : '');
+    b.textContent = `${done[i] ? '✅' : l.icon} ${i + 1}`; b.title = l.title;
+    b.onclick = () => { cur = i; draw(); };
+    chips.appendChild(b);
+  });
+  const host = document.getElementById('lesson');
+  host.innerHTML = `<h2>${L[cur].icon} Lesson ${cur + 1}: ${L[cur].title}</h2>${L[cur].html}${lessonEgHTML(LESSON_EG_B[cur])}<div class="card yellow" id="check"><h3>🧠 Check your understanding</h3></div>`;
+  lessonEgBind(host);
+  let right = 0, answered = 0;
+  const check = document.getElementById('check');
+  const msg = document.createElement('p');
+  L[cur].quiz.forEach((q, n) => renderMCQ(check, q, ok => {
+    answered++; if (ok) right++;
+    if (answered === L[cur].quiz.length) {
+      if (right === answered) {
+        const d = Store.get('bLessons', {}); d[cur] = 1; Store.set('bLessons', d); confetti(80);
+        msg.innerHTML = '<b>🎉 Well done! Lesson complete.</b>';
+      } else {
+        msg.innerHTML = `<b>You got ${right} of ${answered}. Read the explanations and try again.</b> `;
+        const again = document.createElement('button'); again.className = 'btn small pink'; again.textContent = '🔁 Retry'; again.onclick = draw;
+        msg.appendChild(again);
+      }
+    }
+  }, `${n + 1})`));
+  check.appendChild(msg);
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === L.length - 1;
+  Store.set('bLessonAt', cur);
+}
+document.getElementById('prev').onclick = () => { if (cur > 0) { cur--; draw(); scrollTo(0, 0); } };
+document.getElementById('next').onclick = () => { if (cur < L.length - 1) { cur++; draw(); scrollTo(0, 0); } };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html data-copy="en" lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment E (Dataset E-3) – Explanation guide</title>
+<style>
+:root{--navy:#22269b;--orange:#e8911d;--bg:#f6f6fb;--card:#fff;--txt:#2b2b2b;--mut:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+header{background:var(--navy);color:#fff;padding:22px 28px;border-bottom:6px solid var(--orange)}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ddd;padding:8px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:3px 8px;border-radius:12px;background:#eef}
+nav a:hover{background:var(--orange);color:#fff}
+.langs{margin-left:auto;display:flex;gap:6px}
+.langs button{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:4px 12px;border-radius:14px;cursor:pointer;font-weight:600}
+.langs button.on{background:var(--navy);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px}
+section{background:var(--card);border-radius:10px;padding:18px 22px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{color:var(--navy);margin:0 0 10px;border-bottom:2px solid var(--orange);padding-bottom:6px}
+h3{color:var(--navy);margin:16px 0 6px}
+.en{direction:ltr;text-align:left}
+.ar{direction:rtl;text-align:right;font-size:17px;border-right:4px solid var(--orange);padding-right:12px;margin:8px 0;background:#fffaf2}
+.en{border-left:4px solid var(--navy);padding-left:12px;margin:8px 0}
+body.only-en .ar{display:none}
+body.only-ar .en{display:none}
+body.only-ar .en-keep{display:block}
+code,.eq{font-family:Consolas,monospace;background:#f0f0f8;padding:1px 6px;border-radius:4px}
+.eq{display:block;padding:8px 12px;margin:8px 0;direction:ltr;text-align:left;overflow-x:auto}
+table{border-collapse:collapse;margin:10px 0;width:100%;font-size:14px;direction:ltr}
+th{background:var(--navy);color:#fff;padding:6px 8px;text-align:center}
+td{border:1px solid #ddd;padding:5px 8px;text-align:center}
+tr:nth-child(even) td{background:#f6f6fb}
+td:first-child{text-align:left}
+img{max-width:100%;border:1px solid #ddd;border-radius:6px;margin:8px 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kpi div{background:#eef;border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--navy)}
+.warn{background:#fdf1dd;border:1px solid var(--orange);border-radius:8px;padding:10px 14px;margin:10px 0}
+.eg{border:1px solid #ddd;border-left:5px solid var(--orange);border-radius:8px;padding:8px 14px;margin:10px 0;background:#fffdf7}
+details{border:1px solid #ddd;border-radius:8px;margin:8px 0;background:#fff}
+summary{cursor:pointer;padding:8px 12px;font-weight:600;color:var(--navy);background:#f0f0fa;border-radius:8px}
+details[open] summary{border-bottom:1px solid #ddd;border-radius:8px 8px 0 0}
+details .body{padding:6px 12px}
+.pill{display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
+</style>
+<style>@media (max-width:700px){table{display:block;overflow-x:auto}img{max-width:100%!important;height:auto}pre,.eq,.f{white-space:pre-wrap;overflow-wrap:anywhere}body{overflow-wrap:anywhere}}</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<header>
+  <h1>Assignment E – Dataset E-3 · Explanation guide</h1>
+  <p>AMMADOS 2026-27 · Heat exchanger: DOE + response surfaces + RSA · for the oral exam</p>
+</header>
+<nav>
+  <a href="#sum">Summary</a><a href="#model">Model</a><a href="#t1">Task 1</a><a href="#t2">Task 2</a><a href="#t3">Task 3</a>
+  <a href="#t4">Task 4</a><a href="#t5">Task 5</a><a href="#t6">Task 6</a><a href="#code">Code</a><a href="#qa">Q&amp;A</a><a href="#gloss">Glossary</a>
+  <div class="langs"><button id="b-both" class="on">AR + EN</button><button id="b-en">EN</button><button id="b-ar">Arabic</button></div>
+</nav>
+<main>
+
+<section id="sum">
+<h2>0. Summary</h2>
+<div class="en">Dataset E-3 means: m<sub>cold</sub> ~ N(0.28, 0.03) kg/s, T<sub>hot,in</sub> ~ N(138, 6) °C, A = 1.7 m² (fixed). The hot-stream flow m<sub>hot</sub> is given as 365 daily values (mean 0.787 kg/s, σ 0.160 kg/s). DOE technique: Latin hypercube (20 runs). Candidate distributions: Normal, Lognormal, Gamma. DOE bounds: m<sub>hot</sub> 0.35–1.2 kg/s, m<sub>cold</sub> 0.16–0.42 kg/s, T<sub>hot,in</sub> 120–156 °C.</div>
+<div class="ar">What Dataset E-3 means: the cold water flow m<sub>cold</sub> is Normal (0.28 ± 0.03 kg/s), the hot inlet temperature T<sub>hot,in</sub> is Normal (138 ± 6 °C), and the area A = 1.7 m² is fixed. The hot flow m<sub>hot</sub> comes as 365 daily values (mean 0.787, standard deviation 0.160 kg/s). Required design of experiments: a Latin hypercube with 20 runs. Candidate distributions: Normal, Lognormal and Gamma.</div>
+<div class="kpi">
+ <div><b>Normal</b>Task 1 best fit of m<sub>hot</sub><br>LL = 151.4</div>
+ <div><b>20 runs</b>Task 2 LHS<br>all points admissible</div>
+ <div><b>Quadratic</b>Task 3 selected<br>R² = 0.9980</div>
+ <div><b>70.2 ± 9.0 kW</b>Task 4 MC original<br>(surface: 69.5 ± 8.7)</div>
+ <div><b>+0.51 · +0.20 · +1.22</b>Task 5 S(m<sub>hot</sub>), S(m<sub>cold</sub>), S(T)</div>
+ <div><b>δ = 0.1</b>Task 6 selected step<br>70.2 ± 8.6 kW</div>
+</div>
+<div class="warn"><div class="en"><b>Important:</b> the oral exam is individual and you must be able to explain every procedure and figure of the group assignment. Run <code>AssignmentE_main.m</code> yourself and change one parameter at a time to see what happens.</div>
+<div class="ar"><b>Important:</b> the oral exam is individual and you must be able to explain every step and every figure. Run <code>AssignmentE_main.m</code> yourself, change one parameter at a time and look at the result.</div></div>
+</section>
+
+<section id="model">
+<h2>1. The model</h2>
+<div class="eq">C_hot = 1.005·m_hot,  C_cold = 4.18·m_cold  [kW/K]<br>C_min = min(C_hot, C_cold),  C_max = max(...),  C_r = C_min / C_max<br>NTU = 1.2·A / C_min<br>ε = (1 − e^(−NTU(1−C_r))) / (1 − C_r·e^(−NTU(1−C_r)))   (C_r = 1: ε = NTU/(1+NTU))<br>Q = ε · C_min · (T_hot,in − 25)  [kW]</div>
+<div class="en">A counter-flow heat exchanger transfers heat from the hot stream to the cold stream. The <b>capacity rate</b> C = ṁ·c<sub>p</sub> [kW/K] tells how much heat a stream can carry per kelvin. The stream with the smaller C (C<sub>min</sub>) limits the exchange. <b>NTU</b> (number of transfer units) measures how large the exchanger is compared with C<sub>min</sub>, and the <b>effectiveness ε</b> is the fraction of the maximum possible heat that is really recovered. Q = ε·C<sub>min</sub>·(T<sub>hot,in</sub> − 25) because the maximum possible heat is C<sub>min</sub>·(T<sub>hot,in</sub> − T<sub>cold,in</sub>) with T<sub>cold,in</sub> = 25 °C.</div>
+<div class="ar">The counter-flow heat exchanger transfers heat from the hot stream to the cold one. The <b>heat capacity rate</b> C = ṁ·c<sub>p</sub> [kW/K] says how much heat a stream can carry per degree. The stream with the smaller capacity (C<sub>min</sub>) limits the exchange. <b>NTU</b> measures the size of the exchanger relative to C<sub>min</sub>, and the <b>effectiveness ε</b> is the fraction of the maximum possible heat that is actually recovered. Q = ε·C<sub>min</sub>·(T<sub>hot,in</sub> − 25), because the maximum possible heat is C<sub>min</sub>·(T<sub>hot,in</sub> − 25) (the cold stream enters at 25 °C).</div>
+<img src="../assets/img/fig00_model_behaviour.png" alt="model behaviour" style="max-width:640px">
+<div class="en"><b>The kink:</b> when C<sub>hot</sub> = C<sub>cold</sub> (C<sub>r</sub> = 1, here at m<sub>hot</sub> = 1.16 kg/s for m<sub>cold</sub> = 0.28 kg/s) the role of C<sub>min</sub> switches from one stream to the other and the slope of Q changes. This lies inside the DOE box, so a smooth polynomial cannot reproduce it exactly. At the mean point C<sub>r</sub> = 0.68: the hot stream is C<sub>min</sub>.</div>
+<div class="ar"><b>The kink:</b> when C<sub>hot</sub> = C<sub>cold</sub> (that is C<sub>r</sub> = 1, here at m<sub>hot</sub> = 1.16 kg/s) the stream that is C<sub>min</sub> switches and the slope of Q changes. This point is inside the DOE box, so a smooth polynomial cannot represent it exactly. At the mean point C<sub>r</sub> = 0.68: the hot stream is C<sub>min</sub>.</div>
+<div class="en"><b>How the tasks connect:</b> Task 1 gives the PDF of m<sub>hot</sub> → Task 2 evaluates the model at 20 designed points → Task 3 fits cheap surfaces to them → Task 4 compares Monte Carlo on the model and on the surface → Task 5 gives local sensitivities → Task 6 approximates the output distribution with only a few model runs (RSA) and compares all three methods.</div>
+<div class="ar"><b>How the tasks connect:</b> Task 1 distribution of m<sub>hot</sub> → Task 2 evaluate the model at 20 designed points → Task 3 build cheap surfaces from them → Task 4 compare Monte Carlo on the model and on the surface → Task 5 local sensitivities → Task 6 approximate the output distribution with few runs (RSA) and compare the three methods.</div>
+</section>
+
+<section id="t1">
+<h2>2. Task 1 – Fit of m_hot</h2>
+<table><tr><th>Distribution</th><th>Parameters</th><th>NLogL</th><th>Log-likelihood</th></tr>
+<tr><td>Normal</td><td>mu = 0.7873, sigma = 0.1598</td><td>-151.41</td><td>151.41</td></tr><tr><td>Lognormal</td><td>mu = -0.2612, sigma = 0.2143</td><td>-139.69</td><td>139.69</td></tr><tr><td>Gamma</td><td>a = 22.86, b = 0.03443</td><td>-145.91</td><td>145.91</td></tr></table>
+<img src="../assets/img/fig01_task1_fit_mhot.png" alt="task 1" style="max-width:700px">
+<div class="en"><b>Procedure:</b> maximum-likelihood estimation for each candidate; the log-likelihood is minus NLogL; the largest log-likelihood wins (Normal: 151.4, Gamma 145.9, Lognormal 139.7). The three curves are drawn over the histogram of the 365 observations. The data are almost symmetric, so the Normal fits best; Gamma and Lognormal are right-skewed and put mass where there is none. The Normal gives P(m<sub>hot</sub> &lt; 0.1 kg/s) ≈ 0.001 %, so the physical limit is practically never active. This Normal is used to generate m<sub>hot</sub> in Task 4 and Task 6 reuses the same samples.</div>
+<div class="ar"><b>Method:</b> maximum likelihood estimation (MLE) for each distribution; log-likelihood = minus NLogL; the largest is the best (Normal: 151.4, Gamma 145.9, Lognormal 139.7). We plotted all three over the histogram of the 365 readings. The data are nearly symmetric, so the Normal is best; Gamma and Lognormal are right-skewed and put mass where there is no data. The probability of m<sub>hot</sub> &lt; 0.1 under the Normal is about 0.001%, so the lower limit practically never acts. We use this Normal in Task 4, and Task 6 reuses the same samples.</div>
+<div class="warn"><div class="en">I implemented the fits in base MATLAB (no Statistics Toolbox here); the formulas are the standard MLE ones, so NLogL equals what <code>fitdist</code> returns. The script cross-checks with <code>fitdist</code> automatically if the toolbox is installed.</div>
+<div class="ar">I did the fit with base MATLAB (I have no Statistics Toolbox). The formulas are the standard MLE, so the NLogL is the same as <code>fitdist</code> returns, and the script compares automatically if the toolbox is present.</div></div>
+</section>
+
+<section id="t2">
+<h2>3. Task 2 – DOE (LHS, 20 runs)</h2>
+<img src="../assets/img/fig02_task2_doe.png" alt="task 2" style="max-width:900px">
+<div class="en"><b>Procedure:</b> each input range of Table 2 is divided into 20 equal-probability intervals; one point is taken at the centre of each interval, and the interval order is permuted randomly for each input (<code>randperm</code> after <code>rng(2026)</code>); this is what <code>lhsdesign(20,3,'Smooth','off')</code> does. Coded levels x ∈ [−1, 1] are mapped to physical values by Z = (lb+ub)/2 + x·(ub−lb)/2. The model is run 20 times. Admissibility: all points are inside the bounds and satisfy m ≥ 0.1 kg/s and T<sub>hot,in</sub> ≥ 25 °C. C<sub>r</sub> over the DOE ranges from 0.24 to 0.995, so the box contains the kink. The full design matrix is in <code>results/DOE_design_matrix.csv/.xlsx</code> and on slide 4.</div>
+<div class="ar"><b>Method:</b> each range in Table 2 is split into 20 equally probable intervals, we take a point in the middle of each, and the order of the intervals is shuffled randomly for each input (<code>randperm</code> after <code>rng(2026)</code>); this is what <code>lhsdesign(20,3,'Smooth','off')</code> does. The coded levels x ∈ [−1, 1] are converted to real values: Z = (lb+ub)/2 + x·(ub−lb)/2. We ran the model 20 times. All points are inside the limits and satisfy m ≥ 0.1 and T ≥ 25. C<sub>r</sub> ranges from 0.24 to 0.995, so the box contains the kink.</div>
+<div class="warn"><div class="en">Without the Statistics Toolbox the exact random permutation differs from MATLAB's <code>lhsdesign</code>; the set of levels per input is identical (centres of 20 intervals), only the pairing differs. If the professor runs <code>lhsdesign</code> with <code>rng(2026)</code> the 20 points may be paired differently and the R² values can change slightly.</div>
+<div class="ar">Without the toolbox the random shuffle order differs from the original <code>lhsdesign</code>; the levels of each input are the same (middle of 20 intervals) and only the pairing differs. If the lecturer runs <code>lhsdesign</code> with <code>rng(2026)</code>, the points may be paired differently and the R² values change slightly.</div></div>
+</section>
+
+<section id="t3">
+<h2>4. Task 3 – Response surfaces</h2>
+<table><tr><th>Surface</th><th>Coefficients</th><th>R²</th><th>Adjusted R²</th></tr>
+<tr><td>Linear</td><td>4</td><td>0.96465</td><td>0.95803</td></tr><tr><td>Bilinear</td><td>7</td><td>0.98010</td><td>0.97091</td></tr><tr><td>Quadratic</td><td>10</td><td>0.99798</td><td>0.99616</td></tr></table>
+<div class="eq">Q = 70.636 +20.885·x1 +7.056·x2 +10.800·x3 +6.475·x1x2 +2.530·x1x3 +0.563·x2x3 -8.869·x1² -3.099·x2² +2.559·x3²   [kW]<br>x1 = (m_hot − 0.775)/0.425,  x2 = (m_cold − 0.29)/0.13,  x3 = (T_hot,in − 138)/18</div>
+<img src="../assets/img/fig03_task3_surfaces.png" alt="task 3" style="max-width:950px">
+<div class="en"><b>Procedure:</b> three least-squares fits (<code>X\Q</code>) on the 20 DOE points, in coded variables (better conditioned and the coefficients are directly comparable: they are the change of Q over half the range). R² = 1 − SSE/SST. R² never decreases when terms are added, so one prefers the simpler model when the gain is negligible. Here the quadratic improves R² by 0.018 over the bilinear (and the adjusted R² grows from 0.971 to 0.996), which is not negligible (my threshold: 0.005), so the quadratic is selected. The 3-D plots show the selected surface over each pair of inputs with the third input at its mean (Table 1 mean; sample mean for m<sub>hot</sub>), with the original model as a mesh.</div>
+<div class="ar"><b>Method:</b> three least squares fits (<code>X\Q</code>) on the DOE points with coded variables (better conditioned, and coefficients directly comparable). R² = 1 − SSE/SST. R² never decreases when terms are added, so we prefer the simpler form if the difference is small. Here the quadratic improves R² by 0.018 over the bilinear (and adjusted R² from 0.971 to 0.996), which is not small (limit 0.005), so we chose the quadratic. The 3D plots show the surface for each pair of inputs with the third at its mean, with the original model as a mesh.</div>
+<div class="en"><b>Reading the coefficients:</b> m<sub>hot</sub> has the largest effect (+20.9 kW); the negative x1² (-8.9) means diminishing returns of more hot flow (NTU drops), x1x2 (+6.5) is the interaction through C<sub>r</sub>.</div>
+<div class="ar"><b>Reading the coefficients:</b> m<sub>hot</sub> has the largest effect (+20.9 kW); the negative x1² means diminishing returns as the hot flow rises (because NTU falls), and x1x2 (+6.5) is the interaction through C<sub>r</sub>.</div>
+</section>
+
+<section id="t4">
+<h2>5. Task 4 – Monte Carlo: model vs surface</h2>
+<table><tr><th>Quantity</th><th>Original model</th><th>Quadratic surface</th></tr>
+<tr><td>Mean of Q [kW]</td><td>70.22</td><td>69.54</td></tr><tr><td>σ of Q [kW]</td><td>9.04</td><td>8.74</td></tr><tr><td>CPU time [ms]</td><td>3.03</td><td>1.28</td></tr><tr><td>Model evaluations</td><td>20 000</td><td>20 (to build the surface)</td></tr></table>
+<img src="../assets/img/fig04_task4_mc_histograms.png" alt="task 4" style="max-width:700px">
+<img src="../assets/img/fig04b_task4_parity.png" alt="parity" style="max-width:420px">
+<div class="en"><b>Procedure:</b> <code>rng(2026)</code>, then 20 000 samples: m<sub>hot</sub> from the Normal fit, m<sub>cold</sub> and T<sub>hot,in</sub> from the normals of Table 1, limits applied. The <b>same</b> samples go to the model and to the surface so that the difference is due to the surface only. Results: mean differs by -0.98 %, σ by -3.3 %, correlation 0.9975, RMSE 0.97 kW. 1.1 % of the samples fall outside the DOE box (tails of m<sub>hot</sub>), where the polynomial extrapolates: RMSE 0.92 kW inside, 3.26 kW outside. CPU time is the average of 500 repetitions; the model is so cheap that both take only milliseconds.</div>
+<div class="ar"><b>Method:</b> <code>rng(2026)</code>, then 20,000 samples: m<sub>hot</sub> from the chosen Normal, m<sub>cold</sub> and T<sub>hot,in</sub> from Table 1, with the limits applied. The same samples go to the model and to the surface, so the difference comes from the surface only. Result: the mean differs by -0.98% and the deviation by -3.3%, correlation 0.9975, RMSE = 0.97 kW. About 1.1% of the samples are outside the DOE box (tails of m<sub>hot</sub>), where the polynomial extrapolates: RMSE 0.92 inside the box and 3.26 kW outside. CPU time is averaged over 500 repetitions; the model is very cheap, so both take only milliseconds.</div>
+</section>
+
+<section id="t5">
+<h2>6. Task 5 – Local sensitivities</h2>
+<table><tr><th>Input</th><th>Mean value</th><th>∂Q/∂Z</th><th>S = (Z/Q)·∂Q/∂Z</th></tr>
+<tr><td>m_hot</td><td>0.787 kg/s</td><td>+46.37 kW/(kg/s)</td><td>+0.510</td></tr><tr><td>m_cold</td><td>0.280 kg/s</td><td>+50.44 kW/(kg/s)</td><td>+0.197</td></tr><tr><td>T_hot,in</td><td>138.0 °C</td><td>+0.634 kW/°C</td><td>+1.221</td></tr></table>
+<img src="../assets/img/fig05_task5_sensitivities.png" alt="task 5" style="max-width:640px">
+<div class="en"><b>Procedure:</b> at the mean point (Q = 71.63 kW), central differences of the original model with ΔZ = 0.01·Z̄: ∂Q/∂Z ≈ (Q(Z+ΔZ) − Q(Z−ΔZ))/(2ΔZ), then S = (Z/Q)·∂Q/∂Z (a 1 % change of Z changes Q by S %). <b>Explanation:</b> Q is linear in (T<sub>hot,in</sub> − 25), so S<sub>T</sub> = 138/113 = 1.221 &gt; 1. For m<sub>hot</sub>: the hot stream is C<sub>min</sub>; more flow raises C<sub>min</sub> but lowers NTU = 1.2A/C<sub>min</sub>, so ε falls and the net effect is less than proportional (S = 0.51). For m<sub>cold</sub>: more flow raises C<sub>max</sub>, lowers C<sub>r</sub>, raises ε (small effect, S = 0.20). All signs are positive.</div>
+<div class="ar"><b>Method:</b> at the mean point (Q = 71.63 kW) we compute central differences on the original model with step ΔZ = 0.01·Z̄, then S = (Z/Q)·∂Q/∂Z (if Z rises by 1%, Q rises by S%). <b>Interpretation:</b> Q is linear in (T<sub>hot,in</sub> − 25), so S<sub>T</sub> = 138/113 = 1.221 (above 1 because of the offset 25). For m<sub>hot</sub>: the hot stream is C<sub>min</sub>; more flow raises C<sub>min</sub> but lowers NTU, so ε falls and the effect is less than proportional (S = 0.51). For m<sub>cold</sub>: more flow raises C<sub>max</sub> and lowers C<sub>r</sub>, so ε rises (small effect, S = 0.20). All signs are positive.</div>
+<div class="en"><b>Beware:</b> a high S does not mean a high contribution to the output uncertainty: multiply by the coefficient of variation of each input. With CV(m<sub>hot</sub>) ≈ 20 %, CV(m<sub>cold</sub>) ≈ 11 %, CV(T) ≈ 4.4 %, the variance shares are about 77 %, 3 % and 20 %: m<sub>hot</sub> dominates the uncertainty although T<sub>hot,in</sub> has the largest S.</div>
+<div class="ar"><b>Watch out:</b> high sensitivity does not mean a high contribution to output uncertainty: you must multiply by the coefficient of variation CV of each input. With a CV of m<sub>hot</sub> ≈ 20%, m<sub>cold</sub> ≈ 11% and T ≈ 4.4%, the variance contributions are about 77%, 3% and 20%: m<sub>hot</sub> dominates the uncertainty although T<sub>hot,in</sub> has the larger sensitivity.</div>
+</section>
+
+<section id="t6">
+<h2>7. Task 6 – RSA vs Monte Carlo</h2>
+<table><tr><th>δ</th><th>RSA mean [kW]</th><th>RSA σ [kW]</th><th>Error mean [%]</th><th>Error σ [%]</th></tr>
+<tr><td>0.001</td><td>70.213</td><td>8.515</td><td>-0.016</td><td>-5.83</td></tr><tr><td>0.005</td><td>70.213</td><td>8.515</td><td>-0.016</td><td>-5.83</td></tr><tr><td>0.01</td><td>70.213</td><td>8.515</td><td>-0.016</td><td>-5.83</td></tr><tr><td>0.05</td><td>70.212</td><td>8.524</td><td>-0.018</td><td>-5.73</td></tr><tr><td>0.1</td><td>70.208</td><td>8.551</td><td>-0.023</td><td>-5.43</td></tr></table>
+<img src="../assets/img/fig06_task6_distributions.png" alt="task 6" style="max-width:760px">
+<img src="../assets/img/fig06b_task6_step_study.png" alt="step study" style="max-width:700px">
+<div class="en"><b>Procedure:</b> for each δ, ΔZ<sub>i</sub> = δ·Z̄<sub>i</sub>. First derivative (central): g′ = (g(Z+ΔZ) − g(Z−ΔZ))/(2ΔZ); second derivative: g″ = (g(Z+ΔZ) − 2g(Z) + g(Z−ΔZ))/ΔZ². Second-order mean: μ ≈ g(Z̄) + ½·Σ g″<sub>i</sub>σ<sub>i</sub>². First-order σ: σ ≈ √(Σ g′<sub>i</sub>²σ<sub>i</sub>²) (independent inputs). The σ<sub>i</sub> used are the standard deviations of the Task 4 samples. Each step needs 7 model evaluations (centre plus ± for 3 inputs). The step closest to the original-model MC is δ = 0.1, but all five steps give nearly the same result (σ error −5.4 % to −5.8 %, mean error &lt; 0.03 %), because the model is smooth at the mean point (C<sub>r</sub> = 0.68, far from the kink) and the derivatives are almost exact for every step. The −5 % in σ is therefore due to the first-order truncation: Q is nonlinear in the inputs and its true distribution is left-skewed, while the RSA gives a symmetric normal.</div>
+<div class="ar"><b>Method:</b> for each δ: ΔZ<sub>i</sub> = δ·Z̄<sub>i</sub>. First derivative central, second (g(Z+ΔZ) − 2g(Z) + g(Z−ΔZ))/ΔZ². Second-order mean: μ ≈ g(Z̄) + ½·Σ g″<sub>i</sub>σ<sub>i</sub>². First-order deviation: σ ≈ √(Σ g′<sub>i</sub>²σ<sub>i</sub>²) (independent inputs). The σ<sub>i</sub> are the sample deviations from Task 4. Each step needs 7 model runs. The step closest to original MC is δ = 0.1, but all five steps give nearly the same result (σ error from −5.4% to −5.8%, mean error below 0.03%) because the model is smooth at the mean (C<sub>r</sub> = 0.68 is far from the kink), so the derivatives are almost exact for every step. So the −5% in σ comes from first-order truncation: Q is nonlinear and its true distribution is left-skewed, while RSA gives a symmetric Normal.</div>
+<table><tr><th>Method</th><th>Mean [kW]</th><th>σ [kW]</th><th>CPU [ms]</th><th>Model evaluations</th></tr>
+<tr><td>MC original</td><td>70.22</td><td>9.04</td><td>3.03</td><td>20 000</td></tr><tr><td>MC surface</td><td>69.54</td><td>8.74</td><td>1.28</td><td>20</td></tr><tr><td>RSA (δ = 0.1)</td><td>70.21</td><td>8.55</td><td>0.180</td><td>7</td></tr></table>
+<div class="en"><b>Discussion:</b> RSA is the cheapest and gives an excellent mean but underestimates σ and yields no shape information; the surface MC gives the whole PDF with 1/1000 of the model runs but is reliable only inside the DOE box; the original MC is the reference but the most expensive. For an expensive model (say 1 s per run) the three would cost ≈5.6 h, 20 s and 7 s.</div>
+<div class="ar"><b>Discussion:</b> RSA is the cheapest and gives an excellent mean, but it underestimates σ and says nothing about the shape; MC on the surface gives the whole distribution with a thousandth of the model runs but is reliable only inside the DOE box; original MC is the reference but the most expensive. If the model were expensive (one second per run), the costs would be ≈5.6 hours, 20 seconds and 7 seconds.</div>
+</section>
+
+<section id="code">
+<h2>8. Code map</h2>
+<table><tr><th>Block in <code>AssignmentE_main.m</code></th><th>What it does</th><th>What it does</th></tr>
+<tr><td>Tables 1–3</td><td>All 10 datasets; change only <code>datasetN</code></td><td>All the datasets; you only change <code>datasetN</code></td></tr>
+<tr><td>Task 1</td><td><code>fitDistribution</code> (MLE), <code>plotFits</code></td><td>Fitting the distributions by MLE and plotting them</td></tr>
+<tr><td>Task 2</td><td><code>makeDOE</code> (CCD inscribed / full factorial / LHS), model evaluations</td><td>Generating the DOE and evaluating the model</td></tr>
+<tr><td>Task 3</td><td><code>designMatrix</code>, least squares <code>X\Q</code>, R², 3-D plots</td><td>Least squares, R² and 3D plots</td></tr>
+<tr><td>Task 4</td><td>20 000 common samples; <code>rsPoly</code> evaluates the surface; <code>avgCPU</code></td><td>Common samples, surface evaluation and timing</td></tr>
+<tr><td>Task 5</td><td>central differences, bar plot</td><td>Central differences and bar chart</td></tr>
+<tr><td>Task 6</td><td><code>rsaStep</code> for the 5 steps, comparison plot</td><td>RSA for the five steps and the comparison plot</td></tr></table>
+<div class="en">Outputs: <code>figures/*.png</code>, <code>results/results.json</code>, <code>results/results.mat</code>, <code>results/console_log.txt</code>, <code>results/DOE_design_matrix.csv/.xlsx</code>. The slides are built by <code>build_presentation.py</code> from <code>results.json</code>.</div>
+<div class="ar">Outputs: figures in <code>figures</code>, results in <code>results</code>, and the pptx is built by <code>build_presentation.py</code> from <code>results.json</code>.</div>
+</section>
+
+<section id="qa">
+<h2>9. Likely oral questions</h2>
+<details><summary>Why is the Normal the best fit for m_hot? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the Normal the best fit for m_hot?</b><br>Because it has the largest log-likelihood (151.4 vs 145.9 Gamma and 139.7 Lognormal) and the histogram is almost symmetric. Gamma/Lognormal are skewed to the right and do not follow the data.</div><div class="ar"><b>Why is the Normal the best distribution for m_hot?</b><br>It has the largest log-likelihood (151.4 against 145.9 and 139.7) and the histogram is nearly symmetric. Gamma and Lognormal are right-skewed and do not match the data.</div></div></details>
+<details><summary>What is the log-likelihood and NLogL? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is the log-likelihood and NLogL?</b><br>The likelihood is the product of the PDF values at the data points; its logarithm is the log-likelihood; NLogL is minus that. MLE chooses the parameters that maximise the likelihood (minimise NLogL).</div><div class="ar"><b>What are the log-likelihood and the NLogL?</b><br>The likelihood is the product of the PDF values at the data points, its logarithm is the log-likelihood, and NLogL is its negative. MLE picks the parameters that maximise the likelihood (minimise NLogL).</div></div></details>
+<details><summary>What is Latin hypercube sampling and why 20 points? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is Latin hypercube sampling and why 20 points?</b><br>The range of each input is split into 20 equal-probability intervals and exactly one point (the centre) is taken in each, with random pairing between inputs. It covers each input uniformly with few points and works for any number of points. 20 is the number required by the assignment.</div><div class="ar"><b>What is a Latin hypercube, and why 20 points?</b><br>Each range is split into 20 equally probable intervals and we take exactly one point (the middle) from each, pairing the inputs randomly. It covers every input evenly with few points. 20 is the number required in the assignment.</div></div></details>
+<details><summary>Why coded variables? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why coded variables?</b><br>Mapping each input to [−1, 1] makes the least-squares problem well conditioned and the coefficients comparable (each is the effect of moving an input over half of its range). The surface is evaluated by mapping physical values to coded ones.</div><div class="ar"><b>Why did we use coded variables?</b><br>Converting each input to [−1, 1] makes the least squares problem stable and the coefficients comparable (each coefficient is the effect of moving that input by half its range). The surface is evaluated by converting real values to coded ones.</div></div></details>
+<details><summary>Why did you select the quadratic surface? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why did you select the quadratic surface?</b><br>R² = 0.9647 (linear), 0.9801 (bilinear), 0.9980 (quadratic). The gain from bilinear to quadratic (0.018) is much larger than negligible and the adjusted R² (which penalises extra terms) also grows, so the curvature (x1² term) is real: the model is concave in m_hot.</div><div class="ar"><b>Why did you choose the quadratic surface?</b><br>R² = 0.9647, 0.9801 and 0.9980. The gap between bilinear and quadratic (0.018) is not small, and adjusted R² (which penalises extra terms) also rose, so the curvature (the x1² term) is real: the model is concave in m_hot.</div></div></details>
+<details><summary>Is R² on 20 points enough to trust the surface? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Is R² on 20 points enough to trust the surface?</b><br>No: R² is computed on the fitting points and the quadratic has 10 coefficients for 20 points. That is why Task 4 validates it out of sample with 20 000 new points: correlation 0.9975, RMSE 0.97 kW, but larger errors outside the DOE box.</div><div class="ar"><b>Is R² on 20 points enough to trust the surface?</b><br>No. R² is computed on the fitting points, and the quadratic has 10 coefficients for 20 points. That is why Task 4 checks it on 20,000 new points: correlation 0.9975 and RMSE 0.97 kW, but larger errors outside the DOE box.</div></div></details>
+<details><summary>Why use exactly the same samples for the model and the surface? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why use exactly the same samples for the model and the surface?</b><br>So that any difference is due to the surface approximation and not to sampling noise (common random numbers).</div><div class="ar"><b>Why the same samples for the model and the surface?</b><br>So that any difference comes from the surface approximation and not from sampling noise (common random numbers).</div></div></details>
+<details><summary>Why is the surface MC only a few times faster here? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the surface MC only a few times faster here?</b><br>The original model is an analytic, vectorised formula and already takes a few ms for 20 000 samples (3.0 ms vs 1.3 ms for the surface). The benefit of surrogates appears when one model run is expensive (CFD, Simulink, …), because the surface needs only 20 runs.</div><div class="ar"><b>Why is MC on the surface only a few times faster?</b><br>The model is a vectorised analytical formula and already takes milliseconds (3.0 against 1.3 ms). The surface pays off when one model run is expensive (CFD or Simulink), because the surface needs only 20 runs.</div></div></details>
+<details><summary>Why is the sensitivity of T_hot,in larger than 1? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the sensitivity of T_hot,in larger than 1?</b><br>Q ∝ (T_hot,in − 25), so S = T/(T − 25) = 138/113 = 1.22: a 1 % rise of T gives a larger relative rise of the temperature difference.</div><div class="ar"><b>Why is the sensitivity to T_hot,in larger than 1?</b><br>Q is proportional to (T_hot,in − 25), so S = T/(T − 25) = 138/113 = 1.22: a 1% rise in T gives a larger relative rise in the temperature difference.</div></div></details>
+<details><summary>Why is the sensitivity of m_hot less than 1? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why is the sensitivity of m_hot less than 1?</b><br>Q = ε·C_min·ΔT with C_min = C_hot. More flow increases C_min but also reduces NTU = 1.2A/C_min and hence ε, so the product grows less than proportionally.</div><div class="ar"><b>Why is the sensitivity to m_hot smaller than 1?</b><br>Q = ε·C_min·ΔT and C_min = C_hot. More flow raises C_min but lowers NTU and therefore ε, so the result grows less than proportionally.</div></div></details>
+<details><summary>What is RSA and why second-order mean and first-order σ? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is RSA and why second-order mean and first-order σ?</b><br>RSA expands the model in a Taylor series around the mean inputs. The mean needs the second-order term to capture the curvature (Jensen); the variance is approximated with the first-order term Σ(∂g/∂Z)²σ². It needs only 1 + 2·3 model runs.</div><div class="ar"><b>What is RSA, and why a second-order mean and a first-order σ?</b><br>RSA expands the model in a Taylor series around the mean of the inputs. The mean needs the second term to capture curvature (Jensen), and the variance is approximated to first order, Σ(∂g/∂Z)²σ². It needs only 1 + 2·3 runs.</div></div></details>
+<details><summary>How did you choose the step δ and why are the results so similar? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>How did you choose the step δ and why are the results so similar?</b><br>I compared mean and σ of each δ with the original-model MC and took the closest (δ = 0.1). The results are nearly identical because the model is smooth at the mean point, so every step approximates the derivatives well; the remaining −5 % in σ comes from neglecting higher-order terms, not from the step.</div><div class="ar"><b>How did you choose the step δ, and why are the results so close?</b><br>I compared the mean and σ for every δ with original MC and chose the closest (δ = 0.1). The results are close because the model is smooth at the mean, so every step approximates the derivatives well; the remaining −5% in σ comes from neglecting higher terms, not from the step.</div></div></details>
+<details><summary>What would happen with a very small step, e.g. 1e-10? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What would happen with a very small step, e.g. 1e-10?</b><br>Round-off error: the difference of two almost equal numbers loses significant digits and the derivative becomes noisy. Too large a step gives truncation error. The five steps used (0.001–0.1) are in the safe range.</div><div class="ar"><b>What happens if the step is very small, like 1e-10?</b><br>Round-off error: subtracting two very close numbers loses significant digits and the derivative becomes noisy. A large step gives truncation error. The five steps (0.001–0.1) are in the safe region.</div></div></details>
+<details><summary>What is the kink at C_r = 1 and why does it matter? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>What is the kink at C_r = 1 and why does it matter?</b><br>At C_r = 1 the stream that is C_min changes, so the derivative of Q changes abruptly. Polynomial surfaces are smooth and cannot follow it; this is one reason for the residual surface error near the kink. At the mean point C_r = 0.68, so RSA is unaffected unless the step is large enough to cross it.</div><div class="ar"><b>What is the kink at C_r = 1 and why does it matter?</b><br>At C_r = 1 the stream that is C_min switches, so the derivative of Q changes abruptly. Polynomial surfaces are smooth and cannot follow it; that is one source of the remaining error. At the mean C_r = 0.68, so RSA is not affected unless the step is large enough to cross the kink.</div></div></details>
+<details><summary>Why the limits m ≥ 0.1 kg/s and T_hot,in ≥ 25 °C? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Why the limits m ≥ 0.1 kg/s and T_hot,in ≥ 25 °C?</b><br>Flows cannot be zero or negative (NTU would blow up) and the hot inlet cannot be colder than the cold inlet (25 °C), otherwise Q would be negative. With the given distributions the limits practically never act.</div><div class="ar"><b>Why the limits m ≥ 0.1 and T ≥ 25?</b><br>The flow cannot be zero or negative (NTU would become huge), and the hot stream cannot be colder than the cold one (25 °C), otherwise Q is negative. With the given distributions these limits practically never act.</div></div></details>
+<details><summary>Which method would you recommend? <span class="pill">Q&amp;A</span></summary><div class="body"><div class="en"><b>Which method would you recommend?</b><br>For this cheap analytic model: direct Monte Carlo. For an expensive model: surface MC if the whole distribution is needed (but validate it and stay inside the DOE box), RSA if only mean and σ are needed with the fewest runs.</div><div class="ar"><b>Which method would you recommend?</b><br>For this cheap model: direct Monte Carlo. For an expensive model: MC on a surface if you need the whole distribution (validating the surface and staying inside the DOE box), and RSA if you need the mean and σ with the fewest runs.</div></div></details>
+
+</section>
+
+<section id="gloss">
+<h2>10. Glossary</h2>
+<table><tr><th>Term</th><th>EN</th><th>Arabic</th></tr>
+<tr><td>DOE</td><td>Design of experiments: choosing the points where the model is run</td><td>Design of experiments: choosing the points at which we run the model</td></tr>
+<tr><td>LHS</td><td>Latin hypercube sampling: one point in each of N equal-probability intervals per input</td><td>One point in each of N equally probable intervals for every input</td></tr>
+<tr><td>Coded level</td><td>Input mapped to [−1, 1]</td><td>The input converted to [−1, 1]</td></tr>
+<tr><td>Response surface</td><td>Cheap polynomial approximating the model</td><td>A cheap polynomial that approximates the model</td></tr>
+<tr><td>R²</td><td>1 − SSE/SST; fraction of variance explained</td><td>The fraction of variation explained by the surface</td></tr>
+<tr><td>Adjusted R²</td><td>R² penalised for the number of terms</td><td>R² adjusted for the number of terms</td></tr>
+<tr><td>Bilinear</td><td>Linear terms plus two-factor interactions</td><td>Linear terms + interaction terms between two variables</td></tr>
+<tr><td>Quadratic</td><td>Bilinear plus squared terms</td><td>bilinear + quadratic terms</td></tr>
+<tr><td>Extrapolation</td><td>Using the surface outside the DOE bounds</td><td>Using the surface outside the DOE limits</td></tr>
+<tr><td>Sensitivity S</td><td>(Z/Y)·∂Y/∂Z: % change of Y per 1 % change of Z</td><td>The percentage change of Y per 1% change in Z</td></tr>
+<tr><td>RSA</td><td>Approximated response sensitivity analysis (Taylor-based mean and σ)</td><td>Approximating the mean and σ with Taylor</td></tr>
+<tr><td>Central difference</td><td>(f(x+h) − f(x−h))/(2h), error O(h²)</td><td>Central difference</td></tr>
+<tr><td>NTU, ε, C_r</td><td>Transfer units, effectiveness, capacity ratio</td><td>Transfer units, effectiveness, capacity ratio</td></tr>
+<tr><td>CPU time</td><td>Processor time (average of repetitions)</td><td>Processor time (average of repetitions)</td></tr>
+<tr><td>rng(2026)</td><td>Fixes the random seed</td><td>Fixing the seed</td></tr></table>
+</section>
+<section id="examples">
+<h2>11. Examples</h2>
+<p class="en">Industrial, back-end and project examples for each part of the assignment.</p>
+<p class="ar">Industrial, back-end and project examples for each part of the assignment.</p>
+<div id="egs"></div>
+</section>
+</main>
+<script src="../assets/en/lesson-examples.js"></script>
+<script>
+(function () {
+  var names = ['Problem', 'Model', 'Task 1 – Fit', 'Tasks 2–3 – DOE and surfaces', 'Task 4 – Monte Carlo', 'Tasks 5–6 – Sensitivity and RSA'];
+  var lab = { ind: '🏭 Industrial', be: '💻 Back-end', own: '🔥 Your project' };
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  document.getElementById('egs').innerHTML = LESSON_EG_A.map(function (l, i) {
+    return '<h3>' + names[i] + '</h3>' + l.map(function (e) {
+      return '<div class="eg"><b>' + lab[e.k] + ' · ' + esc(e.t) + '</b><div class="en">' + esc(e.en) + '</div><div class="ar">' + e.ar + '</div></div>';
+    }).join('');
+  }).join('');
+})();
+</script>
+<footer>Assignment E · Dataset E-3 · generated for study and preparation of the oral exam</footer>
+<script>
+(function(){
+  var b=document.body,bt={both:document.getElementById('b-both'),en:document.getElementById('b-en'),ar:document.getElementById('b-ar')};
+  function set(m){b.classList.remove('only-en','only-ar');if(m==='en')b.classList.add('only-en');if(m==='ar')b.classList.add('only-ar');
+    for(var k in bt)bt[k].classList.toggle('on',k===m);try{localStorage.setItem('lang',m)}catch(e){}}
+  bt.both.onclick=function(){set('both')};bt.en.onclick=function(){set('en')};bt.ar.onclick=function(){set('ar')};
+  // English copy of the site: show the English blocks only and hide this page's own language bar
+  if(document.documentElement.getAttribute('data-copy')==='en'){b.classList.add('only-en');document.querySelector('.langs').style.display='none';return}
+  var s='both';try{s=localStorage.getItem('lang')||'both'}catch(e){}set(s);
+})();
+</script>
+<a href="index.html" style="position:fixed;bottom:14px;left:14px;z-index:999;background:#ffd23f;color:#1d1a2f;border:3px solid #1d1a2f;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 #1d1a2f">🏠 E3 Lab</a>
+</body>
+</html>

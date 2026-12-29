@@ -1,0 +1,71 @@
+<!doctype html>
+<html data-copy="en" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pick your Part A oral topic – E3 Lab</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/en/common.js"></script>
+<script src="../assets/en/a-topics.js"></script>
+<style>
+  .ltr{direction:ltr;text-align:left}
+  .pick-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:14px 0}
+  .pcard{cursor:pointer;text-align:start;font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;background:var(--card);box-shadow:5px 5px 0 var(--shadow);transition:transform .1s}
+  .pcard:hover{transform:translate(-2px,-2px)}
+  .pcard.on{background:var(--yellow);color:var(--on-accent);transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
+  .pcard .ico{font-size:34px;display:block}
+  .pcard h3{margin:6px 0 4px;font-size:17px;direction:ltr;text-align:left}
+  .pcard .ready{float:inline-end}
+  .slide{border:3px solid var(--ink);border-radius:18px;background:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--shadow);min-height:230px}
+  .slide h3{direction:ltr;text-align:left;margin-top:0}
+  .slide ul{direction:ltr;text-align:left;font-size:18px;line-height:1.7}
+  .dots{display:flex;gap:8px;justify-content:center;margin:10px 0}
+  .dots i{width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;cursor:pointer;background:var(--card)}
+  .dots i.on{background:var(--pink)}
+  .timer{font:800 30px "Baloo Bhaijaan 2",sans-serif;direction:ltr;text-align:center}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .tabs button.on{background:var(--yellow);color:var(--on-accent)}
+  .qrow summary{direction:ltr;text-align:left;font-weight:700}
+  .qrow .hint{color:var(--muted);font-size:14px}
+  #panel section{margin:18px 0}
+  .full pre{white-space:pre-wrap;direction:ltr;text-align:left;font:600 15px/1.7 Cairo,sans-serif;background:var(--soft-violet);border:2px dashed var(--violet);border-radius:14px;padding:12px 16px}
+</style>
+<script src="../assets/lang.js"></script>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">🎯🅰️</span><h1>Pick <span class="mark">your topic</span> for oral exam A</h1>
+<p>Dr. Mantelli’s oral exam is individual: you are asked about <b>your project</b> and the <b>course theory</b>. Click any of the 7 topics below to get the explanation, examples (industrial and back-end), questions and a rehearsal.</p></div>
+
+<div class="card yellow"><h3>🎓 The rule (from the lecturer)</h3>
+<p>You submit a group presentation plus the codes (5 working days before the oral). The oral is <b>individual</b>: you are asked about your work and the theory (even algorithms you did not use), and the lecturer looks for <b>critical analysis</b>, not just numbers. AI is allowed as a tool, but you must understand.</p>
+<p class="tip">Each topic comes with: 5 points (about one minute each) + <b>examples from industry and back-end</b> + “why?” questions + a short exercise. The <b>your project</b> topic must be 100% solid.</p></div>
+
+<h2>1️⃣ Pick a topic</h2>
+<div class="pick-grid" id="grid"></div>
+
+<div id="panel"></div>
+
+<h2>🧭 Not sure what to pick?</h2>
+<div class="card teal">
+<div class="scroll"><table>
+<tr><th>If you…</th><th>Pick</th></tr>
+<tr><td>want to be 100% ready for what you will certainly be asked</td><td>🔥 Your project (start here)</td></tr>
+<tr><td>like equations and derivatives</td><td>📐 RSA</td></tr>
+<tr><td>like statistics and distributions</td><td>🎲 Uncertainty or 🎰 Monte Carlo</td></tr>
+<tr><td>like algorithms</td><td>🐦 Optimization</td></tr>
+<tr><td>want to connect the whole course</td><td>🏔️ Robust design</td></tr>
+<tr><td>like experiments and surrogates</td><td>🧊 DOE</td></tr>
+</table></div>
+<p class="warn"><b>Priority:</b> 1) your project with all its numbers, 2) MC, DOE and RSA because they are in your project, 3) Optimization and Robust design because they are pure theory and expected. Also try the <a href="cards.html">oral flash cards</a> and the <a href="quiz.html">quiz</a>.</p></div>
+
+<footer>This content is a study reference, written in my own words from the Part A lectures. Check the numbers and theory against the lecturer’s slides and your code.</footer>
+</main>
+
+<script>window.PICK_CFG={topics:ATOPICS,eg:{},key:"aPick"};</script>
+<script src="../assets/en/picker.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+a2f5fdf|standard deviation × 3 only
+3f220fe|A GMM chooses the number of clusters by…
+a5d0332|the lowest AIC.
+512c5e9|What distinguishes a One-Class SVM is that it is…
+c8c0d9a|non-parametric and assumes no distribution
+8591df4|always faster
+210ce2c|in need of fault labels
+0df7f20|It learns the boundary of normal with a kernel.
+a373afe|Why can we call the Hotelling exercise on FD001 “semi-supervised”?
+f2ca100|Because we used the RUL labels to define the “normal” class
+af48738|Because it uses no data
+c2604b3|Because it uses an ANN
+1af8fca|In reality you do not always have the RUL.
+15d5cf5|A PEMS (estimating emissions from process variables) is an example of…
+c321875|The output is a continuous number.
+496f54a|A faulty machine is rare (1%). An accuracy of 99% can be…
+d54ced9|misleading (the model always says “healthy”)
+b15d14a|evidence of an excellent model
+1671d89|impossible
+25d728e|Use Recall/Precision/F1.
+b320cf3|The high cost of a FN makes us…
+e468e6d|lower the threshold (FNR falls, FPR rises)
+9fcbb35|change R²
+d377cf1|We balance according to cost.
+5cee6be|ROC shows…
+9009520|TPR against FPR for every threshold
+c885c59|R² against RMSE
+ab92d1d|train against test
+9952166|AUC=1 is perfect and 0.5 is random.
+f848769|Adjusted R² is better than R² because it…
+3530b65|penalises extra coefficients
+1b289f3|is easier
+759a3be|is computed on the test set
+aeee96d|R² never decreases when coefficients are added.
+5beee71|The advantage of RMSE over MSE:
+d8e5e29|same unit as the variable
+0c07f82|always smaller
+34170a4|not affected by outliers
+74bf140|a perfect model
+dd5d65b|A remedy for overfitting (all except one):
+568ea6e|increase model complexity
+e126a11|add training data
+19e8dcf|reduce the features
+71d859e|Adding complexity treats underfitting.
+3078a39|once, for the final model
+2b4fb20|at every tuning iteration
+bf00db0|Validation is what we tune on.
+594e72d|k-fold with k = n
+7f0b9cb|A lot of computation, but it makes the most of the data.
+539be2a|Silhouette s = (b − a)/max(a,b), so s close to 1 means…
+3fa4dec|the point is inside its own cluster, far from the other
+a535ee7|the point is on the border
+3baf5ad|the cluster is bad
+673dc20|a: mean distance within its cluster, b: to the nearest other cluster.
+065b0da|In the ACC example with only two variables (ACC load + temperature), the most accurate was…
+cce5534|the semi-empirical model (≈7%)
+e8339a2|the neural network
+6a003f7|the linear model
+5990d6b|With all the variables, the data-driven model got below 3%.
+5d617c7|An advertising table covers $90–150 and someone asks about $200: the lecturer’s warning?
+a342080|Extrapolation beyond the data range
+5e87cc1|Do not trust a model outside its training range.
+208b3a0|The first rule in the “Summing up” of data-driven models:
+de0d96e|start with the simplest possible model
+5714286|start with the neural network
+590b8c2|use all the models
+1dcdb6d|And if the simplest works, forget the complex one.
+dab351e|The strongest mathematically
+b2e6854|Choose it if you like clear equations. You have a worked example and MATLAB code, and the lecturer himself mentioned it as an exercise example. The “why?” questions are predictable and limited, so it is easy to prepare for.
+886aa66|You must understand Lagrange and the χ² test well, and be able to explain smearing in your own words, not only with the equation.
+14bd06a|The measurements do not satisfy the balances. We fix them with the smallest adjustment weighted by uncertainty so that the balances hold, which reduces the variance. The χ² test on the residuals says whether there is a gross error.
+d43b947|Balances without accumulation
+f5c43ed|The error gets spread
+2182c77|Extra information
+c8d9ddd|Compare σ after DR
+bbc93e7|The setup example
+d31f159|10-minute exercise: DR on a stream network
+679988c|Choose a small network (like the 3-stream splitter or a steam plant), and identify the measurements and σ (from the CI: σ = CI/1.96).
+b298670|Apply the solution (Lagrange): compute r, V and x̂, and check that the balance holds.
+1f68c7c|Compute γ and compare it with χ² (1 dof ⇒ 3.84).
+1c9e298|<b>The idea that shows you understand:</b> compare σ before and after DR, and a setup with accurate sensors against a cheaper setup + DR.
+de0c132|Try a gross error (add 10 to one measurement) and look at γ and the smearing.
+a0089a5|Part B lab: DR
+a66ddd4|Lessons 3 and 4
+3bcfec4|Saying “DR removes the error”: no, it reduces it and assumes the errors are random.
+c34b821|Forgetting that a passed γ test is no guarantee.
+dd305e1|Forgetting the steady-state condition.
+d702509|Confusing σ with CI: σ = CI/1.96.
+0f6530d|The most famous in the lectures
+6f56f92|Choose it if you want a visual topic that is easy to present with two figures, with real data (C-MAPSS) and ready code. The lecturer mentioned PCA as an exercise example and also gave a whole exercise lecture on it.
+6bf1d22|They will ask “why?” about every step (standardising, eigenvectors, number of PCs). You must also know its limits (linear, no physical meaning, needs correlation).
+f52907c|PCA turns correlated variables into orthogonal axes ordered by variance. For monitoring: we describe normal behaviour with the first PCs and flag what is far from it (Mahalanobis / χ²).
+86c3e46|Explained variance
+7cce25f|Axis coefficients
+c33c328|Limits
+c0f3ea2|Pro and con
+de64dda|If there is multicollinearity
+ab141ad|Preventing data leakage
+d7ceb5f|10-minute exercise: PCA on C-MAPSS or CCGT
+643cb37|Load the data and show the correlation matrix (with high correlation PCA will help).
+6e68cbe|Standardise with the training μ and σ, then PCA, and compute the explained variance.
+cf190d1|Interpret the loadings: what drives PC1? Is it a health index?
+ae7e77c|Plot the first two PCs coloured by class (urgent / short / medium / long).
+75c78f6|Apply Hotelling (χ² with 2 dof) and compute the detection and false alarm rates. Discuss the limits of the method.
+6bbeb6f|Part B lab: PCA and Hotelling
+6945972|C-MAPSS data
+2cf8121|Forgetting to standardise, or computing it on all the data instead of the training set.
+efdb3aa|Saying “PC1 is such-and-such sensor”: it is a linear combination.
+60ccc6a|Presenting Hotelling on multimodal data.
+8d50af5|Saying it predicts the RUL: no, this is anomaly detection.
+2b62747|The broadest
+71ca733|Choose it if you want a broad topic answered with reasoning rather than many equations. The lecturer said he cares about “how ML is used and critically evaluated”, not a list of models.
+bf87c3a|Avoid listing models. Focus on validation, over/underfitting, metrics, the danger of extrapolation and data leakage.
+4949c70|A model must reduce the error on new data, not on training data. Too simple = underfitting, too complex = overfitting. We tune with validation/CV and use the test set once.
+9042a7a|Splitting the data
+cf9f304|The gap
+3f5d4b1|It is not learning
+892d90d|Not accuracy
+92c7bdf|10-minute exercise: regression on CCGT
+6ad8a02|Split the data into train/test (or 5×2 CV) and note that the 5 sheets contain the same rows.
+b4c86f7|Try models: linear, quadratic, (optionally) a neural network.
+d34821a|Change a hyperparameter (the degree or regularisation) and plot train against test.
+dc38665|Analyse the residuals and write the limits of the model and of the data (full load, hourly average).
+80f4361|Part B lab: overfitting
+ef490c8|CCGT data
+c2f9a33|Listing models without saying when and why to use them.
+d6dcfa2|Saying “the best model has the highest R²”.
+e428f8f|Using the test set to choose the model.
+52c73f1|Predicting outside the training range.
+d3b6ce2|The easiest way in
+fe34ed8|Choose it if you want a conceptual topic without heavy maths. Good if you have industrial experience to link to it. It is also the easiest to connect to the question “how would I apply it to monitoring?”.
+270a6ec|It is conceptual, so the lecturer will ask “why?” in depth and will like examples. Prepare at least one real example and do not stop at definitions.
+4732027|Monitoring = measurement + comparison with the expected + decision. Condition-based maintenance avoids sudden failure and unnecessary intervention. The most important rule: KPIs comparable at reference conditions.
+586c597|Condition versus event
+78b7f6b|Cost
+8f989db|From healthy data
+911a258|DOE is controlled
+b40d4b4|Example
+07bf719|Alternative exercise: design a monitoring system for a heat exchanger
+acf69b2|Choose a KPI (heat duty Q or effectiveness ε).
+a629da4|Set a baseline: the exchanger model (the same model as your E3 project) at actual conditions.
+dd86e01|Simulate fouling by lowering U (from 1.2 to 0.9 ⇒ Q falls from 71.6 to 65.2 kW, i.e. −9%).
+3bf8dc5|Show that the −9% is hidden inside the variation of Q (±9 kW) if you compare without a model.
+4980e45|Propose a threshold and a persistence rule and discuss false alarms.
+4a40287|Lessons 1 and 2
+1bd93c9|Option 4 in the exam
+4e58e10|Defining without an example.
+a41f6b7|Comparing KPIs without correcting the conditions.
+202c7c1|Forgetting that the controller hides things.
+7895649|Saying “more sensors is better”: cost and false alarms.
+633d0b8|The closest to diagnosis
+c26f587|Choose it if you want a topic combining monitoring and classification. Good if you want to link all of Part B (models, residuals, labels).
+5d08a71|You must distinguish the terms (fault/failure, detection/identification/diagnosis) and choose the method by what is available (a model? labels?).
+3c548eb|FDD rests on redundancy. The model predicts the measurements and the residual is the difference. The method depends on what you have: physics, labelled data, or normal data only. If faults are rare we simulate them with a validated model.
+d1ff582|Three stages
+b66216a|The basis of FDD
+89465c4|New
+97be277|Rare
+9238557|Alternative exercise: simulating a fault in a heat exchanger
+34cec1e|Use the model of your E3 project as the baseline (Q, ε, NTU).
+4dae930|Simulate fouling by lowering U from 1.2 to 0.9 and see the effect on Q (−9%).
+c62776f|Compute the residual at the measured conditions and compare it with a limit (e.g. 3σ of the measurement error).
+c1105fc|Explain why detection from Q alone without a model is hard (input variation ±9 kW).
+be382c5|Link it to detection / identification / diagnosis.
+1f5d3f6|Lessons 2 and 5
+aee0d7e|Your project summary
+4b687ef|Mixing up fault and failure.
+ab844df|Saying “ML solves everything” without mentioning labels.
+0324873|Forgetting that the controller can compensate for the fault.
+3972bb6|Forgetting the trade-off between speed and alarms.
+e5557bd|From the last lecture
+d11776b|This is the lecturer’s own topic from the last lecture, and he likes it. Good if you have industrial experience. Try to link it to a lesson topic (such as data-driven models) so that it counts as “a topic from the lectures”.
+b4cf450|This topic has the fewest equations, so the lecturer will probe examples and justifications. If you have no real example, link it to the exchanger or CCGT example.
+6e7730e|A good monitoring model needs knowledge (physics) + plant experience + data. Experience decides the operating conditions and training period. False alarms are the operators’ biggest worry, and complexity is not a value in itself.
+19a65e1|Without data/experience
+3ece509|Covering the range
+e90bd57|Simplicity
+b44593e|A tool
+c067b6c|Link it to the lessons
+c2581b0|Alternative exercise: training period and operating conditions
+8673471|Use CCGT data (full load only) or C-MAPSS (one operating condition in FD001 against 6 in FD002).
+2b85d67|Show why FD002 needs treatment (multimodal) and why Hotelling goes wrong on it.
+2dc2e2c|Compare a model trained on a short period with one trained on a longer period, and discuss false alarms.
+61766e9|Propose how to choose the period using the maintenance history.
+848c967|C-MAPSS data (FD001 / FD002)
+beecd26|The exam
+1fa2092|Telling stories without linking them to a technical topic from the lessons.
+c07d175|Saying “AI will solve everything” or “we must not use it”: the right view is that it is a tool.
+3d18953|Forgetting to compare the short and the long period.
+47dd846|Talking a lot without numbers or an example.
+58c458a|🏠 Home
+0445c80|📚 Lessons
+5f31cae|🧪 Lab
+4bb49af|📔 Glossary A
+6a1ac9c|🎤 Presentation practice
+82b6856|🎯 Quiz
+7edcc08|🃏 Oral questions
+89d4ebe|🧮 Problems
+2f7b085|⚡ Summary
+0ffaa62|📖 Detailed explanation
+142d15d|🗺️ Course story
+f6c4944|🅱️ Part B (oral)
+b42d791|🧭 Course map
+1b38036|📝 Project
+c7f2045|🎯 Choose your topic A
+f145683|🇬🇧 English practice
+daec83c|🅱️ Home B
+06fc1e6|🎓 Exam
+514e4cd|🎯 Choose your topic
+8962573|📚 Lessons B
+383907f|📔 Glossary B
+391bf88|🧪 Lab B
+6b18b18|📊 Exercise data
+f07b8bd|🎯 Quiz B
+90aea98|🃏 Questions B
+63971cc|⚡ Summary B
+4ace996|← Part A
+ccc3b73|Switch colours
+4d98df8|✅ Correct!
+d443399|❌ Not that one.
+d1bf430|🏭 Industrial / famous
+5c90e79|💻 Back-end
+77c2456|🔥 From your project
+ef766ad|.replace(/[أإآ]/g,
+4ceb0e7|ا
+58d00db|).replace(/ة/g,
+e9edeb6|ه
+5ec5100|).replace(/ى/g,
+f902589|ي
+784aaaf|Hear the pronunciation
+37801da|No term matches this word. Try another word, or choose “All”.
+f74cffb|${shown.length} of ${terms.length} terms
+5f2bec9|💡 Examples for the lesson
+5a38990|🎤 Say this (≈ one minute)
+be24a49|📖 In Arabic
+dc2b7e7|❓ The “why?” questions you may get
+f5a7fb8|Presentation mode: speak without looking at the text 😎. Switch to study mode to see the answer.
+c231153|🌍 Examples that make the idea clear
+0550931|Use one example in your presentation: examples show the lecturer that you understand and have not just memorised.
+9017fb7|👆 Click a topic above and everything appears here.
+1367bcb|🤔 Why choose it?
+f118b51|<b>Watch out:</b> ${t.risk}
+a7a9af8|<b>The idea in two lines:</b> ${t.core}
+0d9947c|🖼️ The 5 points / slides
+dbf0c67|📖 Study
+de895a6|🎬 Present (without text)
+7288128|⏱️ 5-minute rehearsal
+c9dd489|▶️ Start
+eda2028|↺ Restart
+60d3c41|Say one point per minute. If you finish more than 20 seconds early or late, shorten or expand.
+a699498|📝 Full text (to copy and build the PowerPoint)
+8d1af5f|📋 Copy
+71e48b1|🔊 Hear all 5 minutes
+28bed04|“How would I apply it to monitoring?” (a very likely question)
+6a26c1a|❓ Likely questions (answer out loud first)
+a0ae45a|🎲 Random question
+93e9252|🪤 Common mistakes
+8e2f56d|✅ Ready?
+5d99358|Mark the topic when you can explain it in 5 minutes without notes and answer its questions.
+7f8a376|↩️ Not ready yet
+a8fccb8|✅ I am ready on this topic
+2a3ac26|✔️ Copied
+5444696|Reveal the answer
+098115c|Heat capacity rate
+7e48316|m_hot = ${m} kg/s. Compute C_hot.
+f7b8197|Capacity ratio C_r
+4b49ca0|m_hot = ${mh} kg/s, m_cold = ${mc} kg/s. Compute C_r.
+5086a80|U = 1.2 kW/m²K, A = ${A} m², C_min = ${c} kW/K. Compute NTU.
+9dacc8f|Effectiveness ε
+ae37b1d|NTU = ${n}, C_r = ${cr} (counter-flow). Compute ε.
+4e4d1cf|The full Q
+4edfac8|A = 1.7 m², m_hot = ${mh}, m_cold = ${mc} kg/s, T_hot,in = ${T}°C. Compute Q.
+8492497|The limits of m_hot are 0.35 to 1.20 kg/s. What is the coded value of ${m}?
+8678bd5|Evaluating a linear surface
+e415b0c|The linear surface: Q = 67.65 + 21.14·x1 + 7.71·x2 + 13.47·x3. Compute Q at x1 = ${a}, x2 = ${b}, x3 = ${c}.
+330aadc|Relative error
+7aa17ad|Reference ${ref} kW and approximation ${val} kW. Compute the relative error % (with sign).
+f0f756a|Sensitivity by central difference
+edbfd2f|At m_hot = ${m}: Q = ${q0}, Q(m+Δ) = ${up}, Q(m−Δ) = ${dn}, and Δ = ${h}. Compute S.
+bf9ed89|The derivatives are ${g[0]}, ${g[1]} and ${g[2]}, and the deviations σ = 0.16, 0.03 and 6. The inputs are independent. Compute the first-order σ_Q.
+d5e2369|)}\nσ_Q = √(sum of squares) = ${f(sd)} kW
+ab745e3|g(Z̄) = ${g0}, the second derivatives are ${h[0]}, ${h[1]} and 0, and the deviations 0.16, 0.03 and 6. Compute the RSA mean.
+0f28713|Monte Carlo standard error
+c165941|σ_Q = ${sd} kW and N = ${N}. Compute the standard error of the mean.
+596b906|Q = ε·C_min·(T_hot,in − 25). The number 25 is…
+a37b9ab|the inlet temperature of the cold stream
+b1fdbf9|the area
+5600dbb|the hot outlet temperature
+1670668|The maximum temperature difference = T_hot,in − T_cold,in.
+2045ea1|NTU in the project =
+5d942e9|If we increase the area A, the effectiveness ε…
+9150d85|increases (or approaches its maximum)
+919000a|decreases
+7d2bb50|is not affected
+bdc38f0|Larger A ⇒ larger NTU ⇒ higher ε.
+586f1dd|When C_r = 1 we use ε = NTU/(1+NTU). Why?
+31dd311|Because the general formula becomes 0/0, so we take the limit
+8eee37a|Because it is faster
+c643abc|Because NTU becomes zero
+a705fea|z = 1 ⇒ numerator and denominator are zero.
+e1b13d2|Q at the mean inputs = 71.6 but the mean of Q = 70.2. Why?
+aaedd56|The model is not linear (and is concave in m_hot)
+d4c13f9|A bug in the code
+ac8f6ac|Too few samples
+d92a2bc|E[g(X)] ≠ g(E[X]) for a nonlinear model (Jensen).
+ce49afd|MLE chooses the parameters that…
+8a8f851|maximise the probability of the observed data
+605f4dc|minimise the mean
+d18d979|make the distribution symmetric
+d4fe779|NLogL = −151.4 means log-likelihood =
+17e4465|A positive log-likelihood: is that possible?
+6aac149|Yes, because a probability density can exceed 1
+c7890aa|No, impossible
+dc37d6c|Only if the data are negative
+3698cfc|σ = 0.16, so the PDF is about 2.5 at the peak.
+5e56772|What are the required candidates for Dataset 3?
+263b629|Table 3 in the assignment sheet.
+3743544|How many parameters do the three distributions here have?
+b14977d|Each has two parameters, so comparing log-likelihoods is fair
+b504c2d|Gamma has 3
+c62a3bc|Normal has one parameter
+a0218a5|If the number of parameters differed we would need a criterion such as AIC.
+641e7e0|The design required for Dataset 3:
+058b95f|Latin hypercube with 20 points
+bb4ec9f|Inscribed CCD with 15
+a4b5310|Full factorial with 27
+179b526|The other two designs are for other datasets.
+fcf01a2|Coded level = −1 means…
+ec08a4d|the lower limit of the input
+69e2f72|the mean minus σ
+631f4a1|an actual negative value
+b6a8720|−1 = lower limit, +1 = upper.
+1d81abd|In our design, the largest coded level of an LHS point is…
+6c91a60|0.95 (centre of the last slot)
+1abaf00|The slot width is 0.1, and the centre of the last one is 1 − 0.05.
+53ce2a2|Full factorial with 3 levels and 3 factors =
+bf59fbe|27 runs
+314606e|CCD for 3 factors with one centre point =
+eeab467|Why do we set rng(2026) before LHS?
+a4b32de|So that the design repeats with the same points
+178c982|So that R² increases
+bf3c20d|So that the code is faster
+6fbe847|How many coefficients does the full quadratic surface in 3 variables have?
+751559c|1 + 3 linear + 3 interaction + 3 quadratic.
+dc57fb2|means we minimise…
+e58a464|the sum of squared differences between model and surface
+db33682|only the largest difference
+54aca3d|The bilinear surface contains…
+9fbcad2|linear terms + interactions x_i·x_j without squares
+c41260d|squares without interactions
+9f7ce0e|linear terms only
+e564ed2|7 coefficients.
+cd625aa|Adjusted R² differs from R² in that it…
+9d51a7e|penalises extra terms
+0bfa522|is always larger
+d76cf12|is computed on new points
+3dce214|It may decrease if the added term is useless.
+7827ef0|Does R² = 0.998 guarantee that the surface is accurate everywhere?
+143f86c|No, this is on the fitting points only
+34bff9d|Yes
+bc31ffa|Yes if above 0.99
+716c4d8|Outside the box the error reached about 9 kW in the worst case.
+251a0d1|The largest linear coefficient in the quadratic surface belongs to…
+6ae6666|Over the DOE range, m_hot is the most influential.
+5b9fc99|The error of the Monte Carlo mean is proportional to…
+af132f5|Standard error σ/√N.
+df8ba4c|Why is the mean of Q from the surface slightly lower?
+60c5b48|A systematic approximation error between surface and model over the sample range
+b4315d5|Because the samples differ
+bd38b28|Because rng differs
+32e8915|The samples are the same, so the difference comes from the surface.
+47b1021|Extrapolation means…
+7a581e6|predicting outside the range the surface was fitted on
+5fea393|predicting at the mean
+11a8fe1|repeating samples
+b3f05d7|About 1.1% of the samples.
+34809a6|The surface saved little time here because…
+36467f6|the original model itself is a cheap formula
+59a4ba8|the surface is much more complex than the model
+2127bcb|MATLAB is slow
+bfe3372|The real benefit comes with expensive models (e.g. CFD).
+24ed8f3|The sample limits we applied:
+d6974d3|m ≥ 0.1 kg/s and T ≥ 25°C
+4b8d6a1|No limits at all
+9e3e17c|From the “Dataset and parameters” paragraph. We do not truncate at the DOE limits.
+ad5b4d6|Why do we use dimensionless sensitivity?
+12157f2|To compare inputs with different units
+c21ce28|So that it comes out below 1
+f725b9e|To eliminate the derivative
+978bb1d|kg/s and °C cannot be compared directly.
+b2aefa8|The central difference is more accurate than the forward one because its error is…
+d730b0a|of order Δ² instead of Δ
+8bf30f9|of order Δ
+17d3431|The odd terms of Taylor cancel each other.
+157fc3f|S(T) = 1.22 > 1 because…
+2dc5c2c|Q ∝ (T − 25), so S = T/(T − 25)
+90345af|T is the largest number
+2e39d15|the step is 1%
+9193e5c|m_cold has a weak effect at the mean because…
+0bc9715|the cold stream is not C_min, so it acts through C_r only
+6713a29|m_cold is constant
+07fa644|it is negative
+84e8ae4|The second-order RSA mean adds…
+dee66f2|This correction reflects the curvature of the model.
+ddcd080|The first-order RSA variance =
+eada113|And it assumes independent inputs.
+5c1d28c|Why not make δ very small for any model?
+d86f213|Numerical round-off errors grow, especially in the second derivative
+30fd028|The code slows down
+adcb54f|δ must equal 0.1
+0c54e95|Dividing by Δ² amplifies any small error.
+031a0e3|The RSA distribution we plotted is…
+f216791|a Normal with the chosen mean and σ
+45273d4|the histogram of the 20,000 samples
+8133e3f|This is an assumption, because RSA does not give the shape of the distribution.
+eac21f7|When does RSA usually fail?
+cc1e17e|Large scatter and a strongly nonlinear model
+590cc7c|Small scatter and a linear model
+c6fff61|When the inputs are independent
+4cbb0aa|The Taylor approximation is local.
+62be1f9|What is the reference for choosing δ?
+5914455|Monte Carlo on the original model
+8ec0220|Monte Carlo on the surface
+bb7883f|This is what the assignment sheet says.
+461a91b|(z − مركز) / نصف المدى
+8dfc227|/ الكل
