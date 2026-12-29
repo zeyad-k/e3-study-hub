@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>قاموس مصطلحات A – معمل E3</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+<script src="assets/a-glossary.js"></script>
+<style>
+  #q{width:100%;font:600 18px Cairo,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:6px 14px}
+  .terms-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .term{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--shadow);padding:10px 14px;min-width:0;overflow-wrap:anywhere}
+  .term .head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;direction:ltr}
+  .term .en{font-size:18px;line-height:1.45;text-align:left}
+  .term .head .btn{flex:0 0 auto}
+  .term .arname{font-weight:700;color:var(--muted)}
+  .term p{margin:6px 0}
+  .term .def{direction:ltr;text-align:left;font-size:15px;background:var(--soft-violet);border-radius:10px;padding:6px 10px}
+  h2 small{color:var(--muted);font-size:.6em}
+  @media print{.terms-grid{grid-template-columns:1fr 1fr;gap:6px}.term{box-shadow:none;break-inside:avoid;border-width:1px}}
+</style>
+</head>
+<body>
+<nav class="top"></nav>
+<main class="wrap">
+
+<div class="hero"><span class="mascot">📔🅰️</span><h1>قاموس مصطلحات <span class="mark">الجزء A</span></h1>
+<p>التصميم المتين تحت عدم التأكد: الاحتمالات، Monte Carlo، RSA، DOE، والـ optimization.</p></div>
+
+<div class="card yellow noprint">
+  <label for="q"><b>🔎 دوّر على مصطلح (عربي أو إنجليزي)</b></label>
+  <input id="q" type="search" autocomplete="off" placeholder="مثلاً: variance أو تباين">
+  <div class="row" id="filters" style="margin-top:12px"></div>
+  <p class="tip">كل مصطلح: الاسم بالإنجليزي (اضغط 🔊 للنطق)، معناه بالعربي، وجملة إنجليزي تقولها في الشفوي. <b id="count" aria-live="polite"></b></p>
+</div>
+
+<div id="list"></div>
+
+<p class="row noprint" style="justify-content:center;margin-top:24px"><a class="btn" href="b-glossary.html">قاموس الجزء B ←</a></p>
+<footer>التعريفات مبنية على سلايدات المادة وبصياغتي للمراجعة. راجع أي معلومة مع سلايدات الدكتور.</footer>
+</main>
+<script src="assets/glossary.js"></script>
+</body>
+</html>

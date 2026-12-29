@@ -7,6 +7,7 @@ Open `index.html` in a browser. No build step and no server are needed. Progress
 | Page | Content |
 |---|---|
 | `lessons.html` | 6 short lessons with checks |
+| `glossary.html` | Part A glossary: searchable terms (Arabic + English) |
 | `lab.html` | interactive model, Monte Carlo, response surface, RSA |
 | `slides.html` | presentation rehearsal with timer and read-aloud |
 | `quiz.html` | 37 multiple-choice questions |
@@ -25,6 +26,7 @@ Start at `b-index.html`. Same style and no build step.
 | `b-index.html` | Part B home, progress, map of the source lectures |
 | `b-exam.html` | oral exam format and four 5-slide topic outlines |
 | `b-lessons.html` | 8 lessons with checks (monitoring, FDD, data reconciliation, VDI 2048, strategy and statistics, PCA, C-MAPSS, data-driven models) |
+| `b-glossary.html` | Part B glossary: searchable terms (Arabic + English) |
 | `b-lab.html` | 5 interactive labs (data reconciliation, PCA, overfitting, Hotelling on C-MAPSS scores, ROC) |
 | `b-data.html` | analysis of the CCGT and C-MAPSS datasets with exercise recipes |
 | `b-quiz.html` | 56 multiple-choice questions |
